@@ -197,6 +197,17 @@
   }
   .deck-toggle.in{background:linear-gradient(135deg,#ff6b35,#ffb703);box-shadow:0 2px 0 rgba(160,60,0,.4)}
   .deck-toggle:active{transform:scale(.95)}
+  .deck-note{flex:0 0 auto;margin:0;padding:0 2px;font-size:11.5px;line-height:1.55;font-weight:700;color:#fff;text-shadow:0 1px 0 rgba(32,48,74,.35)}
+  .dr-btns{display:flex;flex-direction:column;gap:4px;flex:0 0 auto}
+  .leader-btn{
+    appearance:none;border:2px solid #fff;background:var(--panel2);color:var(--ink2);border-radius:999px;
+    padding:4px 10px;font:inherit;font-weight:800;font-size:11px;cursor:pointer;min-height:30px;
+    white-space:nowrap;box-shadow:0 2px 0 rgba(32,48,74,.2);
+  }
+  .leader-btn.on{background:linear-gradient(135deg,#ffb703,#ffd166);color:#5c3500;box-shadow:0 2px 0 rgba(160,100,0,.35)}
+  .leader-btn:disabled{opacity:.35;cursor:default}
+  .leader-btn:active{transform:scale(.95)}
+  .deck-row.is-leader{border-color:#ffb703;box-shadow:0 3px 0 rgba(160,100,0,.3),0 0 10px rgba(255,183,3,.45)}
   .deck-foot{display:flex;gap:8px;align-items:center;flex:0 0 auto}
   .deck-total{background:#20304a;color:#fff;border:2.5px solid #fff;border-radius:999px;padding:6px 13px;font-size:12.5px;font-weight:800;box-shadow:0 3px 0 rgba(32,48,74,.35);font-variant-numeric:tabular-nums;white-space:nowrap}
   .deck-total.bad{background:var(--bad)}
@@ -263,6 +274,30 @@
   .fx10-cell .fx10-name{font-size:11.5px;font-weight:800;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
   .fx10-cell .fx10-note{font-size:9.5px;font-weight:800;color:var(--ink2);line-height:1}
   .gacha-fx10 .fx-close{min-width:170px}
+  /* ドロップ報酬抽選 overlay */
+  .drop-fx{display:none}
+  .drop-fx.show{display:flex;position:fixed;inset:0;z-index:80;background:rgba(14,18,38,.9);
+    align-items:center;justify-content:center;padding:20px;flex-direction:column;gap:12px;text-align:center}
+  .drop-fx .fx-title{color:#fff;font-size:22px;font-weight:800;text-shadow:0 3px 0 rgba(0,0,0,.4);margin:0}
+  .drop-fx .fx-slot{color:#ffe9a8;font-size:13px;font-weight:800;margin:0}
+  .drop-fx .fx-img{width:min(64vw,290px);aspect-ratio:1/1;object-fit:cover;object-position:50% 8%;
+    border-radius:24px;border:4px solid #fff;box-shadow:0 0 0 6px rgba(255,183,3,.55),0 18px 40px rgba(0,0,0,.5);background:#fff}
+  .drop-fx .fx-img.pop{animation:fxpop .5s cubic-bezier(.2,1.6,.4,1)}
+  .drop-fx .fx-miss{width:min(64vw,290px);aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;
+    border-radius:24px;border:4px dashed rgba(255,255,255,.7);color:#fff;font-size:52px;font-weight:800;
+    letter-spacing:.1em;text-shadow:0 3px 0 rgba(0,0,0,.4);background:rgba(255,255,255,.08)}
+  .drop-fx .fx-miss[hidden]{display:none}
+  .drop-fx .fx-miss.pop{animation:fxpop .5s cubic-bezier(.2,1.6,.4,1)}
+  .drop-fx .fx-name{color:#fff;font-size:24px;font-weight:800;text-shadow:0 3px 0 rgba(0,0,0,.4);margin:0;min-height:30px}
+  .drop-fx .fx-text{color:#ffe9a8;font-size:14px;font-weight:800;line-height:1.6;margin:0;min-height:22px}
+  .drop-fx .fx-close{min-width:170px}
+  /* 手札のリーダーバッジ */
+  .note-card .leader-badge{position:absolute;top:-7px;left:-4px;z-index:2;background:linear-gradient(135deg,#ffb703,#ffd166);
+    color:#5c3500;font-size:8.5px;font-weight:800;border:1.5px solid #fff;border-radius:999px;padding:1px 6px;
+    box-shadow:0 2px 4px rgba(32,48,74,.3);text-shadow:none;line-height:1.3}
+  /* キャラ詳細のリーダー説明 */
+  .modal-card .mc-leader{margin-top:8px;background:var(--panel2);border:1.5px solid var(--line);border-radius:12px;padding:8px 11px;font-size:12px;line-height:1.55;font-weight:700}
+  .modal-card .mc-leader b{color:var(--gold);display:block;font-size:11px;letter-spacing:.05em}
   @media (max-width:480px){
     .fx10-grid{gap:6px}
     .fx10-cell{padding:4px 3px 5px;border-width:2.5px}
@@ -555,7 +590,7 @@
     .home-stage-btn .hs-lock{font-size:10px;padding:3px 8px}
   }
   @media (prefers-reduced-motion: reduce){
-    .enemy-art.hit,.dmg-float.show,.gacha-fx .fx-img.pop,.fx10-cell{animation:none}
+    .enemy-art.hit,.dmg-float.show,.gacha-fx .fx-img.pop,.fx10-cell,.drop-fx .fx-img.pop,.drop-fx .fx-miss.pop{animation:none}
     .rar3::after{animation:none}
     .bar > i,.note-card{transition:none}
   }
@@ -649,7 +684,8 @@
         <li>手札は<b>ドラッグ</b>でゾーンへ。タップで選んでゾーンをタップでも置ける。置くと空いた枠にすぐ次の精霊が補充されるよ。</li>
         <li>4体置くと<b>自動で攻撃</b>。ダメージは<b>和音の3体の攻撃力の合計 ÷ 2</b>。和音にならなかったゾーンは0ダメージ。</li>
         <li><b>弱点 ×1.5</b>、<b>完全終止 ×2.0</b>、<b>和声解決 ×1.6</b>、さらに各精霊の<b>スキル</b>が重なって掛け算される。</li>
-        <li>クリアすると、そのステージの<b>敵キャラが30%でドロップ</b>（<b>Stage 1のオトスライムは初回クリアで必ずドロップ</b>）。手に入れたキャラは編成に入れられるよ（同じキャラは1枚まで）。</li>
+        <li>クリアすると、<b>報酬抽選</b>（基本1枠・各枠30%）でそのステージの<b>敵キャラがドロップ</b>（<b>Stage 1のオトスライムは初回クリアで1枠目に必ずドロップ</b>）。<b>リーダーの運</b>が高いと抽選枠が増える（運50で+1枠確定、運100＝運極で+2枠確定、最大3枠）。手に入れたキャラは編成に入れられるよ（同じキャラは1枚まで）。</li>
+        <li><b>リーダー</b>は編成画面でデッキの中から1体選ぶ。バトル開始時、リーダーは必ず<b>手札の左端</b>に置かれる。</li>
         <li>ノーマルクエストは<b>順番に解放</b>される。Stage 1をクリアすると Stage 2 が開く。<b>イベントクエストは最初から遊べる</b>。</li>
         <li>「コウメイ降臨！」は、<b>2つの和音が両方成立しないとダメージが全部無効</b>。さらに開始から<b>5ターン以内に和声解決</b>を組まないと即死攻撃が飛んでくる。</li>
         <li>「ブラックアダー・ドラゴン」は、<b>ブラックアダー</b>（片方の和音が aug、もう片方にその aug ルートの全音下のベース音）を成立させないと、<b>竜の鱗でダメージ半減</b>。成立すると aug側の和音に弱点 ×1.5。</li>
@@ -676,6 +712,7 @@
       </div>
       <span class="deck-total" id="deckTotal"></span>
     </div>
+    <p class="deck-note">★ リーダー：バトル開始時に必ず手札の左端に置かれるよ。リーダーの運が高いと、クエストクリア時の報酬抽選枠が増える（運50で+1枠確定、運100＝運極で+2枠確定、最大3枠）。</p>
     <div class="deck-list-scroll" id="deckListEdit"></div>
     <div class="deck-foot">
       <button class="sub-btn" id="deckResetBtn" type="button" style="flex:0 0 auto">リセット</button>
@@ -783,7 +820,7 @@
         <tr><td>完全終止 ― 和音1が V（属和音）の Major → 和音2が I の Major（例：G Major → C Major）</td><td>×2.0</td></tr>
         <tr><td>和声解決 ― 和音1が aug / dim / sus4 → 和音2が Major / Minor</td><td>×1.6</td></tr>
       </table>
-      <p>終止や解決を連続で決めるとコンボ表示が伸びる。ガチャで同じ精霊を引くと運が +1 され、ATK +5 の重複ボーナスが付く（最大 +20）。ステージクリアでは、そのステージの敵キャラが30%の確率でドロップし、仲間になる（重複ドロップでも運が +1 される）。ただし Stage 1 のオトスライムだけは、初回クリアで必ずドロップする。</p>
+      <p>終止や解決を連続で決めるとコンボ表示が伸びる。ガチャで同じ精霊を引くと運が +1 され、ATK +5 の重複ボーナスが付く（最大 +20）。ステージクリアでは、報酬抽選（基本1枠、各枠30%）でそのステージの敵キャラがドロップし、仲間になる（重複ドロップでも運が +1 される）。編成で決めたリーダーは、バトル開始時に手札の左端に置かれ、リーダーの運が高いほど報酬抽選枠が増える（運50で+1枠確定、運100＝運極で+2枠確定、最大3枠）。ただし Stage 1 のオトスライムだけは、初回クリアで1枠目に必ずドロップする。</p>
     </div>
   </details>
 
@@ -864,6 +901,16 @@
   <button class="sub-btn fx-close" id="gachaFx10Close" type="button">閉じる</button>
 </div>
 
+<div class="drop-fx" id="dropFx" aria-live="polite">
+  <p class="fx-title">🎁 報酬抽選</p>
+  <p class="fx-slot" id="dropFxSlot"></p>
+  <img class="fx-img" id="dropFxImg" alt="">
+  <div class="fx-miss" id="dropFxMiss" hidden>ハズレ</div>
+  <p class="fx-name" id="dropFxName"></p>
+  <p class="fx-text" id="dropFxText"></p>
+  <button class="sub-btn fx-close" id="dropFxBtn" type="button" hidden>次の枠へ ▶</button>
+</div>
+
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -923,6 +970,19 @@
     if (stageIdx===0 && firstClear) return true;
     return Math.random() < DROP_RATE;
   }
+  // 報酬抽選枠：基本1枠 ＋ リーダーの運による追加枠。
+  // 運1〜50：追加1枠目の確率＝運÷50（運50で確定）。運51〜100：+1枠確定 ＋ 2枠目の確率＝(運−50)÷50（運100＝運極で確定、合計3枠）
+  function rewardSlots(leaderLuck){
+    var l = Math.max(1, Math.min(100, leaderLuck || 1));
+    var slots = 1;
+    if (l <= 50){
+      if (Math.random() < l/50) slots += 1;
+    } else {
+      slots += 1;
+      if (Math.random() < (l-50)/50) slots += 1;
+    }
+    return slots;
+  }
   // 運：全員1からスタート。重複（ガチャ／ドロップ）で +1
   var luck = {}, owned = {};
   CHARS.forEach(function(c){ luck[c.id] = 1; owned[c.id] = !c.drop && !c.gacha; });
@@ -937,6 +997,12 @@
   var deckSet = {};   // キャラid -> true
   function resetDeck(){ deckSet = {}; for (var i=0;i<12;i++) deckSet[i] = true; }   // 初期デッキは12精霊を1体ずつ
   resetDeck();
+  // リーダー：デッキの中の1体。バトル開始時に手札の左端に置かれ、運で報酬抽選枠が増える
+  var leaderId = 0;
+  function ensureLeader(){
+    var ids = deckIds();
+    if (ids.length && ids.indexOf(leaderId)===-1) leaderId = ids[0];
+  }
   function deckIds(){ return CHARS.filter(function(c){ return deckSet[c.id]; }).map(function(c){ return c.id; }); }
   function deckArray(){ return deckIds(); }
   function deckHp(){
@@ -1234,7 +1300,7 @@
       var d = document.createElement("div");
       d.className = "party-face";
       d.style.setProperty("--nc", NOTE_COLORS[charPc(id)]);
-      d.innerHTML = '<img src="'+c.img+'" alt="'+c.name+'"><span>'+noteName(charPc(id))+'</span>';
+      d.innerHTML = '<img src="'+c.img+'" alt="'+c.name+'"><span>'+(id===leaderId ? "★ " : "")+noteName(charPc(id))+'</span>';
       row.appendChild(d);
     });
   }
@@ -1312,9 +1378,10 @@
       + '<span>ATK <b>'+effAtk(id)+'</b>'+(bonus>0 ? '（基本 '+c.atk+' ＋ 重複 '+bonus+'）' : '')+'</span>'
       + '<span>HP <b>'+c.hp+'</b></span>'
       + '<span>運 <b>'+luck[id]+'</b></span>'
-      + '<span>'+(deckSet[id] ? 'デッキに <b>編成中</b>' : 'デッキに <b>未編成</b>')+'</span>'
+      + '<span>'+(deckSet[id] ? 'デッキに <b>編成中</b>'+(id===leaderId ? '（<b>リーダー</b>）' : '') : 'デッキに <b>未編成</b>')+'</span>'
       + '</div></div></div>'
       + '<div class="mc-skill"><b>スキル</b>'+c.skill+'</div>'
+      + (id===leaderId ? '<div class="mc-leader"><b>★ リーダー</b>バトル開始時に手札の左端に置かれる。運 '+luck[id]+' の効果で、クエストクリア時の報酬抽選枠が増える（運50で+1枠確定／運100＝運極で+2枠確定、最大3枠）。</div>' : '')
       + '<button class="sub-btn mc-close" id="charaModalClose" type="button">閉じる</button>';
     $("charaModal").className = "modal show";
     $("charaModalClose").addEventListener("click", closeCharaModal);
@@ -1325,25 +1392,34 @@
 
   /* ============ 編成（同じキャラは1枚まで：キャラごとの入れる／外すトグル） ============ */
   var tempDeck = null;   // キャラid -> true/false
+  var tempLeader = null; // 編成編集中のリーダー（キャラid）
   function openDeckEditor(){
     tempDeck = {};
     ownedIds().forEach(function(id){ tempDeck[id] = !!deckSet[id]; });
+    tempLeader = leaderId;
     renderDeckEditor();
     showView("deck");
   }
   function tempDeckCount(){ var t=0; Object.keys(tempDeck).forEach(function(k){ if (tempDeck[k]) t++; }); return t; }
   function tempDeckHp(){ var t=0; Object.keys(tempDeck).forEach(function(k){ if (tempDeck[k]) t += CHARS[k].hp; }); return t; }
   function renderDeckEditor(){
+    // リーダーがデッキから外れていたら、デッキ内の別のキャラへ自動で移す
+    var inDeckIds = ownedIds().filter(function(id){ return tempDeck[id]; });
+    if (inDeckIds.indexOf(tempLeader)===-1) tempLeader = inDeckIds.length ? inDeckIds[0] : null;
     var el = $("deckListEdit");
     el.innerHTML = "";
     ownedIds().forEach(function(id){
       var c = CHARS[id];
+      var isLeader = tempLeader===id;
       var row = document.createElement("div");
-      row.className = "deck-row" + starCls(c.star);
+      row.className = "deck-row" + starCls(c.star) + (isLeader ? " is-leader" : "");
       row.innerHTML = '<img src="'+c.img+'" alt="'+c.name+'">'
         + '<div class="dr-main"><span class="dr-name">'+c.name+'（'+noteName(charPc(id))+'）</span>'
         + '<span class="dr-sub">ATK '+effAtk(id)+' ／ HP '+c.hp+' ／ 運 '+luck[id]+' ／ ★'+c.star+'</span></div>'
-        + '<button class="deck-toggle'+(tempDeck[id] ? " in" : "")+'" type="button" data-toggle="'+id+'" aria-pressed="'+(tempDeck[id] ? "true" : "false")+'" aria-label="'+c.name+'の編成を切り替える">'+(tempDeck[id] ? "編成中 ✓" : "入れる")+'</button>';
+        + '<div class="dr-btns">'
+        + '<button class="leader-btn'+(isLeader ? " on" : "")+'" type="button" data-leader="'+id+'" '+(tempDeck[id] ? "" : "disabled")+' aria-pressed="'+(isLeader ? "true" : "false")+'" aria-label="'+c.name+'をリーダーにする">'+(isLeader ? "★ リーダー" : "リーダーにする")+'</button>'
+        + '<button class="deck-toggle'+(tempDeck[id] ? " in" : "")+'" type="button" data-toggle="'+id+'" aria-pressed="'+(tempDeck[id] ? "true" : "false")+'" aria-label="'+c.name+'の編成を切り替える">'+(tempDeck[id] ? "編成中 ✓" : "入れる")+'</button>'
+        + '</div>';
       el.appendChild(row);
     });
     var total = tempDeckCount();
@@ -1361,20 +1437,33 @@
         renderDeckEditor();
       });
     }
+    var lbtns = el.querySelectorAll("[data-leader]");
+    for (var j=0;j<lbtns.length;j++){
+      lbtns[j].addEventListener("click", function(){
+        var id = parseInt(this.getAttribute("data-leader"), 10);
+        if (!tempDeck[id]) return;   // リーダーはデッキ内のキャラからのみ選べる
+        tempLeader = id;
+        playNote(charPc(id));
+        renderDeckEditor();
+      });
+    }
   }
   $("deckBackBtn").addEventListener("click", function(){ showView("chara"); });
   $("deckResetBtn").addEventListener("click", function(){
     tempDeck = {};
     ownedIds().forEach(function(id){ tempDeck[id] = id < 12; });   // 12精霊を1体ずつ
+    tempLeader = 0;
     renderDeckEditor();
   });
   $("deckSaveBtn").addEventListener("click", function(){
     if (tempDeckCount()!==12) return;
     deckSet = {};
     Object.keys(tempDeck).forEach(function(k){ if (tempDeck[k]) deckSet[k] = true; });
+    leaderId = (tempLeader!=null && deckSet[tempLeader]) ? tempLeader : deckIds()[0];
     tempDeck = null;
+    tempLeader = null;
     renderDeckList();
-    saveGame();   // 編成を保存
+    saveGame();   // 編成とリーダーを保存
     showView("chara");
   });
 
@@ -1552,6 +1641,90 @@
     renderGacha();
   });
 
+  /* ============ ドロップ報酬抽選の演出（クリア後にガチャ風に1枠ずつ開く） ============ */
+  var dropFxState = null, dropTimer = null;
+  function startDropFx(results){
+    if (!results || !results.length){ closeDropFx(); return; }
+    dropFxState = {results: results, idx: 0};
+    $("tabBar").hidden = true;                       // 演出中はタブを隠す
+    $("dropFx").className = "drop-fx show";
+    runDropSlot();
+  }
+  function runDropSlot(){
+    var st = dropFxState;
+    if (!st) return;
+    $("dropFxSlot").textContent = "報酬抽選 " + (st.idx+1) + " / " + st.results.length + " 枠目";
+    $("dropFxName").textContent = "";
+    $("dropFxText").textContent = "……";
+    $("dropFxBtn").hidden = true;
+    $("dropFxMiss").hidden = true;
+    var img = $("dropFxImg");
+    img.hidden = false;
+    img.classList.remove("pop");
+    // ガチャ演出と同じく、結果が出るまで画像を回す
+    var spinImgs = SPIRITS.map(function(s){ return s.img; }).concat([CHARS[18].img]);
+    var spins = 0;
+    if (dropTimer) clearInterval(dropTimer);
+    dropTimer = setInterval(function(){
+      var ri = Math.floor(Math.random()*spinImgs.length);
+      img.src = spinImgs[ri];
+      img.alt = "";
+      playNote(ri<12 ? ri : 4);
+      spins++;
+      if (spins >= 9){
+        clearInterval(dropTimer); dropTimer = null;
+        revealDropSlot();
+      }
+    }, 95);
+  }
+  function revealDropSlot(){
+    var st = dropFxState;
+    if (!st) return;
+    var r = st.results[st.idx];
+    var img = $("dropFxImg");
+    var btn = $("dropFxBtn");
+    btn.textContent = (st.idx >= st.results.length-1) ? "閉じる" : "次の枠へ ▶";
+    if (r.hit){
+      var ch = CHARS[r.id];
+      img.hidden = false;
+      $("dropFxMiss").hidden = true;
+      img.src = ch.img;
+      img.alt = ch.name + "のイラスト";
+      img.classList.remove("pop"); void img.offsetWidth; img.classList.add("pop");
+      $("dropFxName").textContent = ch.name + "（" + noteName(charPc(r.id)) + " のキャラ ★" + ch.star + "）";
+      $("dropFxText").innerHTML = r.isNew
+        ? (r.guaranteed ? "初回クリア確定ドロップ！ " : "") + "新キャラ ゲット！ キャラ画面・編成で使えるようになった。ATK " + effAtk(r.id) + " ／ HP " + ch.hp + " ／ 運 " + r.luckAfter
+        : (r.guaranteed ? "初回クリア確定ドロップ！ " : "") + "重複ドロップ！ 運 " + r.luckBefore + " → " + r.luckAfter;
+      playChord([charPc(r.id), (charPc(r.id)+4)%12, (charPc(r.id)+7)%12], 0);
+    } else {
+      img.hidden = true;
+      var miss = $("dropFxMiss");
+      miss.hidden = false;
+      miss.classList.remove("pop"); void miss.offsetWidth; miss.classList.add("pop");
+      $("dropFxName").textContent = "";
+      $("dropFxText").textContent = "キャラはドロップしなかった…";
+      playHit(false);
+    }
+    btn.hidden = false;
+  }
+  $("dropFxBtn").addEventListener("click", function(){
+    if (!dropFxState) return;
+    if (dropFxState.idx < dropFxState.results.length-1){
+      dropFxState.idx++;
+      runDropSlot();
+    } else {
+      closeDropFx();
+    }
+  });
+  function closeDropFx(){
+    if (dropTimer){ clearInterval(dropTimer); dropTimer = null; }
+    $("dropFx").className = "drop-fx";
+    dropFxState = null;
+    if (state) state.dropFxActive = false;
+    $("tabBar").hidden = (view==="battle");
+    renderBanner();   // 演出が終わったら結果バナーを出す
+  }
+
   /* ============ バトル ============ */
   var handEl = $("hand"), logEl = $("logList");
   // 敵の指定音：ゾーンごとに独立に、ステージ弱点の和音が作りやすくなる音から選ぶ
@@ -1584,14 +1757,16 @@
     newGame(stageIdx);
   }
   function newGame(stageIdx){
-    var deck = shuffle(deckArray());
+    ensureLeader();
+    // リーダーは必ず手札の左端（1枚目）。残り3枚と山札は通常どおりシャッフルして引く
+    var restDeck = shuffle(deckArray().filter(function(id){ return id !== leaderId; }));
     state = {
       stage: stageIdx,
       enemyHp: STAGES[stageIdx].hp,
       playerHp: deckHp(),
       playerMax: deckHp(),
-      hand: deck.slice(0,4),
-      drawPile: deck.slice(4),
+      hand: [leaderId].concat(restDeck.slice(0,3)),
+      drawPile: restDeck.slice(3),
       discard: [],
       zones: [[], []],
       designated: [pickDesignated(stageIdx,0), pickDesignated(stageIdx,1)],
@@ -1606,10 +1781,12 @@
       augDone: false,
       resLeft: stageIdx===4 ? 5 : null,
       resDone: false,
-      dropInfo: null
+      dropResults: null,
+      dropFxActive: false
     };
     renderAll(true);
     log("— " + STAGES[stageIdx].name + " 開始（敵HP " + STAGES[stageIdx].hp + " ／ 自分HP " + state.playerMax + "） —");
+    log("リーダー " + CHARS[leaderId].name + "（運 " + luck[leaderId] + "）が手札の左端に置かれた");
     if (stageIdx===1) log('<span class="hurt">⚠ 3ターン以内に aug を作らないと即死攻撃！</span>');
     if (stageIdx===4){
       log('<span class="hurt">⚠ ギミック：2つの和音が両方成立しないとダメージは全て無効！</span>');
@@ -1624,7 +1801,7 @@
   // デッキ表示（表記切替に追従）
   function renderDeckList(){
     $("deckList").innerHTML = deckIds().map(function(id){
-      return "<span>"+CHARS[id].name+"（"+noteName(charPc(id))+"）</span>";
+      return "<span>"+CHARS[id].name+"（"+noteName(charPc(id))+(id===leaderId ? "・リーダー" : "")+"）</span>";
     }).join("");
     $("skillRows").innerHTML = ownedIds().map(function(id){
       return "<tr><td>"+CHARS[id].name+"</td><td>"+noteName(charPc(id))+"</td><td>"+CHARS[id].skill+"</td></tr>";
@@ -1804,7 +1981,7 @@
       b.disabled = state.over || state.busy;
       b.setAttribute("aria-pressed", idx===state.selHand ? "true":"false");
       b.setAttribute("aria-label", CHARS[id].name+"（"+NOTES[charPc(id)].jp+"・"+NOTES[charPc(id)].en+"、ATK "+effAtk(id)+"）");
-      b.innerHTML = handInner(id);
+      b.innerHTML = handInner(id) + (id===leaderId ? '<span class="leader-badge">リーダー</span>' : '');
       handEl.appendChild(b);
     });
   }
@@ -1812,17 +1989,19 @@
   function renderBanner(){
     var bn = $("banner");
     if (!state || !state.over){ bn.className = "banner"; return; }
+    if (state.dropFxActive){ bn.className = "banner"; return; }   // ドロップ演出中はバナーを出さない
     var win = state.enemyHp <= 0;
     bn.className = "banner show";
     $("bannerCard").className = "banner-card " + (win ? "win" : "lose");
     $("bannerTitle").textContent = win ? "🎉 ステージクリア！" : "💥 敗北…";
     var dropTxt = "";
-    if (win && state.dropInfo){
-      var dc = CHARS[state.dropInfo.id];
-      var lead = state.dropInfo.guaranteed ? " 初回クリア確定ドロップ！ " : " さらに ";
-      dropTxt = state.dropInfo.isNew
-        ? lead + dc.name + " が仲間になった（キャラ画面・編成で使えるよ）。"
-        : lead + dc.name + " が重複ドロップ！ 運が " + luck[dc.id] + " になった。";
+    if (win && state.dropResults && state.dropResults.length){
+      var parts = state.dropResults.map(function(r){
+        if (!r.hit) return "ハズレ";
+        var dc = CHARS[r.id];
+        return r.isNew ? dc.name + " が仲間になった" : dc.name + " 重複（運 " + r.luckAfter + "）";
+      });
+      dropTxt = " 報酬抽選" + state.dropResults.length + "枠：" + parts.join("／") + "。";
     }
     $("bannerText").textContent = win
       ? (STAGES[state.stage].title || STAGES[state.stage].name) + " を " + state.turn + " ターンでクリア！ 音晶石 +" + CLEAR_REWARD + " ゲット（所持 " + stones + "）。" + dropTxt
@@ -2054,24 +2233,34 @@
       renderStones();
       setTimeout(function(){ playHit(true); }, 250);
       log('<span class="bonus">敵を倒した！ステージクリア 🎉 音晶石 +'+CLEAR_REWARD+'</span>');
-      // ドロップ判定：オトスライムは初回クリアで確定、それ以外は30%。初回ドロップは仲間入り、重複は運+1
-      if (rollDrop(state.stage, firstClear)){
-        var did = DROP_CHAR_ID[state.stage];
-        var guaranteed = state.stage===0 && firstClear;
-        if (!owned[did]){
-          owned[did] = true;
-          state.dropInfo = {id:did, isNew:true, guaranteed:guaranteed};
-          log('<span class="bonus">🎁 '+(guaranteed ? '初回クリア確定！ ' : '')+CHARS[did].name+' がドロップ！ 仲間になった！</span>');
+      // 報酬抽選：基本1枠＋リーダーの運で増えた枠。各枠は独立に判定し、1枠目だけ Stage 1 初回確定が適用される。
+      // 当たれば仲間入り（重複は運+1）。結果はこのあとガチャ風の演出で1枠ずつ開く
+      var did = DROP_CHAR_ID[state.stage];
+      var slotCount = rewardSlots(luck[leaderId]);
+      var results = [];
+      log('報酬抽選 '+slotCount+' 枠（リーダー '+CHARS[leaderId].name+'・運 '+luck[leaderId]+'）');
+      for (var si=0; si<slotCount; si++){
+        var hit = (si===0) ? rollDrop(state.stage, firstClear) : (Math.random() < DROP_RATE);
+        if (hit){
+          var isNewDrop = !owned[did];
+          var luckBefore = luck[did];
+          if (isNewDrop) owned[did] = true; else luck[did] += 1;
+          var guaranteed = (si===0 && state.stage===0 && firstClear);
+          results.push({hit:true, id:did, isNew:isNewDrop, luckBefore:luckBefore, luckAfter:luck[did], guaranteed:guaranteed});
+          log('<span class="bonus">🎁 抽選'+(si+1)+'枠目：'+(guaranteed ? '初回クリア確定！ ' : '')+CHARS[did].name+(isNewDrop ? ' がドロップ！ 仲間になった！' : ' が重複ドロップ！ 運が '+luck[did]+' になった')+'</span>');
         } else {
-          luck[did] += 1;
-          state.dropInfo = {id:did, isNew:false, guaranteed:guaranteed};
-          log('<span class="bonus">🎁 '+CHARS[did].name+' が重複ドロップ！ 運が '+luck[did]+' になった</span>');
+          results.push({hit:false, id:did});
+          log('抽選'+(si+1)+'枠目：ハズレ');
         }
-        renderDeckList();
       }
+      state.dropResults = results;
+      renderDeckList();
       saveGame();   // クリア記録・音晶石・ドロップを保存
       state.busy = false;
-      renderAll(false); return;
+      state.dropFxActive = true;   // 演出が終わるまで結果バナーは出さない
+      renderAll(false);
+      startDropFx(results);
+      return;
     }
 
     renderBattle(); renderZones(); renderHand();
@@ -2182,6 +2371,7 @@
     luck = {}; owned = {};
     CHARS.forEach(function(c){ luck[c.id] = 1; owned[c.id] = !c.drop && !c.gacha; });
     resetDeck();
+    leaderId = 0;
     stones = 300;
     cleared = {}; firstClearDone = {};
     soundOn = true; noteMode = "jp";
@@ -2197,6 +2387,7 @@
       luck: luckOut,
       stones: stones,
       deck: deckIds(),
+      leader: leaderId,
       cleared: cleared,
       firstClearDone: firstClearDone,
       soundOn: soundOn,
@@ -2232,6 +2423,9 @@
       });
       if (ids.length===12){ deckSet = {}; ids.forEach(function(id){ deckSet[id] = true; }); }
     }
+    // リーダー：保存値がデッキ内ならそれを、無ければ（旧セーブ含む）デッキの先頭をリーダーにする
+    leaderId = deckIds()[0];
+    if (typeof d.leader==="number" && CHARS[d.leader] && deckSet[d.leader]) leaderId = d.leader;
     if (typeof d.soundOn==="boolean") soundOn = d.soundOn;
     if (d.noteMode==="en" || d.noteMode==="jp") noteMode = d.noteMode;
   }
