@@ -201,11 +201,11 @@
   .deck-total{background:#20304a;color:#fff;border:2.5px solid #fff;border-radius:999px;padding:6px 13px;font-size:12.5px;font-weight:800;box-shadow:0 3px 0 rgba(32,48,74,.35);font-variant-numeric:tabular-nums;white-space:nowrap}
   .deck-total.bad{background:var(--bad)}
   /* ---------- gacha screen ---------- */
-  .gacha-banner{position:relative;flex:0 0 auto;background:var(--panel);border:3px solid #fff;border-radius:20px;box-shadow:var(--shadow);overflow:hidden;min-height:178px;display:flex}
+  .gacha-banner{position:relative;flex:0 0 auto;background:var(--panel);border:3px solid #fff;border-radius:20px;box-shadow:var(--shadow);overflow:hidden;height:204px;display:flex}
   @media (prefers-color-scheme: dark){.gacha-banner{border-color:var(--line)}}
   .gacha-banner .gb-art{flex:0 0 auto;width:42%;max-width:210px}
   .gacha-banner .gb-art img{width:100%;height:100%;display:block;object-fit:cover;object-position:50% 8%}
-  .gacha-banner .gb-main{flex:1 1 auto;min-width:0;padding:13px 40px 12px 13px;display:flex;flex-direction:column;justify-content:center}
+  .gacha-banner .gb-main{flex:1 1 auto;min-width:0;padding:13px 40px 12px 13px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
   .gacha-banner .gb-tag{font-size:10.5px;font-weight:800;color:var(--gold);letter-spacing:.05em}
   .gacha-banner .gb-title{font-size:19px;font-weight:800;line-height:1.3;margin:2px 0 5px}
   .gacha-banner .gb-text{font-size:12px;line-height:1.6;color:var(--ink2);font-weight:700;margin:0}
@@ -226,12 +226,20 @@
   }
   .draw-btn:active{transform:translateY(2px)}
   .draw-btn:disabled{opacity:.5;cursor:default;transform:none;filter:grayscale(.4)}
+  .draw-btn.ten{background:linear-gradient(135deg,#ffb703,#ff6b35);box-shadow:0 5px 0 rgba(160,80,0,.4),0 10px 18px rgba(32,48,74,.2)}
   .gacha-note{font-size:11.5px;line-height:1.55;color:#fff;font-weight:800;text-shadow:0 1px 0 rgba(32,48,74,.35);text-align:center;flex:0 0 auto;margin:0}
   .gacha-result{flex:1 1 auto;min-height:0;overflow-y:auto;background:var(--panel);border:3px solid #fff;border-radius:18px;padding:10px 14px;box-shadow:var(--shadow);font-size:13px;line-height:1.65;font-weight:500}
   @media (prefers-color-scheme: dark){.gacha-result{border-color:var(--line)}}
   .gacha-result h3{margin:0 0 5px;font-size:13.5px;font-weight:800}
   .gacha-result .gr-name{font-weight:800;font-size:15px}
   .gacha-result .bonus{color:var(--gold);font-weight:800}
+  .gacha-result .gr-list{margin:4px 0 0;padding:0;list-style:none}
+  .gacha-result .gr-list li{display:flex;align-items:center;gap:8px;padding:4px 0;border-top:1px dashed var(--line)}
+  .gacha-result .gr-list li:first-child{border-top:none}
+  .gacha-result .gr-list img{width:34px;height:34px;flex:0 0 auto;object-fit:cover;object-position:50% 10%;border-radius:9px;background:#fff}
+  .gacha-result .gr-list .gr-lname{font-weight:800}
+  .gr-badge{flex:0 0 auto;font-size:10.5px;font-weight:800;border-radius:999px;padding:2px 8px;background:var(--panel2);border:1.5px solid var(--line);color:var(--ink2);white-space:nowrap}
+  .gr-badge.new{background:linear-gradient(135deg,#ffb703,#ffd166);color:#5c3500;border-color:#fff}
   /* gacha演出 overlay */
   .gacha-fx{display:none}
   .gacha-fx.show{display:flex;position:fixed;inset:0;z-index:80;background:rgba(14,18,38,.9);
@@ -243,6 +251,24 @@
   .gacha-fx .fx-name{color:#fff;font-size:26px;font-weight:800;text-shadow:0 3px 0 rgba(0,0,0,.4);margin:0}
   .gacha-fx .fx-text{color:#ffe9a8;font-size:14px;font-weight:800;line-height:1.6;margin:0;min-height:22px}
   .gacha-fx .fx-close{min-width:170px}
+  /* 10連結果 overlay */
+  .gacha-fx10{display:none}
+  .gacha-fx10.show{display:flex;position:fixed;inset:0;z-index:80;background:rgba(14,18,38,.92);
+    align-items:center;justify-content:center;padding:16px;flex-direction:column;gap:12px;text-align:center;overflow-y:auto}
+  .gacha-fx10 .fx10-title{color:#fff;font-size:21px;font-weight:800;text-shadow:0 3px 0 rgba(0,0,0,.4);margin:0}
+  .fx10-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;width:100%;max-width:600px}
+  .fx10-cell{background:var(--panel);border:3px solid #fff;border-radius:14px;padding:5px 4px 6px;color:var(--ink);
+    display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;animation:fxpop .45s cubic-bezier(.2,1.6,.4,1)}
+  .fx10-cell img{width:100%;aspect-ratio:1/1;display:block;object-fit:cover;object-position:50% 8%;border-radius:9px;background:#fff}
+  .fx10-cell .fx10-name{font-size:11.5px;font-weight:800;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  .fx10-cell .fx10-note{font-size:9.5px;font-weight:800;color:var(--ink2);line-height:1}
+  .gacha-fx10 .fx-close{min-width:170px}
+  @media (max-width:480px){
+    .fx10-grid{gap:6px}
+    .fx10-cell{padding:4px 3px 5px;border-width:2.5px}
+    .fx10-cell .fx10-name{font-size:10px}
+    .fx10-cell .gr-badge{font-size:9px;padding:1px 6px}
+  }
   /* ---------- tab bar ---------- */
   .tabbar{
     flex:0 0 auto;display:flex;gap:5px;background:var(--panel);border:3px solid #fff;border-radius:19px;
@@ -461,8 +487,10 @@
     .home-stage-btn .hs-name{font-size:14px}
     .showcase .sc-art{width:84px;height:96px}
     .showcase .sc-name{font-size:18px}
+    .gacha-banner{height:252px}
     .gacha-banner .gb-main{padding-right:38px;padding-left:10px}
     .gacha-banner .gb-title{font-size:16.5px}
+    .gacha-banner .gb-text{font-size:11.5px;line-height:1.55}
     .modal-card .mc-art{width:96px;height:124px}
   }
   @media (max-height:700px){
@@ -527,7 +555,7 @@
     .home-stage-btn .hs-lock{font-size:10px;padding:3px 8px}
   }
   @media (prefers-reduced-motion: reduce){
-    .enemy-art.hit,.dmg-float.show,.gacha-fx .fx-img.pop{animation:none}
+    .enemy-art.hit,.dmg-float.show,.gacha-fx .fx-img.pop,.fx10-cell{animation:none}
     .rar3::after{animation:none}
     .bar > i,.note-card{transition:none}
   }
@@ -664,10 +692,11 @@
     <div class="gacha-banner" id="gachaBanner"></div>
     <div class="gb-dots" id="gachaDots" aria-hidden="true"></div>
     <button class="draw-btn" id="drawBtn" type="button">1回引く（音晶石 100）</button>
-    <p class="gacha-note">排出率：★1 精霊 95%（12体均等）／ ★2 ミーナ 5%（ガチャ限定の目玉キャラ）。ミーナは引くと所持になり、編成に入れられる。重複したら運 +1＆ ATK +5（ATKボーナスは最大 +20）。音晶石はステージクリアで +50 もらえる。</p>
+    <button class="draw-btn ten" id="draw10Btn" type="button">10回引く（音晶石 1000）</button>
+    <p class="gacha-note">排出率：★1 精霊 95%（12体均等）／ ★2 ミーナ 5%（ガチャ限定の目玉キャラ）。10回引きも排出率は同じで、★2確定などの保証はないよ。ミーナは引くと所持になり、編成に入れられる。重複したら運 +1＆ ATK +5（ATKボーナスは最大 +20）。音晶石はステージクリアで +50 もらえる。</p>
     <section class="gacha-result" aria-label="ガチャ結果">
       <h3>結果</h3>
-      <div id="gachaResult">まだ引いていないよ。「1回引く」を押してみよう。</div>
+      <div id="gachaResult">まだ引いていないよ。「1回引く」か「10回引く」を押してみよう。</div>
     </section>
   </div>
 
@@ -829,6 +858,12 @@
   <button class="sub-btn fx-close" id="gachaFxClose" type="button" hidden>閉じる</button>
 </div>
 
+<div class="gacha-fx10" id="gachaFx10" aria-live="polite">
+  <p class="fx10-title">10連ガチャ結果</p>
+  <div class="fx10-grid" id="gachaFx10Grid"></div>
+  <button class="sub-btn fx-close" id="gachaFx10Close" type="button">閉じる</button>
+</div>
+
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -914,6 +949,7 @@
   /* ============ 経済（音晶石） ============ */
   var stones = 300;
   var GACHA_COST = 100;
+  var GACHA_COST10 = 1000;
   var CLEAR_REWARD = 50;
 
   var STAGES = [
@@ -1374,6 +1410,19 @@
     var btn = $("drawBtn");
     btn.disabled = gachaBusy || stones < GACHA_COST;
     btn.textContent = stones < GACHA_COST ? "音晶石が足りない（100必要）" : "1回引く（音晶石 100）";
+    var btn10 = $("draw10Btn");
+    btn10.disabled = gachaBusy || stones < GACHA_COST10;
+    btn10.textContent = stones < GACHA_COST10 ? "音晶石が足りない（1000必要）" : "10回引く（音晶石 1000）";
+  }
+  // 排出率：★2 ミーナ（id 18・ガチャ限定）5% ／ ★1 精霊12体 合計95%（均等）。ドロップキャラは排出されない
+  function rollGachaCid(){
+    return Math.random() < 0.05 ? 18 : Math.floor(Math.random()*12);
+  }
+  // 1回分の結果を所持／運へ反映し、新規入手かどうかを返す（10連の中で同じキャラが複数回出たら、その分だけ運が上がる）
+  function applyGachaCid(cid){
+    var isNew = !owned[cid];
+    if (isNew){ owned[cid] = true; } else { luck[cid] += 1; }
+    return isNew;
   }
   $("drawBtn").addEventListener("click", function(){
     if (gachaBusy || stones < GACHA_COST) { renderGacha(); return; }
@@ -1382,8 +1431,7 @@
     saveGame();   // 音晶石の消費を保存
     gachaBusy = true;
     renderStones(); renderGacha();
-    // 排出率：★2 ミーナ（id 18・ガチャ限定）5% ／ ★1 精霊12体 合計95%（均等）。ドロップキャラは排出されない
-    var cid = Math.random() < 0.05 ? 18 : Math.floor(Math.random()*12);
+    var cid = rollGachaCid();
     var ch = CHARS[cid], cpc = charPc(cid);
     var isNew = !owned[cid];
     var fx = $("gachaFx"), img = $("gachaFxImg");
@@ -1403,12 +1451,8 @@
       spins++;
       if (spins >= 11){
         clearInterval(gachaTimer); gachaTimer = null;
-        if (isNew){
-          owned[cid] = true;                          // ミーナ初入手：所持になる（キャラ画面・編成に現れる）
-          renderDeckList();
-        } else {
-          luck[cid] += 1;                             // 重複：運 +1
-        }
+        applyGachaCid(cid);                           // 新規なら所持に、重複なら運 +1
+        if (isNew) renderDeckList();                  // ミーナ初入手：キャラ画面・編成に現れる
         saveGame();                                   // 所持／運を保存
         img.src = ch.img;
         img.alt = ch.name + "のイラスト";
@@ -1434,6 +1478,75 @@
   });
   $("gachaFxClose").addEventListener("click", function(){
     $("gachaFx").className = "gacha-fx";
+    gachaBusy = false;
+    if (view!=="battle") $("tabBar").hidden = false;
+    renderGacha();
+  });
+  /* ---------- 10連ガチャ（1000石・保証なし／排出率は1回引きと同じ） ---------- */
+  $("draw10Btn").addEventListener("click", function(){
+    if (gachaBusy || stones < GACHA_COST10) { renderGacha(); return; }
+    ensureAudio();
+    stones -= GACHA_COST10;
+    saveGame();   // 音晶石の消費を保存
+    gachaBusy = true;
+    renderStones(); renderGacha();
+    // 10回分をまとめて抽選し、結果を順に反映する（同じキャラが複数回出たら、その分だけ運が上がる）
+    var results = [], anyNew = false;
+    for (var i=0; i<10; i++){
+      var cid = rollGachaCid();
+      var isNew = applyGachaCid(cid);
+      if (isNew) anyNew = true;
+      results.push({cid:cid, isNew:isNew, luck:luck[cid]});
+    }
+    saveGame();                                   // 所持／運を保存
+    if (anyNew) renderDeckList();
+    // 結果パネルにも10体分を一覧で残す
+    var listHtml = '<span class="gr-name">10連ガチャの結果</span><ul class="gr-list">';
+    results.forEach(function(r){
+      var ch = CHARS[r.cid];
+      listHtml += '<li><img src="'+ch.img+'" alt="'+ch.name+'のイラスト">'
+        + '<span class="gr-lname">'+ch.name+'</span><span>（'+noteName(charPc(r.cid))+(r.cid===18 ? ' のキャラ ★2' : ' の精霊 ★1')+'）</span>'
+        + (r.isNew ? '<span class="gr-badge new">NEW!</span>' : '<span class="gr-badge">運 +1（運 '+r.luck+'）</span>')
+        + '</li>';
+    });
+    $("gachaResult").innerHTML = listHtml + '</ul>';
+    // 演出：まず単体演出オーバーレイで画像を回し、そのあと10体一覧を表示する（演出中はタブを隠す）
+    var fx = $("gachaFx"), img = $("gachaFxImg");
+    $("tabBar").hidden = true;
+    $("gachaFxName").textContent = "";
+    $("gachaFxText").textContent = "10連ガチャ……";
+    $("gachaFxClose").hidden = true;
+    img.classList.remove("pop");
+    fx.className = "gacha-fx show";
+    var spinImgs = SPIRITS.map(function(s){ return s.img; }).concat([CHARS[18].img]);
+    var spins = 0;
+    gachaTimer = setInterval(function(){
+      var ri = Math.floor(Math.random()*spinImgs.length);
+      img.src = spinImgs[ri];
+      img.alt = "";
+      playNote(ri<12 ? ri : 4);
+      spins++;
+      if (spins >= 11){
+        clearInterval(gachaTimer); gachaTimer = null;
+        fx.className = "gacha-fx";
+        var grid = "";
+        results.forEach(function(r){
+          var ch = CHARS[r.cid];
+          grid += '<div class="fx10-cell'+(r.cid===18 ? ' rar2' : '')+'">'
+            + '<img src="'+ch.img+'" alt="'+ch.name+'のイラスト">'
+            + '<span class="fx10-name">'+ch.name+'</span>'
+            + '<span class="fx10-note">'+noteName(charPc(r.cid))+(r.cid===18 ? ' ★2' : ' ★1')+'</span>'
+            + (r.isNew ? '<span class="gr-badge new">NEW!</span>' : '<span class="gr-badge">運 +1（運 '+r.luck+'）</span>')
+            + '</div>';
+        });
+        $("gachaFx10Grid").innerHTML = grid;
+        $("gachaFx10").className = "gacha-fx10 show";
+        playChord([0, 4, 7], 0);
+      }
+    }, 95);
+  });
+  $("gachaFx10Close").addEventListener("click", function(){
+    $("gachaFx10").className = "gacha-fx10";
     gachaBusy = false;
     if (view!=="battle") $("tabBar").hidden = false;
     renderGacha();
