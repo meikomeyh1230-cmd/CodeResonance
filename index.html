@@ -75,34 +75,28 @@
   .home-notes{font-size:19px;letter-spacing:.35em;color:#fff;text-shadow:0 2px 0 rgba(32,48,74,.3);line-height:1}
   .home-title{font-size:clamp(28px,6.8vw,44px);margin:3px 0 2px;font-weight:800;letter-spacing:.02em;line-height:1.15;color:#fff;text-shadow:0 3px 0 rgba(32,48,74,.35),0 8px 18px rgba(32,48,74,.25)}
   .home-sub{margin:0;font-size:12.5px;font-weight:800;color:#fff;text-shadow:0 2px 0 rgba(32,48,74,.3);line-height:1.5}
-  .showcase{background:var(--panel);border:3px solid #fff;border-radius:20px;box-shadow:var(--shadow);
-    padding:10px 12px;display:flex;gap:12px;align-items:center;flex:0 0 auto}
-  @media (prefers-color-scheme: dark){.showcase{border-color:var(--line)}}
-  .showcase .sc-art{flex:0 0 auto;width:104px;height:118px}
-  .showcase .sc-art img{width:100%;height:100%;display:block;object-fit:cover;object-position:50% 10%;border-radius:14px;background:#fff;box-shadow:0 3px 8px rgba(32,48,74,.25)}
+  .showcase{background:var(--panel);border:3px solid #ffb703;border-radius:22px;box-shadow:var(--shadow),0 0 16px rgba(255,183,3,.45);
+    padding:14px 16px;display:flex;gap:16px;align-items:center;flex:1 1 auto;min-height:0}
+  @media (prefers-color-scheme: dark){.showcase{border-color:#ffb703}}
+  .showcase .sc-art{flex:0 1 auto;aspect-ratio:22/25;height:clamp(170px,40dvh,340px);max-width:52%}
+  .showcase .sc-art img{width:100%;height:100%;display:block;object-fit:cover;object-position:50% 10%;border-radius:16px;background:#fff;box-shadow:0 3px 8px rgba(32,48,74,.25)}
   .showcase .sc-main{flex:1 1 auto;min-width:0}
-  .showcase .sc-tag{font-size:10px;font-weight:800;color:var(--gold);letter-spacing:.04em}
-  .showcase .sc-name{font-size:21px;font-weight:800;line-height:1.2;margin:1px 0}
-  .showcase .sc-note{font-size:12px;font-weight:800;color:var(--ink2)}
-  .showcase .sc-stats{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}
+  .showcase .sc-tag{display:inline-block;font-size:12px;font-weight:800;color:#5c3500;letter-spacing:.04em;
+    background:linear-gradient(135deg,#ffb703,#ffd166);border-radius:999px;padding:3px 12px;box-shadow:0 2px 0 rgba(160,100,0,.35)}
+  .showcase .sc-name{font-size:clamp(27px,6.5vw,38px);font-weight:800;line-height:1.2;margin:6px 0 2px;overflow-wrap:anywhere}
+  .showcase .sc-note{font-size:13px;font-weight:800;color:var(--ink2)}
+  .showcase .sc-stats{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
   .stat-chip{background:var(--panel2);border:1.5px solid var(--line);border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:800;font-variant-numeric:tabular-nums}
   .stat-chip b{color:var(--accent)}
-  .showcase .sc-skill{font-size:11.5px;line-height:1.5;color:var(--ink2);font-weight:700;margin-top:6px}
+  .showcase .sc-skill{font-size:12.5px;line-height:1.55;color:var(--ink2);font-weight:700;margin-top:8px}
   .quest-btn{
-    appearance:none;border:3px solid #fff;color:#fff;font:inherit;cursor:pointer;flex:0 0 auto;
-    background:linear-gradient(135deg,#ff6b35,#ffb703);border-radius:20px;padding:13px 16px;
-    font-size:20px;font-weight:800;letter-spacing:.06em;box-shadow:0 5px 0 rgba(160,60,0,.4),0 10px 18px rgba(32,48,74,.2);
-    display:flex;align-items:center;justify-content:center;gap:9px;min-height:58px;
+    appearance:none;border:3.5px solid #fff;color:#fff;font:inherit;cursor:pointer;flex:0 0 auto;width:100%;
+    background:linear-gradient(135deg,#ff6b35,#ffb703);border-radius:24px;padding:18px 16px;
+    font-size:clamp(27px,6.5vw,36px);font-weight:800;letter-spacing:.06em;box-shadow:0 6px 0 rgba(160,60,0,.4),0 12px 20px rgba(32,48,74,.22);
+    display:flex;align-items:center;justify-content:center;gap:11px;flex-wrap:wrap;min-height:clamp(86px,15dvh,118px);
   }
   .quest-btn:active{transform:translateY(2px)}
-  .quest-btn .q-sub{font-size:11.5px;font-weight:800;background:rgba(32,48,74,.35);border-radius:999px;padding:3px 10px;letter-spacing:0}
-  .party-panel{background:var(--panel);border:3px solid #fff;border-radius:18px;box-shadow:var(--shadow);padding:8px 10px 9px;flex:1 1 auto;min-height:0;overflow-y:auto}
-  @media (prefers-color-scheme: dark){.party-panel{border-color:var(--line)}}
-  .party-panel h3{margin:0 0 6px;font-size:12.5px;font-weight:800}
-  .party-row{display:flex;flex-wrap:wrap;gap:6px}
-  .party-face{width:44px;text-align:center}
-  .party-face img{width:44px;height:44px;display:block;object-fit:cover;object-position:50% 12%;border-radius:12px;background:#fff;border:2px solid var(--nc,#ffb703)}
-  .party-face span{display:block;font-size:9px;font-weight:800;color:var(--ink2);margin-top:1px;white-space:nowrap;overflow:hidden}
+  .quest-btn .q-sub{font-size:13px;font-weight:800;background:rgba(32,48,74,.35);border-radius:999px;padding:4px 13px;letter-spacing:0}
   /* ---------- quest (stage select) ---------- */
   .home-label{font-size:13px;font-weight:800;color:#fff;text-shadow:0 2px 0 rgba(32,48,74,.35);padding:0 2px;flex:0 0 auto}
   .home-stages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;flex:0 0 auto}
@@ -133,16 +127,22 @@
     #questView{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
       padding-bottom:calc(18px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
     #questView > *{flex-shrink:0}
-    #questView .howto{flex:0 0 auto;overflow:visible}
   }
   .home-stages.single{grid-template-columns:1fr}
   .zone-bonus.void{background:#ef476f;color:#fff}
-  .howto{flex:1 1 auto;min-height:0;overflow-y:auto;background:var(--panel);border:3px solid #fff;border-radius:18px;padding:10px 14px 12px;box-shadow:var(--shadow)}
-  @media (prefers-color-scheme: dark){.howto{border-color:var(--line)}}
-  .howto h3{margin:0 0 6px;font-size:14px;font-weight:800}
-  .howto ol{margin:0;padding-left:20px;font-size:12.5px;line-height:1.6;font-weight:500}
+  /* あそびかたモーダル（クエスト画面のボタンから開く） */
+  .modal-card.howto-card{max-width:640px;padding:18px 20px 16px}
+  .howto h3{margin:0 0 8px;font-size:18px;font-weight:800}
+  .howto ol{margin:0;padding-left:22px;font-size:13px;line-height:1.65;font-weight:500}
+  .howto ol li{margin-bottom:4px}
   .howto ol b{font-weight:800}
-  .howto-note{margin:7px 0 0;font-size:11.5px;line-height:1.55;color:var(--ink2);font-weight:700}
+  .howto-note{margin:9px 0 0;font-size:12px;line-height:1.6;color:var(--ink2);font-weight:700;overflow-wrap:anywhere}
+  .howto .mc-close{margin-top:14px;width:100%}
+  @media (max-width:480px){
+    .modal.show{padding:12px}
+    .modal-card.howto-card{padding:15px 15px 13px;max-height:92dvh}
+    .howto ol{font-size:12.5px;padding-left:20px}
+  }
   /* ---------- chara screen ---------- */
   .chara-grid{display:flex;flex-wrap:wrap;align-content:flex-start;gap:8px;flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:2px 2px 12px}
   .chara-card{
@@ -181,42 +181,49 @@
   .modal-card .mc-skill b{color:var(--gold);display:block;font-size:11px;letter-spacing:.05em}
   .modal-card .mc-close{margin-top:13px;width:100%}
   /* ---------- deck (編成) screen ---------- */
-  .deck-list-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding:2px}
-  .deck-row{display:flex;align-items:center;gap:9px;background:var(--panel);border:2.5px solid #fff;border-radius:15px;padding:5px 9px 5px 6px;box-shadow:0 3px 0 rgba(32,48,74,.16)}
-  @media (prefers-color-scheme: dark){.deck-row{border-color:var(--line)}}
-  .deck-row img{width:42px;height:42px;flex:0 0 auto;object-fit:cover;object-position:50% 12%;border-radius:10px;background:#fff}
-  .deck-row .dr-main{flex:1 1 auto;min-width:0}
-  .deck-row .dr-name{display:block;font-weight:800;font-size:13.5px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .deck-row .dr-sub{display:block;font-size:10.5px;font-weight:700;color:var(--ink2);font-variant-numeric:tabular-nums}
-  .stepper{display:flex;align-items:center;gap:6px;flex:0 0 auto}
-  .step-btn{
-    appearance:none;width:36px;height:36px;border-radius:50%;border:2.5px solid #fff;cursor:pointer;
-    background:#20304a;color:#fff;font:inherit;font-weight:800;font-size:17px;line-height:1;
-    display:flex;align-items:center;justify-content:center;box-shadow:0 2px 0 rgba(32,48,74,.35);padding:0;min-height:36px;
-  }
-  .step-btn.plus{background:linear-gradient(135deg,#ff6b35,#ffb703);box-shadow:0 2px 0 rgba(160,60,0,.4)}
-  .step-btn:active{transform:scale(.93)}
-  .step-btn:disabled{opacity:.35;cursor:default;transform:none}
-  .step-num{min-width:22px;text-align:center;font-weight:800;font-size:16px;font-variant-numeric:tabular-nums}
-  .deck-toggle{
-    appearance:none;border:2.5px solid #fff;background:#20304a;color:#fff;border-radius:999px;
-    padding:7px 14px;font:inherit;font-weight:800;font-size:12.5px;cursor:pointer;min-height:38px;
-    box-shadow:0 2px 0 rgba(32,48,74,.35);white-space:nowrap;flex:0 0 auto;
-  }
-  .deck-toggle.in{background:linear-gradient(135deg,#ff6b35,#ffb703);box-shadow:0 2px 0 rgba(160,60,0,.4)}
-  .deck-toggle:active{transform:scale(.95)}
+  /* 上：編成中12体（4列×3段・常時表示）／下：編成外の所持キャラ（4列・縦スクロール） */
+  #deckView{gap:5px}
   .deck-note{flex:0 0 auto;margin:0;padding:0 2px;font-size:11.5px;line-height:1.55;font-weight:700;color:#fff;text-shadow:0 1px 0 rgba(32,48,74,.35)}
-  .dr-btns{display:flex;flex-direction:column;gap:4px;flex:0 0 auto}
-  .leader-btn{
-    appearance:none;border:2px solid #fff;background:var(--panel2);color:var(--ink2);border-radius:999px;
-    padding:4px 10px;font:inherit;font-weight:800;font-size:11px;cursor:pointer;min-height:30px;
-    white-space:nowrap;box-shadow:0 2px 0 rgba(32,48,74,.2);
+  .deck-sec-label{flex:0 0 auto;font-size:12.5px;font-weight:800;color:#fff;text-shadow:0 2px 0 rgba(32,48,74,.35);padding:0 2px}
+  .deck-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;width:100%;max-width:600px;margin:0 auto}
+  .deck-grid.top{flex:0 0 auto}
+  .deck-bench-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+    padding:2px 2px 10px;scrollbar-gutter:stable}
+  .deck-tile{
+    appearance:none;position:relative;background:var(--panel);color:var(--ink);font:inherit;cursor:pointer;
+    border:2.5px solid #fff;border-radius:15px;padding:5px 5px 6px;min-width:0;min-height:0;
+    box-shadow:0 3px 0 rgba(32,48,74,.2);display:flex;flex-direction:column;align-items:stretch;gap:3px;line-height:1.2;
+    -webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;
   }
-  .leader-btn.on{background:linear-gradient(135deg,#ffb703,#ffd166);color:#5c3500;box-shadow:0 2px 0 rgba(160,100,0,.35)}
-  .leader-btn:disabled{opacity:.35;cursor:default}
-  .leader-btn:active{transform:scale(.95)}
-  .deck-row.is-leader{border-color:#ffb703;box-shadow:0 3px 0 rgba(160,100,0,.3),0 0 10px rgba(255,183,3,.45)}
+  @media (prefers-color-scheme: dark){.deck-tile{border-color:var(--line)}}
+  .deck-tile img{width:100%;height:clamp(42px,7.8dvh,70px);display:block;object-fit:contain;object-position:50% 50%;
+    border-radius:10px;background:#fff;pointer-events:none}
+  .deck-tile .dt-name{display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;text-align:center;
+    line-height:1.15;min-height:2.3em;overflow-wrap:anywhere;pointer-events:none}
+  .deck-tile .dt-note{display:block;font-weight:800;font-size:10.5px;color:var(--ink2);text-align:center;pointer-events:none}
+  .deck-tile .dt-note b{color:var(--accent)}
+  /* リーダー：金枠＋バッジ（レアリティ枠 rar2/rar3 と重なってもバッジで分かる） */
+  .deck-tile.is-leader{border-color:#ffb703;box-shadow:0 3px 0 rgba(160,100,0,.35),0 0 12px rgba(255,183,3,.65)}
+  .deck-tile .dt-leader{position:absolute;top:-8px;left:-4px;z-index:7;background:linear-gradient(135deg,#ffb703,#ffd166);color:#5c3500;
+    font-size:9.5px;font-weight:800;border-radius:999px;padding:2px 7px;box-shadow:0 2px 0 rgba(160,100,0,.4);pointer-events:none;white-space:nowrap}
+  /* 下側タイル：縦スクロールを優先し、長押しでドラッグ開始（touch-action:pan-y でスクロールと競合しない） */
+  .deck-tile.bench{touch-action:pan-y;cursor:grab}
+  .deck-tile.bench.selected{border-color:#ffd166;transform:translateY(-3px);
+    box-shadow:0 6px 0 rgba(160,100,0,.35),0 0 0 3px #fff,0 0 16px rgba(255,214,64,.9)}
+  .deck-tile.drag-src{opacity:.35}
+  .deck-tile.drop-hover{outline:4px solid #ffd166;outline-offset:-2px;filter:brightness(1.07)}
+  .deck-drag-ghost{position:fixed;z-index:100;pointer-events:none;margin:0;
+    transform:translate(-50%,-55%) scale(1.05) rotate(-2deg);filter:brightness(1.07);
+    box-shadow:0 16px 28px rgba(32,48,74,.45)}
+  @media (min-width:641px){
+    .deck-grid{max-width:540px}
+    .deck-tile img{height:clamp(56px,9dvh,84px)}
+  }
+  .deck-bench-empty{max-width:600px;margin:0 auto;background:var(--panel);border:2.5px dashed #fff;border-radius:15px;
+    padding:14px 16px;font-size:12.5px;line-height:1.6;font-weight:700;color:var(--ink2);text-align:center}
+  @media (prefers-color-scheme: dark){.deck-bench-empty{border-color:var(--line)}}
   .deck-foot{display:flex;gap:8px;align-items:center;flex:0 0 auto}
+  .deck-foot .deck-autosave{flex:1 1 auto;font-size:11.5px;font-weight:800;color:#fff;text-shadow:0 1px 0 rgba(32,48,74,.35)}
   .deck-total{background:#20304a;color:#fff;border:2.5px solid #fff;border-radius:999px;padding:6px 13px;font-size:12.5px;font-weight:800;box-shadow:0 3px 0 rgba(32,48,74,.35);font-variant-numeric:tabular-nums;white-space:nowrap}
   .deck-total.bad{background:var(--bad)}
   /* ---------- gacha screen ---------- */
@@ -555,10 +562,6 @@
     .note-card .cmeta .nlabel{font-size:14px}
     .zone-chord{font-size:16px}
     .chara-card{flex-basis:calc((100% - 24px)/4);max-width:calc((100% - 24px)/4)}
-    .showcase .sc-art{width:128px;height:146px}
-    .showcase .sc-name{font-size:25px}
-    .party-face{width:52px}
-    .party-face img{width:52px;height:52px}
   }
   @media (max-width:560px){
     .brand h1{font-size:16px}
@@ -568,8 +571,12 @@
     .home-stage-btn .hs-art{width:34px;height:34px}
     .home-stage-btn .hs-go{display:none}
     .home-stage-btn .hs-name{font-size:14px}
-    .showcase .sc-art{width:84px;height:96px}
-    .showcase .sc-name{font-size:18px}
+    .showcase{gap:8px;padding:14px 12px;flex-direction:column;justify-content:center;text-align:center}
+    .showcase .sc-art{height:clamp(190px,32dvh,275px);max-width:78%}
+    .showcase .sc-main{flex:0 0 auto}
+    .showcase .sc-name{font-size:28px}
+    .showcase .sc-stats{justify-content:center}
+    .showcase .sc-skill{font-size:12px;max-width:320px;margin-left:auto;margin-right:auto}
     .gacha-banner{height:252px}
     .gacha-banner .gb-main{padding-right:38px;padding-left:10px}
     .gacha-banner .gb-title{font-size:16.5px}
@@ -580,14 +587,23 @@
     .home-notes{display:none}
     .home-title{font-size:26px}
     .home-sub{display:none}
-    .showcase .sc-art{width:72px;height:82px}
-    .showcase .sc-skill{display:none}
-    .quest-btn{min-height:48px;padding:9px 14px;font-size:17px}
+    .showcase{flex-direction:row;justify-content:flex-start;text-align:left}
+    .showcase .sc-art{height:clamp(125px,32dvh,215px);max-width:46%}
+    .showcase .sc-main{flex:1 1 auto}
+    .showcase .sc-stats{justify-content:flex-start}
+    .showcase .sc-skill{margin-left:0;margin-right:0}
+    .quest-btn{min-height:76px;padding:12px 14px;font-size:25px}
+    /* 編成：低い画面でも上12体＋下1段以上が見えるようタイルを詰める */
+    .deck-note{font-size:10.5px;line-height:1.45}
+    .deck-grid{gap:5px}
+    .deck-tile{padding:4px 4px 5px;border-radius:12px}
+    .deck-tile img{height:clamp(32px,6.2dvh,48px);border-radius:8px}
+    .deck-tile .dt-name{font-size:11px}
+    .deck-tile .dt-note{font-size:9.5px}
     .enemy-desc{display:none}
     .note-card{height:78px}
     .note-card .face{width:26px;height:26px}
     .desig-tile,.slot{height:58px}
-    .party-panel{display:none}
   }
   /* ---------- スマホ（〜480px）：全画面を一画面に収める ---------- */
   @media (max-width:480px){
@@ -624,7 +640,7 @@
     .home-stage-btn{flex-wrap:wrap}
     .home-stage-btn .hs-main{flex:1 1 100px;min-width:0}
     .home-stage-btn .hs-lock{margin-left:auto}
-    /* クエスト画面は情報量が多いので、スマホでは縦に詰めて全項目＋あそびかたを収める */
+    /* クエスト画面は情報量が多いので、スマホでは縦に詰めて一覧を見やすくする（あそびかたはモーダル） */
     #questView{gap:5px}
     #questView .home-label{font-size:11.5px;line-height:1.35}
     .quest-group{gap:3px}
@@ -699,12 +715,8 @@
       <h1 class="home-title">コード・レゾナンス</h1>
       <p class="home-sub">12音の精霊たちと和音でたたかう、和音バトル。</p>
     </div>
-    <section class="showcase" id="homeShowcase" aria-label="ピックアップ精霊"></section>
+    <section class="showcase" id="homeShowcase" aria-label="リーダーキャラ"></section>
     <button class="quest-btn" id="questBtn" type="button">▶ クエスト <span class="q-sub">ステージを選んでバトル</span></button>
-    <section class="party-panel" aria-label="所持している精霊">
-      <h3 id="partyTitle">所持しているキャラ（12体）</h3>
-      <div class="party-row" id="partyRow"></div>
-    </section>
     <div class="home-foot">
       <span class="account-email" id="accountEmail"></span>
       <button class="tool-btn" id="logoutBtn" type="button">ログアウト</button>
@@ -715,7 +727,10 @@
   <div id="questView" class="screen sub-screen" hidden>
     <div class="view-head">
       <h2 class="view-title">クエスト</h2>
-      <span class="stones-chip"><span class="gem">◆</span>音晶石 <b class="stones-val">300</b></span>
+      <div class="tools">
+        <button class="head-btn" id="howtoBtn" type="button" aria-haspopup="dialog">？ あそびかた</button>
+        <span class="stones-chip"><span class="gem">◆</span>音晶石 <b class="stones-val">300</b></span>
+      </div>
     </div>
     <div class="home-label">ステージを選んでね（クリアで音晶石 +50 ／ ステージは順番に解放されるよ）</div>
     <div class="quest-group">
@@ -726,23 +741,6 @@
       <div class="home-label">イベントクエスト</div>
       <div class="home-stages single" id="eventStages" role="list" aria-label="イベントクエスト"></div>
     </div>
-    <section class="howto" aria-label="あそびかた">
-      <h3>あそびかた</h3>
-      <ol>
-        <li><b>敵の指定音</b>の精霊に、手札の精霊2体を合わせて<b>和音を2つ</b>作る（1ターン合計4体）。</li>
-        <li>手札は<b>ドラッグ</b>でゾーンへ。タップで選んでゾーンをタップでも置ける。置くと空いた枠にすぐ次の精霊が補充されるよ。</li>
-        <li>4体置くと<b>自動で攻撃</b>。ダメージは<b>和音の3体の攻撃力の合計 ÷ 2</b>。和音にならなかったゾーンは0ダメージ。</li>
-        <li><b>弱点 ×1.5</b>、<b>完全終止 ×2.0</b>、<b>和声解決 ×1.6</b>、さらに各精霊の<b>スキル</b>が重なって掛け算される。</li>
-        <li>クリアすると、<b>報酬抽選</b>（基本1枠・各枠30%）の枠の数だけ<b>宝箱</b>が出て、タップして開けるとそのステージの<b>敵キャラがドロップ</b>しているか分かる（<b>Stage 1のオトスライムは初回クリアで1枠目に必ずドロップ</b>）。<b>リーダーの運</b>が高いと抽選枠が増える（運50で+1枠確定、運100＝運極で+2枠確定、最大3枠）。手に入れたキャラは編成に入れられるよ（同じキャラは1枚まで）。</li>
-        <li><b>リーダー</b>は編成画面でデッキの中から1体選ぶ。バトル開始時、リーダーは必ず<b>手札の左端</b>に置かれる。</li>
-        <li>ノーマルクエストは<b>順番に解放</b>される。Stage 1をクリアすると Stage 2 が開く。<b>イベントクエストは最初から遊べる</b>。</li>
-        <li>「コウメイ降臨！」は、<b>2つの和音が両方成立しないとダメージが全部無効</b>。さらに開始から<b>5ターン以内に和声解決</b>を組まないと即死攻撃が飛んでくる。</li>
-        <li><b>ブラックアダー</b>（片方の和音が aug、もう片方にその aug ルートの全音下のベース音）と<b>偽終止</b>（和音1が Major → 和音2がルート+2半音の Minor。例：G Major → A Minor）は、<b>全ステージ共通</b>のルールだよ。偽終止はどのステージでも和音2 <b>×1.3＋HP15回復</b>。ブラックアダーは成立自体に倍率はなく（弱点 ×1.5 はドラゴン戦のみ）、ミーナ／ブラックアダー・ドラゴンのスキル発動に使える。</li>
-        <li>「ブラックアダー・ドラゴン」は、ブラックアダーを成立させないと<b>竜の鱗でダメージ半減</b>。成立すると aug側の和音に弱点 ×1.5。</li>
-        <li>「ディセプティア」は<b>期待の盾</b>を展開していて、偽終止を成立させないターンは<b>ダメージ75%カット</b>。偽終止で盾が壊れて、そのあと<b>3ターン無防備</b>になる（このステージでは偽終止の和音2に弱点 ×1.5 も上乗せされて合計 ×1.95、HP15回復）。完全終止は「読み切り」で ×0.5 になるよ。</li>
-      </ol>
-      <p class="howto-note" id="howtoNote"></p>
-    </section>
   </div>
 
   <!-- ======== キャラ画面 ======== -->
@@ -763,11 +761,16 @@
       </div>
       <span class="deck-total" id="deckTotal"></span>
     </div>
-    <p class="deck-note">★ リーダー：バトル開始時に必ず手札の左端に置かれるよ。リーダーの運が高いと、クエストクリア時の報酬抽選枠が増える（運50で+1枠確定、運100＝運極で+2枠確定、最大3枠）。</p>
-    <div class="deck-list-scroll" id="deckListEdit"></div>
+    <p class="deck-note">下のキャラを<b>長押しドラッグ</b>／タップ選択→上の枠で入れ替え。上のキャラのタップで<b>★リーダー</b>設定（手札の左端＋運で報酬枠アップ）。</p>
+    <div class="deck-sec-label">編成中（12体）</div>
+    <div class="deck-grid top" id="deckTopGrid" role="list" aria-label="編成中の12体"></div>
+    <div class="deck-sec-label">編成に入っていないキャラ</div>
+    <div class="deck-bench-scroll" id="deckBenchScroll">
+      <div class="deck-grid" id="deckBenchGrid" role="list" aria-label="編成に入っていない所持キャラ"></div>
+    </div>
     <div class="deck-foot">
-      <button class="sub-btn" id="deckResetBtn" type="button" style="flex:0 0 auto">リセット</button>
-      <button class="sub-btn" id="deckSaveBtn" type="button" style="flex:1 1 auto;background:linear-gradient(135deg,#ff6b35,#ffb703);box-shadow:0 4px 0 rgba(160,60,0,.4)">このデッキで決定</button>
+      <span class="deck-autosave">変更は自動で保存されるよ</span>
+      <button class="sub-btn" id="deckResetBtn" type="button" style="flex:0 0 auto;min-height:42px">12精霊に戻す</button>
     </div>
   </div>
 
@@ -942,6 +945,29 @@
   <div class="modal-card" id="charaModalCard"></div>
 </div>
 
+<div class="modal" id="howtoModal" role="dialog" aria-modal="true" aria-label="あそびかた">
+  <div class="modal-card howto-card">
+  <section class="howto" aria-label="あそびかた">
+    <h3>あそびかた</h3>
+    <ol>
+      <li><b>敵の指定音</b>の精霊に、手札の精霊2体を合わせて<b>和音を2つ</b>作る（1ターン合計4体）。</li>
+      <li>手札は<b>ドラッグ</b>でゾーンへ。タップで選んでゾーンをタップでも置ける。置くと空いた枠にすぐ次の精霊が補充されるよ。</li>
+      <li>4体置くと<b>自動で攻撃</b>。ダメージは<b>和音の3体の攻撃力の合計 ÷ 2</b>。和音にならなかったゾーンは0ダメージ。</li>
+      <li><b>弱点 ×1.5</b>、<b>完全終止 ×2.0</b>、<b>和声解決 ×1.6</b>、さらに各精霊の<b>スキル</b>が重なって掛け算される。</li>
+      <li>クリアすると、<b>報酬抽選</b>（基本1枠・各枠30%）の枠の数だけ<b>宝箱</b>が出て、タップして開けるとそのステージの<b>敵キャラがドロップ</b>しているか分かる（<b>Stage 1のオトスライムは初回クリアで1枠目に必ずドロップ</b>）。<b>リーダーの運</b>が高いと抽選枠が増える（運50で+1枠確定、運100＝運極で+2枠確定、最大3枠）。手に入れたキャラは編成に入れられるよ（同じキャラは1枚まで）。</li>
+      <li><b>リーダー</b>は編成画面でデッキの中から1体選ぶ。バトル開始時、リーダーは必ず<b>手札の左端</b>に置かれる。</li>
+      <li>ノーマルクエストは<b>順番に解放</b>される。Stage 1をクリアすると Stage 2 が開く。<b>イベントクエストは最初から遊べる</b>。</li>
+      <li>「コウメイ降臨！」は、<b>2つの和音が両方成立しないとダメージが全部無効</b>。さらに開始から<b>5ターン以内に和声解決</b>を組まないと即死攻撃が飛んでくる。</li>
+      <li><b>ブラックアダー</b>（片方の和音が aug、もう片方にその aug ルートの全音下のベース音）と<b>偽終止</b>（和音1が Major → 和音2がルート+2半音の Minor。例：G Major → A Minor）は、<b>全ステージ共通</b>のルールだよ。偽終止はどのステージでも和音2 <b>×1.3＋HP15回復</b>。ブラックアダーは成立自体に倍率はなく（弱点 ×1.5 はドラゴン戦のみ）、ミーナ／ブラックアダー・ドラゴンのスキル発動に使える。</li>
+      <li>「ブラックアダー・ドラゴン」は、ブラックアダーを成立させないと<b>竜の鱗でダメージ半減</b>。成立すると aug側の和音に弱点 ×1.5。</li>
+      <li>「ディセプティア」は<b>期待の盾</b>を展開していて、偽終止を成立させないターンは<b>ダメージ75%カット</b>。偽終止で盾が壊れて、そのあと<b>3ターン無防備</b>になる（このステージでは偽終止の和音2に弱点 ×1.5 も上乗せされて合計 ×1.95、HP15回復）。完全終止は「読み切り」で ×0.5 になるよ。</li>
+    </ol>
+    <p class="howto-note" id="howtoNote"></p>
+    <button class="sub-btn mc-close" id="howtoClose" type="button">閉じる</button>
+  </section>
+  </div>
+</div>
+
 <div class="gacha-fx" id="gachaFx" aria-live="polite">
   <img class="fx-img" id="gachaFxImg" alt="">
   <p class="fx-name" id="gachaFxName"></p>
@@ -1054,16 +1080,20 @@
   function starCls(star){ return star>=3 ? " rar3" : star===2 ? " rar2" : ""; }
 
   /* ============ デッキ（同じキャラは1枚まで・12体すべて別キャラ） ============ */
-  var deckSet = {};   // キャラid -> true
-  function resetDeck(){ deckSet = {}; for (var i=0;i<12;i++) deckSet[i] = true; }   // 初期デッキは12精霊を1体ずつ
+  // deckOrder が編成画面グリッドの並び順（枠の位置）。セーブの deck 配列にこの順で保存するので、
+  // 旧セーブ（キャラid順で保存されていた配列）もそのまま読める。deckSet は所属判定用に同期する。
+  var deckOrder = [];   // キャラid × 12（枠順）
+  var deckSet = {};     // キャラid -> true
+  function syncDeckSet(){ deckSet = {}; deckOrder.forEach(function(id){ deckSet[id] = true; }); }
+  function setDeckOrder(ids){ deckOrder = ids.slice(); syncDeckSet(); }
+  function resetDeck(){ var ids = []; for (var i=0;i<12;i++) ids.push(i); setDeckOrder(ids); }   // 初期デッキは12精霊を1体ずつ
   resetDeck();
   // リーダー：デッキの中の1体。バトル開始時に手札の左端に置かれ、運で報酬抽選枠が増える
   var leaderId = 0;
   function ensureLeader(){
-    var ids = deckIds();
-    if (ids.length && ids.indexOf(leaderId)===-1) leaderId = ids[0];
+    if (deckOrder.length && deckOrder.indexOf(leaderId)===-1) leaderId = deckOrder[0];
   }
-  function deckIds(){ return CHARS.filter(function(c){ return deckSet[c.id]; }).map(function(c){ return c.id; }); }
+  function deckIds(){ return deckOrder.slice(); }
   function deckArray(){ return deckIds(); }
   function deckHp(){
     var t = 0;
@@ -1337,6 +1367,7 @@
   var VIEW_IDS = {home:"homeView", quest:"questView", chara:"charaView", deck:"deckView", gacha:"gachaView", battle:"battleView"};
   function showView(v){
     view = v;
+    $("howtoModal").className = "modal";
     if (v!=="battle") $("banner").className = "banner";
     Object.keys(VIEW_IDS).forEach(function(k){ $(VIEW_IDS[k]).hidden = (k!==v); });
     $("tabBar").hidden = (v==="battle");
@@ -1357,6 +1388,19 @@
     b.addEventListener("click", function(){ showView(b.getAttribute("data-tab")); });
   });
   $("questBtn").addEventListener("click", function(){ showView("quest"); });
+  /* あそびかたモーダル：クエスト画面のボタンで開き、閉じるボタン／背景タップ／Escで閉じる */
+  function openHowto(){
+    $("howtoModal").className = "modal show";
+    document.querySelector(".howto-card").scrollTop = 0;   // 開くたび先頭から読めるように
+    try { $("howtoClose").focus({preventScroll:true}); } catch(e){ $("howtoClose").focus(); }
+  }
+  function closeHowto(){ $("howtoModal").className = "modal"; }
+  $("howtoBtn").addEventListener("click", openHowto);
+  $("howtoClose").addEventListener("click", closeHowto);
+  $("howtoModal").addEventListener("click", function(e){ if (e.target===$("howtoModal")) closeHowto(); });
+  document.addEventListener("keydown", function(e){
+    if (e.key==="Escape" && $("howtoModal").className==="modal show") closeHowto();
+  });
 
   function renderStones(){
     var els = document.querySelectorAll(".stones-val");
@@ -1364,7 +1408,6 @@
   }
 
   /* ============ ホーム ============ */
-  var homeId = Math.floor(Math.random()*12);
   function statChips(id){
     var c = CHARS[id];
     return '<span class="stat-chip">ATK <b>'+effAtk(id)+'</b></span>'
@@ -1374,26 +1417,17 @@
   }
   function renderHome(){
     renderStones();
-    if (!owned[homeId]) homeId = ownedIds()[0];
-    var s = CHARS[homeId];
+    // ホームには現在のリーダーを表示する（編成で変更したら、ホームに戻ったときに反映される。
+    // リーダー未設定の旧セーブは applySave 側でデッキ先頭が leaderId になっている）
+    ensureLeader();
+    var s = CHARS[leaderId];
     $("homeShowcase").innerHTML =
       '<div class="sc-art'+starCls(s.star)+'"><img src="'+s.img+'" alt="'+s.name+'のイラスト"></div>'
-      + '<div class="sc-main"><span class="sc-tag">所持しているキャラ（ランダム表示）</span>'
+      + '<div class="sc-main"><span class="sc-tag">★ リーダー</span>'
       + '<p class="sc-name">'+s.name+'</p>'
-      + '<span class="sc-note">'+noteName(charPc(homeId))+' のキャラ</span>'
-      + '<div class="sc-stats">'+statChips(homeId)+'</div>'
+      + '<span class="sc-note">'+noteName(charPc(leaderId))+' のキャラ</span>'
+      + '<div class="sc-stats">'+statChips(leaderId)+'</div>'
       + '<p class="sc-skill">スキル：'+s.skill+'</p></div>';
-    $("partyTitle").textContent = "所持しているキャラ（" + ownedIds().length + "体）";
-    var row = $("partyRow");
-    row.innerHTML = "";
-    ownedIds().forEach(function(id){
-      var c = CHARS[id];
-      var d = document.createElement("div");
-      d.className = "party-face";
-      d.style.setProperty("--nc", NOTE_COLORS[charPc(id)]);
-      d.innerHTML = '<img src="'+c.img+'" alt="'+c.name+'"><span>'+(id===leaderId ? "★ " : "")+noteName(charPc(id))+'</span>';
-      row.appendChild(d);
-    });
   }
 
   /* ============ クエスト ============ */
@@ -1482,81 +1516,206 @@
   $("charaModal").addEventListener("click", function(e){ if (e.target===$("charaModal")) closeCharaModal(); });
   $("deckBtn").addEventListener("click", function(){ openDeckEditor(); });
 
-  /* ============ 編成（同じキャラは1枚まで：キャラごとの入れる／外すトグル） ============ */
-  var tempDeck = null;   // キャラid -> true/false
-  var tempLeader = null; // 編成編集中のリーダー（キャラid）
+  /* ============ 編成（上：編成中12体 4列×3段／下：編成外の所持キャラ 4列・スクロール） ============ */
+  /* 入れ替え・リーダー変更はその場で反映して自動保存する（決定ボタンなし）。常に12体・同じキャラ1体まで。 */
+  var selectedBenchId = null;   // タップ選択中の編成外キャラid（次に上の枠をタップで入れ替え）
   function openDeckEditor(){
-    tempDeck = {};
-    ownedIds().forEach(function(id){ tempDeck[id] = !!deckSet[id]; });
-    tempLeader = leaderId;
+    selectedBenchId = null;
+    ensureLeader();
     renderDeckEditor();
     showView("deck");
   }
-  function tempDeckCount(){ var t=0; Object.keys(tempDeck).forEach(function(k){ if (tempDeck[k]) t++; }); return t; }
-  function tempDeckHp(){ var t=0; Object.keys(tempDeck).forEach(function(k){ if (tempDeck[k]) t += CHARS[k].hp; }); return t; }
-  function renderDeckEditor(){
-    // リーダーがデッキから外れていたら、デッキ内の別のキャラへ自動で移す
-    var inDeckIds = ownedIds().filter(function(id){ return tempDeck[id]; });
-    if (inDeckIds.indexOf(tempLeader)===-1) tempLeader = inDeckIds.length ? inDeckIds[0] : null;
-    var el = $("deckListEdit");
-    el.innerHTML = "";
-    ownedIds().forEach(function(id){
-      var c = CHARS[id];
-      var isLeader = tempLeader===id;
-      var row = document.createElement("div");
-      row.className = "deck-row" + starCls(c.star) + (isLeader ? " is-leader" : "");
-      row.innerHTML = '<img src="'+c.img+'" alt="'+c.name+'">'
-        + '<div class="dr-main"><span class="dr-name">'+c.name+'（'+noteName(charPc(id))+'）</span>'
-        + '<span class="dr-sub">ATK '+effAtk(id)+' ／ HP '+c.hp+' ／ 運 '+luck[id]+' ／ ★'+c.star+'</span></div>'
-        + '<div class="dr-btns">'
-        + '<button class="leader-btn'+(isLeader ? " on" : "")+'" type="button" data-leader="'+id+'" '+(tempDeck[id] ? "" : "disabled")+' aria-pressed="'+(isLeader ? "true" : "false")+'" aria-label="'+c.name+'をリーダーにする">'+(isLeader ? "★ リーダー" : "リーダーにする")+'</button>'
-        + '<button class="deck-toggle'+(tempDeck[id] ? " in" : "")+'" type="button" data-toggle="'+id+'" aria-pressed="'+(tempDeck[id] ? "true" : "false")+'" aria-label="'+c.name+'の編成を切り替える">'+(tempDeck[id] ? "編成中 ✓" : "入れる")+'</button>'
-        + '</div>';
-      el.appendChild(row);
-    });
-    var total = tempDeckCount();
-    var t = $("deckTotal");
-    t.textContent = "合計 " + total + " / 12枚 ・ HP " + tempDeckHp();
-    t.classList.toggle("bad", total!==12);
-    $("deckSaveBtn").disabled = total!==12;
-    var btns = el.querySelectorAll("[data-toggle]");
-    for (var i=0;i<btns.length;i++){
-      btns[i].addEventListener("click", function(){
-        var id = parseInt(this.getAttribute("data-toggle"), 10);
-        if (!tempDeck[id] && tempDeckCount() >= 12) return;   // 12枚を超えては入れられない
-        tempDeck[id] = !tempDeck[id];
-        playNote(charPc(id));
-        renderDeckEditor();
-      });
+  function benchIds(){ return ownedIds().filter(function(id){ return !deckSet[id]; }); }
+  function deckTile(id, kind, slotIdx){
+    var c = CHARS[id];
+    var isLeader = kind==="top" && id===leaderId;
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "deck-tile " + kind + starCls(c.star) + (isLeader ? " is-leader" : "")
+      + (kind==="bench" && id===selectedBenchId ? " selected" : "");
+    b.setAttribute("role", "listitem");
+    if (kind==="top"){
+      b.setAttribute("data-slot", slotIdx);
+      b.setAttribute("aria-label", c.name + (isLeader ? "（リーダー）" : "") + "。タップでリーダーにする"
+        + (selectedBenchId!=null ? "／選択中の" + CHARS[selectedBenchId].name + "と入れ替える" : ""));
+      b.innerHTML = (isLeader ? '<span class="dt-leader">★ リーダー</span>' : '')
+        + '<img src="'+c.img+'" alt="">'
+        + '<span class="dt-name">'+c.name+'</span>';
+    } else {
+      b.setAttribute("data-bench", id);
+      b.setAttribute("aria-pressed", id===selectedBenchId ? "true" : "false");
+      b.setAttribute("aria-label", c.name + "（" + noteName(charPc(id)) + "のキャラ）。長押しドラッグ、またはタップで選んで上の枠と入れ替える");
+      b.innerHTML = '<img src="'+c.img+'" alt="">'
+        + '<span class="dt-name">'+c.name+'</span>'
+        + '<span class="dt-note"><b>'+noteName(charPc(id))+'</b> のキャラ</span>';
     }
-    var lbtns = el.querySelectorAll("[data-leader]");
-    for (var j=0;j<lbtns.length;j++){
-      lbtns[j].addEventListener("click", function(){
-        var id = parseInt(this.getAttribute("data-leader"), 10);
-        if (!tempDeck[id]) return;   // リーダーはデッキ内のキャラからのみ選べる
-        tempLeader = id;
-        playNote(charPc(id));
-        renderDeckEditor();
-      });
-    }
+    return b;
   }
-  $("deckBackBtn").addEventListener("click", function(){ showView("chara"); });
-  $("deckResetBtn").addEventListener("click", function(){
-    tempDeck = {};
-    ownedIds().forEach(function(id){ tempDeck[id] = id < 12; });   // 12精霊を1体ずつ
-    tempLeader = 0;
+  function renderDeckEditor(){
+    ensureLeader();
+    if (selectedBenchId!=null && deckSet[selectedBenchId]) selectedBenchId = null;
+    var top = $("deckTopGrid");
+    top.innerHTML = "";
+    deckOrder.forEach(function(id, i){ top.appendChild(deckTile(id, "top", i)); });
+    var bench = $("deckBenchGrid");
+    bench.innerHTML = "";
+    var ids = benchIds();
+    if (!ids.length){
+      var empty = document.createElement("div");
+      empty.className = "deck-bench-empty";
+      empty.style.gridColumn = "1 / -1";
+      empty.textContent = "編成に入っていないキャラはいないよ。ガチャやクエストのドロップで仲間を増やすと、ここに並んで入れ替えられるようになる。";
+      bench.appendChild(empty);
+    } else {
+      ids.forEach(function(id){ bench.appendChild(deckTile(id, "bench", -1)); });
+    }
+    $("deckTotal").textContent = "合計 " + deckOrder.length + " / 12体 ・ HP " + deckHp();
+  }
+  function commitDeckChange(){
+    syncDeckSet();
+    ensureLeader();   // リーダーが編成から外れたら枠の先頭へ自動で移る（従来仕様）
+    renderDeckList();
+    renderDeckEditor();
+    saveGame();       // 入れ替え・リーダー変更のたびに自動保存
+  }
+  function swapBenchIntoSlot(benchId, slotIdx){
+    if (benchId==null || deckSet[benchId] || slotIdx<0 || slotIdx>=deckOrder.length) return;
+    deckOrder[slotIdx] = benchId;   // 元のキャラは編成外（下側）へ戻る
+    selectedBenchId = null;
+    playNote(charPc(benchId));
+    commitDeckChange();
+  }
+  function setLeader(id){
+    if (!deckSet[id] || id===leaderId) return;
+    leaderId = id;
+    playNote(charPc(id));
+    commitDeckChange();
+  }
+  /* 上の枠タップ：編成外キャラを選択中なら入れ替え、そうでなければリーダー設定 */
+  $("deckTopGrid").addEventListener("click", function(e){
+    var tile = e.target.closest ? e.target.closest("[data-slot]") : null;
+    if (!tile) return;
+    var slotIdx = parseInt(tile.getAttribute("data-slot"), 10);
+    if (selectedBenchId!=null) swapBenchIntoSlot(selectedBenchId, slotIdx);
+    else setLeader(deckOrder[slotIdx]);
+  });
+  /* 下のキャラタップ：選択／選択解除（ドラッグ直後の click は無視する） */
+  var deckSuppressClickUntil = 0;
+  $("deckBenchGrid").addEventListener("click", function(e){
+    if (Date.now() < deckSuppressClickUntil) return;
+    var tile = e.target.closest ? e.target.closest("[data-bench]") : null;
+    if (!tile) return;
+    var id = parseInt(tile.getAttribute("data-bench"), 10);
+    selectedBenchId = (selectedBenchId===id) ? null : id;
+    if (selectedBenchId!=null) playNote(charPc(id));
     renderDeckEditor();
   });
-  $("deckSaveBtn").addEventListener("click", function(){
-    if (tempDeckCount()!==12) return;
-    deckSet = {};
-    Object.keys(tempDeck).forEach(function(k){ if (tempDeck[k]) deckSet[k] = true; });
-    leaderId = (tempLeader!=null && deckSet[tempLeader]) ? tempLeader : deckIds()[0];
-    tempDeck = null;
-    tempLeader = null;
-    renderDeckList();
-    saveGame();   // 編成とリーダーを保存
-    showView("chara");
+  /* 下のキャラのドラッグ：
+     - マウス：少し動かしたらドラッグ開始
+     - タッチ／ペン：長押し（約230ms）で持ち上げてからドラッグ。長押し前に動いたらスクロール扱いにして競合を避ける
+       （タイルは touch-action:pan-y なので、持ち上げる前の縦スワイプは下側リストのスクロールになる） */
+  var deckDrag = null;
+  function deckDragSlotAt(x, y){
+    var tiles = $("deckTopGrid").querySelectorAll("[data-slot]");
+    for (var i=0;i<tiles.length;i++){
+      var r = tiles[i].getBoundingClientRect();
+      if (x>=r.left && x<=r.right && y>=r.top && y<=r.bottom) return tiles[i];
+    }
+    return null;
+  }
+  function deckDragHighlight(tile){
+    var tiles = $("deckTopGrid").querySelectorAll("[data-slot]");
+    for (var i=0;i<tiles.length;i++) tiles[i].classList.toggle("drop-hover", tiles[i]===tile);
+  }
+  function deckDragStart(d, x, y){
+    d.active = true;
+    var r = d.tileEl.getBoundingClientRect();
+    var g = d.tileEl.cloneNode(true);
+    g.className = "deck-tile bench deck-drag-ghost" + starCls(CHARS[d.id].star);
+    g.removeAttribute("data-bench");
+    g.style.width = r.width + "px";
+    g.style.left = x + "px";
+    g.style.top = y + "px";
+    document.body.appendChild(g);
+    d.ghost = g;
+    d.tileEl.classList.add("drag-src");
+    if (navigator.vibrate) { try { navigator.vibrate(12); } catch(e){} }
+    playNote(charPc(d.id));
+  }
+  function deckDragEnd(d, x, y, commit){
+    if (d.timer) clearTimeout(d.timer);
+    if (d.ghost) d.ghost.remove();
+    if (d.tileEl) d.tileEl.classList.remove("drag-src");
+    deckDragHighlight(null);
+    if (d.active){
+      deckSuppressClickUntil = Date.now() + 400;
+      if (commit){
+        var tile = deckDragSlotAt(x, y);
+        if (tile) swapBenchIntoSlot(d.id, parseInt(tile.getAttribute("data-slot"), 10));
+      }
+    }
+  }
+  $("deckBenchGrid").addEventListener("pointerdown", function(e){
+    if (deckDrag) return;
+    var tile = e.target.closest ? e.target.closest("[data-bench]") : null;
+    if (!tile) return;
+    var d = {
+      id: parseInt(tile.getAttribute("data-bench"), 10),
+      tileEl: tile, pointerId: e.pointerId, pointerType: e.pointerType || "mouse",
+      startX: e.clientX, startY: e.clientY, active: false, ghost: null, timer: null
+    };
+    deckDrag = d;
+    if (d.pointerType !== "mouse"){
+      d.timer = setTimeout(function(){
+        if (deckDrag===d && !d.active) deckDragStart(d, d.startX, d.startY);
+      }, 230);
+    }
+  });
+  document.addEventListener("pointermove", function(e){
+    var d = deckDrag;
+    if (!d || e.pointerId!==d.pointerId) return;
+    var dx = e.clientX - d.startX, dy = e.clientY - d.startY;
+    if (!d.active){
+      if (d.pointerType==="mouse"){
+        if (Math.sqrt(dx*dx+dy*dy) < 7) return;
+        deckDragStart(d, e.clientX, e.clientY);
+      } else {
+        if (Math.sqrt(dx*dx+dy*dy) > 10){
+          // 長押し前に動いた＝スクロール操作。ドラッグは取り消す
+          if (d.timer) clearTimeout(d.timer);
+          deckDrag = null;
+        }
+        return;
+      }
+    }
+    e.preventDefault();
+    d.ghost.style.left = e.clientX + "px";
+    d.ghost.style.top = e.clientY + "px";
+    deckDragHighlight(deckDragSlotAt(e.clientX, e.clientY));
+  }, {passive:false});
+  /* 長押しで持ち上げた後は、下側リストのスクロールに奪われないよう touchmove を止める
+     （持ち上げる前のスワイプは通常どおりスクロールになる） */
+  document.addEventListener("touchmove", function(e){
+    if (deckDrag && deckDrag.active) e.preventDefault();
+  }, {passive:false});
+  document.addEventListener("pointerup", function(e){
+    var d = deckDrag;
+    if (!d || e.pointerId!==d.pointerId) return;
+    deckDrag = null;
+    deckDragEnd(d, e.clientX, e.clientY, true);
+  });
+  document.addEventListener("pointercancel", function(e){
+    var d = deckDrag;
+    if (!d || e.pointerId!==d.pointerId) return;
+    deckDrag = null;
+    deckDragEnd(d, e.clientX, e.clientY, false);
+  });
+  $("deckBackBtn").addEventListener("click", function(){ showView("chara"); });
+  $("deckResetBtn").addEventListener("click", function(){
+    resetDeck();          // 12精霊を1体ずつに戻す
+    leaderId = 0;
+    selectedBenchId = null;
+    commitDeckChange();
   });
 
   /* ============ ガチャ ============ */
@@ -2533,7 +2692,7 @@
     if (view==="home") renderHome();
     if (view==="quest") renderQuest();
     if (view==="chara") renderChara();
-    if (view==="deck" && tempDeck) renderDeckEditor();
+    if (view==="deck") renderDeckEditor();
     if (view==="gacha") renderGacha();
     if (state && view==="battle"){ renderZones(); renderHand(); }
     saveGame();   // 表記の設定を保存
@@ -2577,7 +2736,6 @@
     cleared = {}; firstClearDone = {};
     soundOn = true; noteMode = "jp";
     state = null;
-    homeId = Math.floor(Math.random()*12);
   }
   function serializeSave(){
     var luckOut = {};
@@ -2622,7 +2780,7 @@
       d.deck.forEach(function(id){
         if (CHARS[id] && owned[id] && !seen[id]){ seen[id] = true; ids.push(id); }
       });
-      if (ids.length===12){ deckSet = {}; ids.forEach(function(id){ deckSet[id] = true; }); }
+      if (ids.length===12) setDeckOrder(ids);   // 保存されていた並び順をそのまま枠順にする
     }
     // リーダー：保存値がデッキ内ならそれを、無ければ（旧セーブ含む）デッキの先頭をリーダーにする
     leaderId = deckIds()[0];
