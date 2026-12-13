@@ -267,6 +267,60 @@
   .gacha-result .gr-list .gr-lname{font-weight:800}
   .gr-badge{flex:0 0 auto;font-size:10.5px;font-weight:800;border-radius:999px;padding:2px 8px;background:var(--panel2);border:1.5px solid var(--line);color:var(--ink2);white-space:nowrap}
   .gr-badge.new{background:linear-gradient(135deg,#ffb703,#ffd166);color:#5c3500;border-color:#fff}
+  /* ガチャ交換ポイント（案C）：引くボタンの下に固定表示。ポイント数で高さが変わらないよう、
+     説明文は2行分の高さを確保して、引くボタンの位置がずれないようにする */
+  .exchange-panel{flex:0 0 auto;background:linear-gradient(135deg,var(--gold-bg),var(--panel) 78%);
+    border:3px solid #fff;border-radius:18px;box-shadow:var(--shadow);padding:7px 12px 8px}
+  @media (prefers-color-scheme: dark){.exchange-panel{border-color:var(--line)}}
+  .exchange-row{display:flex;align-items:center;gap:10px}
+  .exchange-main{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:4px}
+  .exchange-title{font-size:13px;font-weight:800;line-height:1.3;white-space:nowrap}
+  .exchange-title b{color:var(--gold);font-size:15.5px;font-variant-numeric:tabular-nums}
+  .exchange-bar{height:7px;border-radius:999px;background:rgba(32,48,74,.16);overflow:hidden}
+  @media (prefers-color-scheme: dark){.exchange-bar{background:rgba(255,255,255,.18)}}
+  .exchange-bar>i{display:block;height:100%;width:0;border-radius:999px;
+    background:linear-gradient(90deg,#ffb703,#ff6b35);transition:width .35s ease}
+  .exchange-sub{margin:0;font-size:10.5px;line-height:1.4;min-height:2.8em;color:var(--ink2);font-weight:700}
+  @media (min-width:641px){.exchange-sub{min-height:1.4em}}
+  .exchange-btn{
+    appearance:none;border:3px solid #fff;color:#fff;font:inherit;cursor:pointer;flex:0 0 auto;
+    background:linear-gradient(135deg,#ffb703,#ff6b35);border-radius:999px;padding:8px 14px;
+    font-size:13.5px;font-weight:800;letter-spacing:.02em;min-height:46px;white-space:nowrap;
+    box-shadow:0 4px 0 rgba(160,80,0,.4),0 8px 14px rgba(32,48,74,.18);
+  }
+  .exchange-btn:active{transform:translateY(2px)}
+  .exchange-btn:disabled{background:#d8dee9;color:#5b6b84;cursor:default;transform:none;box-shadow:0 4px 0 rgba(32,48,74,.2)}
+  @media (prefers-color-scheme: dark){.exchange-btn:disabled{background:#3d4470;color:#c3c8e8}}
+  /* 交換の選択モーダル（ミーナ／リゼッタを選んで、確認してから交換する） */
+  .modal-card.exchange-card{max-width:480px}
+  .exchange-modal-title{margin:0 0 5px;font-size:18px;font-weight:800;line-height:1.3}
+  .exchange-modal-sub{margin:0 0 12px;font-size:12.5px;line-height:1.6;color:var(--ink2);font-weight:700}
+  .exchange-choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .exchange-choice{
+    appearance:none;background:var(--panel);color:var(--ink);font:inherit;cursor:pointer;min-width:0;
+    border:3px solid #e8ecf5;border-radius:16px;padding:8px 8px 10px;text-align:center;
+    display:flex;flex-direction:column;align-items:center;gap:3px;
+  }
+  @media (prefers-color-scheme: dark){.exchange-choice{border-color:var(--line)}}
+  .exchange-choice:active{transform:scale(.98)}
+  .exchange-choice img{width:100%;aspect-ratio:1/1;display:block;object-fit:cover;object-position:50% 8%;
+    border-radius:11px;background:#fff}
+  .exchange-choice .ec-name{font-size:16px;font-weight:800;line-height:1.25;margin-top:2px}
+  .exchange-choice .ec-note{font-size:11px;font-weight:800;color:var(--ink2);line-height:1.3}
+  .exchange-choice .ec-status{font-size:10.5px;font-weight:800;border-radius:999px;padding:2px 9px;
+    background:var(--panel2);border:1.5px solid var(--line);color:var(--ink2);white-space:nowrap}
+  .exchange-choice .ec-status.new{background:linear-gradient(135deg,#ffb703,#ffd166);color:#5c3500;border-color:#fff}
+  .exchange-choice .ec-stats{font-size:11px;font-weight:800;color:var(--ink2);font-variant-numeric:tabular-nums}
+  .exchange-choice.selected{border-color:#ffb703;box-shadow:0 0 0 3px rgba(255,183,3,.5),0 8px 16px rgba(32,48,74,.2)}
+  .exchange-choice .ec-check{position:absolute;top:6px;right:6px;width:27px;height:27px;border-radius:50%;z-index:7;
+    background:linear-gradient(135deg,#ffb703,#ff6b35);color:#fff;font-size:15px;font-weight:800;
+    display:none;align-items:center;justify-content:center;border:2.5px solid #fff;box-shadow:0 2px 6px rgba(32,48,74,.3)}
+  .exchange-choice.selected .ec-check{display:flex}
+  .exchange-confirm{margin:12px 0 0;min-height:1.55em;font-size:13px;line-height:1.55;font-weight:800;text-align:center}
+  .exchange-confirm b{color:var(--gold);font-variant-numeric:tabular-nums}
+  .exchange-actions{display:flex;gap:10px;margin-top:12px}
+  .exchange-actions .exchange-cancel{flex:1 1 0}
+  .exchange-actions .exchange-do{flex:1.4 1 0;min-height:50px;font-size:15px}
   /* gacha演出 overlay */
   .gacha-fx{display:none}
   .gacha-fx.show{display:flex;position:fixed;inset:0;z-index:80;background:rgba(14,18,38,.9);
@@ -608,6 +662,23 @@
     .note-card .face{width:26px;height:26px}
     .desig-tile,.slot{height:58px}
   }
+  /* ガチャ画面：低い画面でも引くボタンと交換パネルが一画面に収まるよう、バナーとボタンを詰める
+     （結果パネルが残りの高さを受け持つ） */
+  @media (max-height:760px){
+    .gacha-banner{height:196px}
+    .draw-btn{min-height:52px;padding:10px 14px;font-size:17px}
+  }
+  @media (max-height:680px){
+    #gachaView{gap:6px}
+    .gacha-banner{height:148px}
+    .gacha-banner .gb-main{padding-top:8px;padding-bottom:8px}
+    .gacha-banner .gb-title{font-size:15px}
+    .gacha-banner .gb-text{font-size:10.5px;line-height:1.45}
+    .draw-btn{min-height:48px;padding:8px 12px;font-size:16px}
+    .gacha-note{font-size:10.5px;line-height:1.45}
+    .exchange-panel{padding:6px 10px 7px}
+    .exchange-btn{min-height:42px;padding:6px 12px;font-size:13px}
+  }
   /* ---------- スマホ（〜480px）：全画面を一画面に収める ---------- */
   @media (max-width:480px){
     .wrap{padding-left:8px;padding-right:8px;gap:5px}
@@ -686,7 +757,7 @@
     .enemy-art.hit,.dmg-float.show,.gacha-fx .fx-img.pop,.fx10-cell,.chest-art,.chest.opened .chest-art,.chest.opened .chest-result{animation:none}
     .chest .lid,.chest .chest-glow,.chest .chest-spark{transition:none}
     .rar3::after{animation:none}
-    .bar > i,.note-card{transition:none}
+    .bar > i,.note-card,.exchange-bar>i{transition:none}
   }
   /* ---------- ログイン／ローディング（ゲート画面） ---------- */
   .wrap[hidden]{display:none !important}
@@ -731,7 +802,7 @@
   <div id="homeView" class="screen sub-screen">
     <div class="view-head">
       <div class="vh-left">
-        <span class="ver">v3.6</span>
+        <span class="ver">v3.7</span>
         <span class="stones-chip"><span class="gem">◆</span>音晶石 <b class="stones-val">300</b></span>
       </div>
       <div class="tools">
@@ -813,7 +884,17 @@
     <div class="gb-dots" id="gachaDots" aria-hidden="true"></div>
     <button class="draw-btn" id="drawBtn" type="button">1回引く（音晶石 100）</button>
     <button class="draw-btn ten" id="draw10Btn" type="button">10回引く（音晶石 1000）</button>
-    <p class="gacha-note">排出率：★1 精霊 90%（12体均等）／ ★2 ミーナ 5% ／ ★2 リゼッタ 5%（どちらもガチャ限定の目玉キャラ）。10回引きも排出率は同じで、★2確定などの保証はないよ。ミーナ・リゼッタは引くと所持になり、編成に入れられる。重複したら運 +1（上がるのは運だけ）。音晶石はステージクリアで +50 もらえる。</p>
+    <div class="exchange-panel" id="exchangePanel">
+      <div class="exchange-row">
+        <div class="exchange-main">
+          <div class="exchange-title">交換ポイント <b id="exchangePoints">0 / 30</b></div>
+          <div class="exchange-bar" aria-hidden="true"><i id="exchangeBarFill"></i></div>
+          <p class="exchange-sub" id="exchangeSub">30ポイントでミーナ／リゼッタと交換できるよ</p>
+        </div>
+        <button class="exchange-btn" id="exchangeBtn" type="button" disabled>あと30ポイント</button>
+      </div>
+    </div>
+    <p class="gacha-note">排出率：★1精霊90%（12体均等）／ガチャ限定★2ミーナ5%／リゼッタ5%。10連も同じで保証なし。引くたびに交換ポイント+1（10連は+10）。重複は運+1。音晶石はクリアで+50。</p>
     <section class="gacha-result" aria-label="ガチャ結果">
       <h3>結果</h3>
       <div id="gachaResult">まだ引いていないよ。「1回引く」か「10回引く」を押してみよう。</div>
@@ -907,7 +988,7 @@
         <tr><td>ブラックアダー ― 片方が aug 三和音、もう片方（認識される和音）に aug ルートの全音下のベース音を含む。全ステージ共通で判定されるが、成立自体に倍率はなし（ドラゴン戦のみ aug側に弱点 ×1.5、不成立ターンは竜の鱗で合計半減）。ミーナ／ブラックアダー・ドラゴンのスキル発動条件になる</td><td>―</td></tr>
         <tr><td>和声解決 ― 和音1が aug / dim / sus4 → 和音2が Major / Minor</td><td>×1.6</td></tr>
       </table>
-      <p>終止や解決を連続で決めるとコンボ表示が伸びる。ガチャで同じ精霊を引くと運が +1 される（重複で上がるのは運だけで、ATKは基本値のまま）。ステージクリアでは、報酬抽選（基本1枠、各枠30%）でそのステージの敵キャラがドロップし、仲間になる（重複ドロップでも運が +1 される）。編成で決めたリーダーは、バトル開始時に手札の左端に置かれ、リーダーの運が高いほど報酬抽選枠が増える（運50で+1枠確定、運100＝運極で+2枠確定、最大3枠）。ただし Stage 1 のオトスライムだけは、初回クリアで1枠目に必ずドロップする。</p>
+      <p>終止や解決を連続で決めるとコンボ表示が伸びる。ガチャで同じ精霊を引くと運が +1 される（重複で上がるのは運だけで、ATKは基本値のまま）。ガチャを引くたびに交換ポイントが1ポイント（10連は10ポイント）たまり、★2が出ても減らず上限なしで繰り越せる。30ポイントでミーナかリゼッタの好きな方と交換できる（交換で30ポイント消費。所持済みなら運 +1）。ステージクリアでは、報酬抽選（基本1枠、各枠30%）でそのステージの敵キャラがドロップし、仲間になる（重複ドロップでも運が +1 される）。編成で決めたリーダーは、バトル開始時に手札の左端に置かれ、リーダーの運が高いほど報酬抽選枠が増える（運50で+1枠確定、運100＝運極で+2枠確定、最大3枠）。ただし Stage 1 のオトスライムだけは、初回クリアで1枠目に必ずドロップする。</p>
     </div>
   </details>
 
@@ -988,7 +1069,7 @@
       <li><b>リーダー</b>は編成画面でデッキの中から1体選ぶ。バトル開始時、リーダーは必ず<b>手札の左端</b>に置かれる。</li>
       <li>ノーマルクエストは<b>順番に解放</b>される。Stage 1をクリアすると Stage 2 が開く。<b>イベントクエストは最初から遊べる</b>。</li>
       <li><b>Stage 5「レゾルヴ・ナイト」</b>は Stage 4 クリアで解放。弱点は<b>和声解決</b>（和音2に ×1.6＋弱点 ×1.5）。ギミック<b>「未完成の掟」</b>で、<b>両方の和音が成立しないターンは合計ダメージが半減</b>する（即死期限なし）。ドロップキャラのレゾルヴ・ナイト（★2・レ）は、和音1の aug / dim / sus4 に手札から参加して和声解決が成立すると、和音2 ×1.4。</li>
-      <li>ガチャの排出率は<b>★1精霊12体で90%（均等）／ ★2ミーナ5% ／ ★2リゼッタ5%</b>（10連も同じ・保証なし）。新キャラ<b>リゼッタ</b>（★2・ラ）は、参加した和音でそのターンに和声解決か偽終止が成立すると、その和音 ×1.3＋HP10回復する解決の導き手だよ。</li>
+      <li>ガチャの排出率は<b>★1精霊12体で90%（均等）／ ★2ミーナ5% ／ ★2リゼッタ5%</b>（10連も同じ・保証なし）。新キャラ<b>リゼッタ</b>（★2・ラ）は、参加した和音でそのターンに和声解決か偽終止が成立すると、その和音 ×1.3＋HP10回復する解決の導き手だよ。ガチャを引くたびに<b>交換ポイント</b>が1ポイントたまる（10連は10ポイント）。ポイントは★2が出ても減らず、上限なしで繰り越せる。<b>30ポイントでミーナかリゼッタの好きな方と交換</b>できるよ（交換で30ポイント消費。所持済みのキャラと交換すると運+1）。</li>
       <li>「コウメイ降臨！」は、<b>2つの和音が両方成立しないとダメージが全部無効</b>。さらに開始から<b>5ターン以内に和声解決</b>を組まないと即死攻撃が飛んでくる。</li>
       <li><b>ブラックアダー</b>（片方の和音が aug、もう片方にその aug ルートの全音下のベース音）と<b>偽終止</b>（和音1が Major → 和音2がルート+2半音の Minor。例：G Major → A Minor）は、<b>全ステージ共通</b>のルールだよ。偽終止はどのステージでも和音2 <b>×1.3＋HP15回復</b>。ブラックアダーは成立自体に倍率はなく（弱点 ×1.5 はドラゴン戦のみ）、ミーナ／ブラックアダー・ドラゴンのスキル発動に使える。</li>
       <li>「ブラックアダー・ドラゴン」は、ブラックアダーを成立させないと<b>竜の鱗でダメージ半減</b>。成立すると aug側の和音に弱点 ×1.5。</li>
@@ -997,6 +1078,19 @@
     <p class="howto-note" id="howtoNote"></p>
     <button class="sub-btn mc-close" id="howtoClose" type="button">閉じる</button>
   </section>
+  </div>
+</div>
+
+<div class="modal" id="exchangeModal" role="dialog" aria-modal="true" aria-label="交換ポイントで交換">
+  <div class="modal-card exchange-card">
+    <h3 class="exchange-modal-title">交換ポイントで交換</h3>
+    <p class="exchange-modal-sub" id="exchangeModalSub">30ポイントで、ミーナかリゼッタの好きな方と交換できるよ。交換したいキャラを選んでね。</p>
+    <div class="exchange-choices" id="exchangeChoices"></div>
+    <p class="exchange-confirm" id="exchangeConfirm" aria-live="polite"></p>
+    <div class="exchange-actions">
+      <button class="sub-btn exchange-cancel" id="exchangeCancelBtn" type="button">やめる</button>
+      <button class="exchange-btn exchange-do" id="exchangeDoBtn" type="button" disabled>交換する</button>
+    </div>
   </div>
 </div>
 
@@ -1142,11 +1236,16 @@
   }
   function deckCount(){ return deckIds().length; }
 
-  /* ============ 経済（音晶石） ============ */
+  /* ============ 経済（音晶石・ガチャ交換ポイント） ============ */
   var stones = 300;
   var GACHA_COST = 100;
   var GACHA_COST10 = 1000;
   var CLEAR_REWARD = 50;
+  // ガチャ交換ポイント（案C）：1回引くごとに+1（10連は+10）。★2が出ても減らず、上限なしで繰り越せる。
+  // 30ポイントでミーナ（id 18）／リゼッタ（id 20）の好きな方と交換でき、交換で30ポイント消費する。
+  var gachaPoints = 0;
+  var EXCHANGE_COST = 30;
+  var EXCHANGE_IDS = [18, 20];   // ミーナ / リゼッタ
 
   var STAGES = [
     {name:"Stage 1", enemy:"オトスライム", hp:600, counter:20, weak:null, weakLabel:"弱点なし",
@@ -1427,6 +1526,7 @@
   function showView(v){
     view = v;
     $("howtoModal").className = "modal";
+    $("exchangeModal").className = "modal";
     if (v!=="battle") $("banner").className = "banner";
     Object.keys(VIEW_IDS).forEach(function(k){ $(VIEW_IDS[k]).hidden = (k!==v); });
     $("tabBar").hidden = (v==="battle");
@@ -1540,7 +1640,7 @@
     }
     var names = deckIds().map(function(id){ return CHARS[id].name+"（"+noteName(charPc(id))+"）"; });
     $("howtoNote").textContent = "デッキ12枚：" + names.join(" ") + " ／ 自分HP " + deckHp()
-      + "（デッキのHP合計）・敵の反撃は Stage 1＝20、2＝25、3＝30、4＝35、5＝28、イベント（コウメイ降臨！）＝28、イベント（ブラックアダー・ドラゴン）＝30、イベント（ディセプティア）＝28。Stage 5「レゾルヴ・ナイト」は Stage 4 クリアで解放され、弱点は和声解決、ギミック「未完成の掟」で両和音が成立しないターンの合計ダメージが半減する（即死期限なし）。Stage 2は開始3ターン以内に aug を作らないと即死攻撃が飛んでくる。イベント「コウメイ降臨！」は、2つの和音が両方成立しないとダメージが無効になり、開始5ターン以内に和声解決を組まないと即死攻撃が飛んでくる。イベント「ブラックアダー・ドラゴン」は、ブラックアダーが成立しないターンのダメージが半減する（竜の鱗）。イベント「ディセプティア」は、期待の盾が展開中、偽終止が成立しないターンのダメージが75%カットされる（偽終止で盾が壊れて3ターン無防備。完全終止は読み切りで ×0.5）。ブラックアダーと偽終止の判定は全ステージ共通（偽終止は和音2 ×1.3＋HP15回復、ブラックアダー自体に倍率はなく弱点 ×1.5 はドラゴン戦のみ）。イベントクエストは最初から遊べる。クリアすると、そのステージの敵キャラがドロップする（Stage 1のオトスライムは初回クリアで確定、それ以外は30%。重複したら運+1）。ガチャの排出率は★1精霊12体で90%（均等）／★2ミーナ5%／★2リゼッタ5%（10連も同じ・保証なし。重複は運+1のみ）。";
+      + "（デッキのHP合計）・敵の反撃は Stage 1＝20、2＝25、3＝30、4＝35、5＝28、イベント（コウメイ降臨！）＝28、イベント（ブラックアダー・ドラゴン）＝30、イベント（ディセプティア）＝28。Stage 5「レゾルヴ・ナイト」は Stage 4 クリアで解放され、弱点は和声解決、ギミック「未完成の掟」で両和音が成立しないターンの合計ダメージが半減する（即死期限なし）。Stage 2は開始3ターン以内に aug を作らないと即死攻撃が飛んでくる。イベント「コウメイ降臨！」は、2つの和音が両方成立しないとダメージが無効になり、開始5ターン以内に和声解決を組まないと即死攻撃が飛んでくる。イベント「ブラックアダー・ドラゴン」は、ブラックアダーが成立しないターンのダメージが半減する（竜の鱗）。イベント「ディセプティア」は、期待の盾が展開中、偽終止が成立しないターンのダメージが75%カットされる（偽終止で盾が壊れて3ターン無防備。完全終止は読み切りで ×0.5）。ブラックアダーと偽終止の判定は全ステージ共通（偽終止は和音2 ×1.3＋HP15回復、ブラックアダー自体に倍率はなく弱点 ×1.5 はドラゴン戦のみ）。イベントクエストは最初から遊べる。クリアすると、そのステージの敵キャラがドロップする（Stage 1のオトスライムは初回クリアで確定、それ以外は30%。重複したら運+1）。ガチャの排出率は★1精霊12体で90%（均等）／★2ミーナ5%／★2リゼッタ5%（10連も同じ・保証なし。重複は運+1のみ）。ガチャを引くたびに交換ポイントが1ポイント（10連は10ポイント）たまり、★2が出ても減らず上限なしで繰り越せる。30ポイントでミーナかリゼッタの好きな方と交換できる（交換で30ポイント消費。所持済みなら運+1）。";
   }
 
   /* ============ キャラ ============ */
@@ -1819,6 +1919,22 @@
     var btn10 = $("draw10Btn");
     btn10.disabled = gachaBusy || stones < GACHA_COST10;
     btn10.textContent = stones < GACHA_COST10 ? "音晶石が足りない（1000必要）" : "10回引く（音晶石 1000）";
+    renderExchangePanel();
+  }
+  /* 交換ポイント表示：現在のポイント・進捗バー・交換ボタンの可否を更新する。
+     ポイント不足のときはボタンに「あと○ポイント」と出して、交換できないことが分かるようにする */
+  function renderExchangePanel(){
+    var canExchange = gachaPoints >= EXCHANGE_COST;
+    $("exchangePoints").textContent = canExchange
+      ? gachaPoints + " ポイント"
+      : gachaPoints + " / " + EXCHANGE_COST;
+    $("exchangeBarFill").style.width = Math.min(gachaPoints, EXCHANGE_COST) / EXCHANGE_COST * 100 + "%";
+    $("exchangeSub").textContent = canExchange
+      ? "交換できるよ！好きな方を選んでね（30ポイント消費）"
+      : "30ポイントでミーナ／リゼッタと交換できるよ";
+    var exBtn = $("exchangeBtn");
+    exBtn.disabled = gachaBusy || !canExchange;
+    exBtn.textContent = canExchange ? "交換する" : "あと" + (EXCHANGE_COST - gachaPoints) + "ポイント";
   }
   // 排出率：★2 ミーナ（id 18）5% ／ ★2 リゼッタ（id 20）5% ／ ★1 精霊12体 合計90%（均等）。ドロップキャラは排出されない
   function rollGachaCid(){
@@ -1837,7 +1953,8 @@
     if (gachaBusy || stones < GACHA_COST) { renderGacha(); return; }
     ensureAudio();
     stones -= GACHA_COST;
-    saveGame();   // 音晶石の消費を保存
+    gachaPoints += 1;   // 交換ポイント+1（★2が出ても減らない）
+    saveGame();   // 音晶石の消費と交換ポイントを保存
     gachaBusy = true;
     renderStones(); renderGacha();
     var cid = rollGachaCid();
@@ -1871,12 +1988,14 @@
           $("gachaFxText").innerHTML = "★2 新キャラ ゲット！ ATK " + ch.atk + " ／ HP " + ch.hp + " ／ 運 " + luck[cid];
           $("gachaResult").innerHTML = '<span class="gr-name">' + ch.name + '</span>（' + noteName(cpc)
             + ' のキャラ ★2）が当たった！<br><span class="bonus">新キャラ！ キャラ画面と編成で使えるようになった。</span>'
+            + '<br>交換ポイント +1（現在 ' + gachaPoints + ' ポイント）'
             + '<br>スキル：' + ch.skill;
         } else {
           $("gachaFxText").innerHTML = "重複！ 運 " + (luck[cid]-1) + " → " + luck[cid];
           $("gachaResult").innerHTML = '<span class="gr-name">' + ch.name + '</span>（' + noteName(cpc)
             + (ch.star===2 ? ' のキャラ ★2' : ' の精霊 ★1') + '）が当たった！<br><span class="bonus">重複：運 ' + luck[cid]
             + '（+1）</span>'
+            + '<br>交換ポイント +1（現在 ' + gachaPoints + ' ポイント）'
             + '<br>スキル：' + ch.skill;
         }
         $("gachaFxClose").hidden = false;
@@ -1895,7 +2014,8 @@
     if (gachaBusy || stones < GACHA_COST10) { renderGacha(); return; }
     ensureAudio();
     stones -= GACHA_COST10;
-    saveGame();   // 音晶石の消費を保存
+    gachaPoints += 10;   // 交換ポイント+10（★2が出ても減らない）
+    saveGame();   // 音晶石の消費と交換ポイントを保存
     gachaBusy = true;
     renderStones(); renderGacha();
     // 10回分をまとめて抽選し、結果を順に反映する（同じキャラが複数回出たら、その分だけ運が上がる）
@@ -1909,7 +2029,7 @@
     saveGame();                                   // 所持／運を保存
     if (anyNew) renderDeckList();
     // 結果パネルにも10体分を一覧で残す
-    var listHtml = '<span class="gr-name">10連ガチャの結果</span><ul class="gr-list">';
+    var listHtml = '<span class="gr-name">10連ガチャの結果</span>（交換ポイント +10／現在 ' + gachaPoints + ' ポイント）<ul class="gr-list">';
     results.forEach(function(r){
       var ch = CHARS[r.cid];
       listHtml += '<li><img src="'+ch.img+'" alt="'+ch.name+'のイラスト">'
@@ -1958,6 +2078,110 @@
     gachaBusy = false;
     if (view!=="battle") $("tabBar").hidden = false;
     renderGacha();
+  });
+  /* ---------- 交換ポイントで交換（30ポイントでミーナ／リゼッタの好きな方。選んで確認してから成立） ---------- */
+  var exchangeSelectedId = null;
+  function renderExchangeChoices(){
+    var html = "";
+    EXCHANGE_IDS.forEach(function(cid){
+      var ch = CHARS[cid];
+      var isOwned = !!owned[cid];
+      html += '<button class="exchange-choice'+starCls(ch.star)+(exchangeSelectedId===cid ? " selected" : "")
+        + '" type="button" data-exchange-id="'+cid+'" aria-pressed="'+(exchangeSelectedId===cid)+'">'
+        + '<span class="ec-check" aria-hidden="true">✓</span>'
+        + '<img src="'+ch.img+'" alt="'+ch.name+'のイラスト">'
+        + '<span class="ec-name">'+ch.name+'</span>'
+        + '<span class="ec-note">'+noteName(charPc(cid))+' のキャラ ★'+ch.star+'</span>'
+        + (isOwned
+            ? '<span class="ec-status">所持済み・交換で運 +1</span>'
+            : '<span class="ec-status new">未所持・新規入手</span>')
+        + '<span class="ec-stats">ATK '+ch.atk+' ／ HP '+ch.hp+' ／ 運 '+luck[cid]+'</span>'
+        + '</button>';
+    });
+    $("exchangeChoices").innerHTML = html;
+    var btns = $("exchangeChoices").querySelectorAll(".exchange-choice");
+    btns.forEach(function(b){
+      b.addEventListener("click", function(){
+        exchangeSelectedId = parseInt(b.getAttribute("data-exchange-id"), 10);
+        renderExchangeChoices();
+        renderExchangeConfirm();
+      });
+    });
+  }
+  function renderExchangeConfirm(){
+    var doBtn = $("exchangeDoBtn");
+    if (exchangeSelectedId===null || !CHARS[exchangeSelectedId]){
+      $("exchangeConfirm").textContent = "交換したいキャラを選んでね。";
+      doBtn.disabled = true;
+      doBtn.textContent = "交換する";
+      return;
+    }
+    var ch = CHARS[exchangeSelectedId];
+    var resultText = owned[exchangeSelectedId]
+      ? "所持済みなので運 " + luck[exchangeSelectedId] + " → " + (luck[exchangeSelectedId]+1) + " になるよ。"
+      : "新しく仲間になるよ。";
+    $("exchangeConfirm").innerHTML = ch.name + "と交換する？ 交換ポイント <b>" + gachaPoints
+      + " → " + (gachaPoints - EXCHANGE_COST) + "</b> になるよ。" + resultText;
+    doBtn.disabled = gachaBusy || gachaPoints < EXCHANGE_COST;
+    doBtn.textContent = ch.name + "と交換する";
+  }
+  function openExchange(){
+    if (gachaBusy || gachaPoints < EXCHANGE_COST) { renderGacha(); return; }
+    exchangeSelectedId = null;
+    $("exchangeModalSub").textContent = "交換ポイントは現在 " + gachaPoints + " ポイント。"
+      + EXCHANGE_COST + "ポイントで、ミーナかリゼッタの好きな方と交換できるよ。交換したいキャラを選んでね。";
+    renderExchangeChoices();
+    renderExchangeConfirm();
+    $("exchangeModal").className = "modal show";
+    try { $("exchangeCancelBtn").focus({preventScroll:true}); } catch(e){ $("exchangeCancelBtn").focus(); }
+  }
+  function closeExchange(){
+    $("exchangeModal").className = "modal";
+    exchangeSelectedId = null;
+  }
+  $("exchangeBtn").addEventListener("click", openExchange);
+  $("exchangeCancelBtn").addEventListener("click", closeExchange);
+  $("exchangeModal").addEventListener("click", function(e){ if (e.target===$("exchangeModal")) closeExchange(); });
+  document.addEventListener("keydown", function(e){
+    if (e.key==="Escape" && $("exchangeModal").className==="modal show") closeExchange();
+  });
+  $("exchangeDoBtn").addEventListener("click", function(){
+    // 確認ボタンで初めて成立する。ポイント不足・未選択・演出中は交換しない
+    if (gachaBusy || exchangeSelectedId===null || gachaPoints < EXCHANGE_COST) { renderGacha(); return; }
+    ensureAudio();
+    var cid = exchangeSelectedId;
+    var ch = CHARS[cid], cpc = charPc(cid);
+    gachaPoints -= EXCHANGE_COST;
+    var isNew = applyGachaCid(cid);   // 未所持なら新規入手、所持済みなら運 +1（重複の通常ルール）
+    if (isNew) renderDeckList();      // キャラ画面・編成に現れる
+    saveGame();                       // ポイント消費と所持／運を保存
+    closeExchange();
+    if (isNew){
+      $("gachaResult").innerHTML = '<span class="gr-name">' + ch.name + '</span>（' + noteName(cpc)
+        + ' のキャラ ★2）と交換した！<br><span class="bonus">新キャラ！ キャラ画面と編成で使えるようになった。</span>'
+        + '<br>交換ポイント -' + EXCHANGE_COST + '（残り ' + gachaPoints + ' ポイント）'
+        + '<br>スキル：' + ch.skill;
+    } else {
+      $("gachaResult").innerHTML = '<span class="gr-name">' + ch.name + '</span>（' + noteName(cpc)
+        + ' のキャラ ★2）と交換した！<br><span class="bonus">重複：運 ' + luck[cid] + '（+1）</span>'
+        + '<br>交換ポイント -' + EXCHANGE_COST + '（残り ' + gachaPoints + ' ポイント）'
+        + '<br>スキル：' + ch.skill;
+    }
+    // ガチャと同じ演出でお迎えを表示する（演出中はタブを隠し、引くボタンも止める）
+    gachaBusy = true;
+    renderGacha();
+    var fx = $("gachaFx"), img = $("gachaFxImg");
+    $("tabBar").hidden = true;
+    img.src = ch.img;
+    img.alt = ch.name + "のイラスト";
+    img.classList.remove("pop"); void img.offsetWidth; img.classList.add("pop");
+    $("gachaFxName").textContent = ch.name + "（" + noteName(cpc) + " のキャラ ★2）";
+    $("gachaFxText").innerHTML = isNew
+      ? "交換で★2 新キャラ ゲット！ ATK " + ch.atk + " ／ HP " + ch.hp + " ／ 運 " + luck[cid]
+      : "交換で重複！ 運 " + (luck[cid]-1) + " → " + luck[cid];
+    $("gachaFxClose").hidden = false;
+    fx.className = "gacha-fx show";
+    playChord([cpc, (cpc+4)%12, (cpc+7)%12], 0);
   });
 
   /* ============ ドロップ報酬の宝箱演出（クリア後、抽選枠の数だけ宝箱が並び、タップで開ける） ============ */
@@ -2840,6 +3064,7 @@
     resetDeck();
     leaderId = 0;
     stones = 300;
+    gachaPoints = 0;
     cleared = {}; firstClearDone = {};
     soundOn = true; noteMode = "jp";
     state = null;
@@ -2852,6 +3077,7 @@
       owned: ownedIds(),
       luck: luckOut,
       stones: stones,
+      gachaPoints: gachaPoints,
       deck: deckIds(),
       leader: leaderId,
       cleared: cleared,
@@ -2874,6 +3100,8 @@
       });
     }
     if (typeof d.stones==="number" && isFinite(d.stones) && d.stones>=0) stones = Math.floor(d.stones);
+    // 交換ポイント：情報がない旧セーブは0ポイントのまま（resetProgress で0に初期化済み）
+    if (typeof d.gachaPoints==="number" && isFinite(d.gachaPoints) && d.gachaPoints>=0) gachaPoints = Math.floor(d.gachaPoints);
     if (d.cleared && typeof d.cleared==="object"){
       Object.keys(d.cleared).forEach(function(k){ if (d.cleared[k]) cleared[k] = true; });
     }
