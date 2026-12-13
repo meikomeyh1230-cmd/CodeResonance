@@ -430,9 +430,12 @@
   .tab-btn.active{background:linear-gradient(135deg,#ff6b35,#ffb703);color:#fff;box-shadow:0 3px 0 rgba(160,60,0,.35)}
   .tab-btn:active{transform:scale(.97)}
   /* ---------- battle stage ---------- */
+  /* ログを畳んだ分の縦スペースは、敵パネル・和音ゾーン・手札が伸びて受け持つ（一画面表示のまま） */
+  .battle-screen > .topbar{margin-top:auto}
   .stage-panel{
     position:relative;border-radius:20px;overflow:hidden;background:linear-gradient(180deg,#fff8d6,var(--panel) 55%);
-    border:3px solid #fff;box-shadow:var(--shadow);padding:9px 12px 10px;flex:0 0 auto;
+    border:3px solid #fff;box-shadow:var(--shadow);padding:9px 12px 10px;flex:1 1 auto;max-height:252px;
+    display:flex;flex-direction:column;justify-content:center;
   }
   @media (prefers-color-scheme: dark){.stage-panel{background:linear-gradient(180deg,#3a2f10,var(--panel) 55%)}}
   .staff-bg{position:absolute;inset:0;opacity:.3;pointer-events:none;
@@ -522,10 +525,11 @@
   .showcase .sc-art.rar2,.showcase .sc-art.rar3,
   .modal-card .mc-art.rar2,.modal-card .mc-art.rar3{border-radius:14px}
   /* ---------- chord zones ---------- */
-  .zones{display:flex;gap:8px;flex:0 0 auto}
+  .zones{display:flex;gap:8px;flex:1.15 1 auto;max-height:262px}
   .zone{
     flex:1 1 0;min-width:0;background:linear-gradient(180deg,#3ec6e0,#1d9ed1);border:3px solid #fff;border-radius:20px;
     padding:8px 9px 9px;box-shadow:var(--shadow);position:relative;overflow:hidden;
+    display:flex;flex-direction:column;justify-content:center;
   }
   @media (prefers-color-scheme: dark){.zone{background:linear-gradient(180deg,#155e75,#0e7490)}}
   .zone.drop-hover{outline:4px solid #ffd166;outline-offset:-4px}
@@ -561,12 +565,24 @@
   .hand-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:0 0 auto;padding:0 2px}
   .hand-head h2{font-size:15px;margin:0;font-weight:800;color:#fff;text-shadow:0 2px 0 rgba(32,48,74,.35)}
   .hand-head span{font-size:10.5px;color:#fff;font-weight:800;background:rgba(32,48,74,.55);border-radius:999px;padding:3px 9px;white-space:nowrap}
-  .hand{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;flex:0 0 auto}
+  .hand{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:minmax(0,1fr);gap:8px;
+    flex:2 1 auto;min-height:118px;max-height:min(46vw,252px)}
   .note-card{
-    appearance:none;position:relative;font:inherit;cursor:grab;padding:5px 3px 4px;height:88px;gap:1px;
+    appearance:none;position:relative;font:inherit;cursor:grab;padding:7px 4px 6px;gap:2px;min-height:0;
     touch-action:none;transition:transform .15s ease,box-shadow .15s ease,filter .15s ease;
   }
-  .note-card .face{width:31px;height:31px}
+  .note-card .face{width:clamp(30px,min(10vw,6dvh),54px);height:clamp(30px,min(10vw,6dvh),54px);flex:0 0 auto}
+  /* ピアノ鍵盤（1オクターブ：白鍵7＋黒鍵5）。カードの音の鍵だけ音の色（--nc1/--nc2）で塗る */
+  .piano{position:relative;display:flex;align-self:stretch;width:100%;height:clamp(27px,4.6dvh,46px);
+    margin-top:10px;flex:0 0 auto;border:2px solid rgba(32,48,74,.6);border-radius:7px;overflow:hidden;
+    background:var(--white-key);box-shadow:0 2px 5px rgba(32,48,74,.25)}
+  .piano .wk{flex:1 1 0;background:linear-gradient(180deg,#fff,var(--white-key) 72%,#dfe5f0);border-right:1px solid #b9c2d4}
+  .piano .wk:nth-child(7){border-right:none}
+  .piano .wk.on{background:linear-gradient(180deg,var(--nc1),var(--nc2));box-shadow:inset 0 -6px 8px rgba(32,48,74,.28)}
+  .piano .bk{position:absolute;top:0;width:8.6%;height:62%;transform:translateX(-50%);z-index:1;
+    background:linear-gradient(180deg,#3a3f5c,var(--black-key));border-radius:0 0 3px 3px;box-shadow:0 2px 3px rgba(0,0,0,.35)}
+  .piano .bk.on{background:linear-gradient(180deg,var(--nc1),var(--nc2));
+    box-shadow:0 0 0 1.5px #fff,0 0 7px var(--nc2)}
   .note-card .cname{font-size:12px;font-weight:800;line-height:1.1;white-space:nowrap}
   .note-card .cmeta{display:flex;gap:4px;align-items:center;font-size:10px;font-weight:800;line-height:1.2}
   .note-card .cmeta .nlabel{font-size:12.5px}
@@ -577,28 +593,37 @@
   .note-card:disabled{opacity:.55;cursor:default;filter:grayscale(.25)}
   .note-card.drag-src{opacity:.35}
   .drag-ghost{position:fixed;z-index:100;pointer-events:none;transform:translate(-50%,-55%) scale(1.06) rotate(-3deg);
-    filter:brightness(1.07);box-shadow:0 16px 28px rgba(32,48,74,.4)}
-  .drag-ghost .ghost-note{font-size:30px}
+    filter:brightness(1.07);box-shadow:0 16px 28px rgba(32,48,74,.4);padding:7px 5px 6px}
+  .drag-ghost .ghost-note{font-size:30px;margin:0 0 10px}
+  .drag-ghost .piano{margin-top:0}
   /* ---------- buttons ---------- */
   .sub-btn{appearance:none;border:3px solid #fff;background:#20304a;color:#fff;border-radius:999px;
     padding:8px 14px;font:inherit;font-weight:800;font-size:13px;cursor:pointer;min-height:50px;box-shadow:0 4px 0 rgba(32,48,74,.35);white-space:nowrap}
   .sub-btn:active{transform:translateY(2px)}
   .sub-btn:disabled{opacity:.5;cursor:default;transform:none}
   /* ---------- log & rules ---------- */
-  .log{flex:1 1 0;min-height:26px;overflow-y:auto;background:var(--panel);border:3px solid #fff;border-radius:16px;padding:7px 12px;box-shadow:var(--shadow)}
-  @media (prefers-color-scheme: dark){.log{border-color:var(--line)}}
-  .log h2{font-size:12px;margin:0 0 4px;font-weight:800}
-  .log ul{margin:0;padding:0;list-style:none;font-size:12px;line-height:1.45}
-  .log li{padding:4px 0;border-top:1px dashed var(--line);font-weight:500}
-  .log li:first-child{border-top:none}
-  .log li b{font-variant-numeric:tabular-nums}
-  .log .bonus{color:var(--gold);font-weight:800}
-  .log .hurt{color:var(--bad);font-weight:800}
-  .log .heal{color:var(--good);font-weight:800}
-  details.rules{flex:0 0 auto;background:var(--panel);border:3px solid #fff;border-radius:16px;padding:2px 14px;box-shadow:var(--shadow)}
+  /* ログは常時表示せず、バトル下部の「ログ」ボタンでオーバーレイ表示する */
+  .battle-foot{display:flex;gap:6px;flex:0 0 auto;align-items:stretch;margin-bottom:auto}
+  .log-btn{appearance:none;flex:0 0 auto;border:3px solid #fff;background:#20304a;color:#fff;border-radius:16px;
+    padding:8px 18px;font:inherit;font-weight:800;font-size:14px;cursor:pointer;min-height:44px;box-shadow:var(--shadow)}
+  @media (prefers-color-scheme: dark){.log-btn{border-color:var(--line)}}
+  .log-btn:active{transform:scale(.97)}
+  .modal-card.log-card{max-width:560px;display:flex;flex-direction:column;max-height:82dvh;padding:14px 16px 12px;overflow:hidden}
+  .log-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:0 0 auto;margin-bottom:4px}
+  .log-head h3{margin:0;font-size:17px;font-weight:800}
+  .log-close{min-height:40px;padding:6px 16px}
+  .log-card ul{margin:0;padding:0 2px;list-style:none;font-size:12.5px;line-height:1.5;min-height:0;
+    overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+  .log-card li{padding:5px 0;border-top:1px dashed var(--line);font-weight:500}
+  .log-card li:first-child{border-top:none}
+  .log-card li b{font-variant-numeric:tabular-nums}
+  .log-card .bonus{color:var(--gold);font-weight:800}
+  .log-card .hurt{color:var(--bad);font-weight:800}
+  .log-card .heal{color:var(--good);font-weight:800}
+  details.rules{flex:1 1 auto;min-width:0;background:var(--panel);border:3px solid #fff;border-radius:16px;padding:2px 14px;box-shadow:var(--shadow)}
   @media (prefers-color-scheme: dark){details.rules{border-color:var(--line)}}
   details.rules summary{cursor:pointer;font-weight:800;font-size:13px;padding:8px 0;min-height:36px;display:flex;align-items:center}
-  details.rules .body{padding:0 0 12px;font-size:12.5px;line-height:1.65;color:var(--ink);max-height:38dvh;overflow-y:auto}
+  details.rules .body{padding:0 0 12px;font-size:12.5px;line-height:1.65;color:var(--ink);max-height:32dvh;overflow-y:auto}
   details.rules table{width:100%;border-collapse:collapse;font-size:12px;margin:6px 0}
   details.rules th,details.rules td{border:1px solid var(--line);padding:4px 7px;text-align:left}
   details.rules th{background:var(--panel2)}
@@ -611,8 +636,6 @@
     .desig-tile .nlabel{font-size:33px}
     .slot.filled .nlabel{font-size:24px}
     .slot.filled .tname{font-size:9.5px}
-    .note-card{height:102px}
-    .note-card .face{width:38px;height:38px}
     .note-card .cname{font-size:13.5px}
     .note-card .cmeta .nlabel{font-size:14px}
     .zone-chord{font-size:16px}
@@ -658,8 +681,9 @@
     .deck-tile .dt-name{font-size:11px}
     .deck-tile .dt-note{font-size:9.5px}
     .enemy-desc{display:none}
-    .note-card{height:78px}
+    .hand{min-height:104px}
     .note-card .face{width:26px;height:26px}
+    .piano{height:24px}
     .desig-tile,.slot{height:58px}
   }
   /* ガチャ画面：低い画面でも引くボタンと交換パネルが一画面に収まるよう、バナーとボタンを詰める
@@ -717,7 +741,8 @@
     .zone-chord{font-size:13px;padding:2px 9px}
     /* 手札カードの長いキャラ名が隣にはみ出さないようにする */
     .note-card .cname{font-size:10.5px;max-width:100%;overflow:hidden;text-overflow:ellipsis}
-    .note-card .cmeta{font-size:9px}
+    /* 音とATKを縦に並べて、カードごとの高さ差で鍵盤の位置がずれないようにする */
+    .note-card .cmeta{font-size:9px;flex-direction:column;gap:2px}
     .note-card .cmeta .nlabel{font-size:11px}
     /* 手札見出しの説明文は折り返して収める */
     .hand-head h2{flex:0 0 auto}
@@ -752,6 +777,25 @@
     .showcase .sc-stats{margin-top:5px}
     .showcase .sc-skill{font-size:11px;line-height:1.45;margin-top:5px}
     .quest-btn{min-height:68px;padding:10px 12px;font-size:24px}
+  }
+  /* 縦に余裕のある画面（iPadなど）：ログを畳んだ分のスペースで各パネルと手札を大きくする */
+  @media (min-height:900px){
+    .stage-panel{max-height:300px}
+    .enemy-art{width:92px;height:92px}
+    .enemy-name{font-size:24px}
+    .zones{max-height:310px}
+    .desig-tile,.slot{width:80px;height:92px}
+    .desig-tile .nlabel{font-size:38px}
+    .slot.filled .face{width:28px;height:28px}
+    .slot.filled .nlabel{font-size:28px}
+    .slot.filled .tname{font-size:10.5px}
+    .zone-chord{font-size:18px}
+    .hand{max-height:min(46vw,300px)}
+    .note-card .face{width:60px;height:60px}
+    .note-card .cname{font-size:16px}
+    .note-card .cmeta{font-size:12px}
+    .note-card .cmeta .nlabel{font-size:16px}
+    .piano{height:52px}
   }
   @media (prefers-reduced-motion: reduce){
     .enemy-art.hit,.dmg-float.show,.gacha-fx .fx-img.pop,.fx10-cell,.chest-art,.chest.opened .chest-art,.chest.opened .chest-result{animation:none}
@@ -802,7 +846,7 @@
   <div id="homeView" class="screen sub-screen">
     <div class="view-head">
       <div class="vh-left">
-        <span class="ver">v3.7</span>
+        <span class="ver">v3.8</span>
         <span class="stones-chip"><span class="gem">◆</span>音晶石 <b class="stones-val">300</b></span>
       </div>
       <div class="tools">
@@ -957,11 +1001,7 @@
   </div>
   <div class="hand" id="hand"></div>
 
-  <section class="log">
-    <h2>バトルログ</h2>
-    <ul id="logList"></ul>
-  </section>
-
+  <div class="battle-foot">
   <details class="rules">
     <summary>ルールとスキル表</summary>
     <div class="body">
@@ -991,6 +1031,8 @@
       <p>終止や解決を連続で決めるとコンボ表示が伸びる。ガチャで同じ精霊を引くと運が +1 される（重複で上がるのは運だけで、ATKは基本値のまま）。ガチャを引くたびに交換ポイントが1ポイント（10連は10ポイント）たまり、★2が出ても減らず上限なしで繰り越せる。30ポイントでミーナかリゼッタの好きな方と交換できる（交換で30ポイント消費。所持済みなら運 +1）。ステージクリアでは、報酬抽選（基本1枠、各枠30%）でそのステージの敵キャラがドロップし、仲間になる（重複ドロップでも運が +1 される）。編成で決めたリーダーは、バトル開始時に手札の左端に置かれ、リーダーの運が高いほど報酬抽選枠が増える（運50で+1枠確定、運100＝運極で+2枠確定、最大3枠）。ただし Stage 1 のオトスライムだけは、初回クリアで1枠目に必ずドロップする。</p>
     </div>
   </details>
+  <button class="log-btn" id="logBtn" type="button" aria-haspopup="dialog" aria-expanded="false">ログ</button>
+  </div><!-- /battle-foot -->
 
   </div><!-- /battleView -->
 
@@ -1078,6 +1120,16 @@
     <p class="howto-note" id="howtoNote"></p>
     <button class="sub-btn mc-close" id="howtoClose" type="button">閉じる</button>
   </section>
+  </div>
+</div>
+
+<div class="modal" id="logModal" role="dialog" aria-modal="true" aria-label="バトルログ">
+  <div class="modal-card log-card">
+    <div class="log-head">
+      <h3>バトルログ</h3>
+      <button class="sub-btn log-close" id="logCloseBtn" type="button">閉じる</button>
+    </div>
+    <ul id="logList"></ul>
   </div>
 </div>
 
@@ -1527,6 +1579,7 @@
     view = v;
     $("howtoModal").className = "modal";
     $("exchangeModal").className = "modal";
+    closeLog();
     if (v!=="battle") $("banner").className = "banner";
     Object.keys(VIEW_IDS).forEach(function(k){ $(VIEW_IDS[k]).hidden = (k!==v); });
     $("tabBar").hidden = (v==="battle");
@@ -1559,6 +1612,26 @@
   $("howtoModal").addEventListener("click", function(e){ if (e.target===$("howtoModal")) closeHowto(); });
   document.addEventListener("keydown", function(e){
     if (e.key==="Escape" && $("howtoModal").className==="modal show") closeHowto();
+  });
+  /* バトルログ：常時表示せず、「ログ」ボタンでオーバーレイ表示する。
+     閉じるボタン／背景タップ／Esc／もう一度「ログ」ボタンで閉じる。開閉してもバトルの状態は変わらない */
+  function openLog(){
+    $("logModal").className = "modal show";
+    $("logBtn").setAttribute("aria-expanded", "true");
+    $("logList").scrollTop = 0;   // 最新のログ（先頭）から読めるように
+    try { $("logCloseBtn").focus({preventScroll:true}); } catch(e){ $("logCloseBtn").focus(); }
+  }
+  function closeLog(){
+    $("logModal").className = "modal";
+    $("logBtn").setAttribute("aria-expanded", "false");
+  }
+  $("logBtn").addEventListener("click", function(){
+    if ($("logModal").className==="modal show") closeLog(); else openLog();
+  });
+  $("logCloseBtn").addEventListener("click", closeLog);
+  $("logModal").addEventListener("click", function(e){ if (e.target===$("logModal")) closeLog(); });
+  document.addEventListener("keydown", function(e){
+    if (e.key==="Escape" && $("logModal").className==="modal show") closeLog();
   });
 
   function renderStones(){
@@ -2411,10 +2484,26 @@
   function desigInner(pc){
     return '<span class="nlabel">'+noteName(pc)+'</span>';
   }
+  // ピアノ鍵盤（1オクターブ：白鍵 ドレミファソラシ ＋ 黒鍵5つ）。
+  // そのカードの音の鍵だけ .on が付き、音の色（--nc1/--nc2）で塗られる。シャープの音は黒鍵が色づく
+  function pianoInner(pc){
+    var whites = [0,2,4,5,7,9,11];          // C D E F G A B
+    var blacks = [1,3,6,8,10];              // C# D# F# G# A#
+    var blackAfter = [0,1,3,4,5];           // 黒鍵が乗る白鍵の境目（左の白鍵の番号）
+    var h = '<span class="piano" aria-hidden="true">';
+    whites.forEach(function(w){
+      h += '<span class="wk'+(w===pc ? " on" : "")+'"></span>';
+    });
+    blacks.forEach(function(b, i){
+      h += '<span class="bk'+(b===pc ? " on" : "")+'" style="left:'+((blackAfter[i]+1)*100/7)+'%"></span>';
+    });
+    return h + '</span>';
+  }
   function handInner(id){
     return faceImg(id)
       + '<span class="cname">'+CHARS[id].name+'</span>'
-      + '<span class="cmeta"><span class="nlabel">'+noteName(charPc(id))+'</span><span class="atk">ATK '+CHARS[id].atk+'</span></span>';
+      + '<span class="cmeta"><span class="nlabel">'+noteName(charPc(id))+'</span><span class="atk">ATK '+CHARS[id].atk+'</span></span>'
+      + pianoInner(charPc(id));
   }
 
   function renderBattle(){
@@ -2754,7 +2843,7 @@
       var r = drag.cardEl.getBoundingClientRect();
       g.style.width = r.width + "px";
       g.style.height = r.height + "px";
-      g.innerHTML = '<span class="nlabel ghost-note">'+noteName(charPc(pc))+'</span>';
+      g.innerHTML = '<span class="nlabel ghost-note">'+noteName(charPc(pc))+'</span>' + pianoInner(charPc(pc));
       document.body.appendChild(g);
       drag.ghost = g;
       drag.cardEl.classList.add("drag-src");
