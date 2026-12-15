@@ -128,13 +128,19 @@
   .home-stage-btn.locked:active{transform:none}
   .home-stage-btn .hs-lock{flex:0 0 auto;font-size:10.5px;font-weight:800;color:#fff;background:#20304a;border-radius:999px;padding:5px 9px;box-shadow:0 2px 0 rgba(32,48,74,.35);white-space:nowrap}
   .quest-group{display:flex;flex-direction:column;gap:6px;flex:0 0 auto}
-  /* クエスト画面だけ縦スクロール可能にする（スマホ・低い画面でイベントクエストが見切れないように）。
-     他の画面は従来どおり一画面表示のまま。 */
-  @media (max-width:640px), (max-height:720px){
-    #questView{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
-      padding-bottom:calc(18px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
-    #questView > *{flex-shrink:0}
-  }
+  /* クエスト画面だけ縦スクロール可能にする（ノーマル7＋協力＋イベント5で縦に長く、
+     一画面に収まらないため）。画面サイズで切り替えると、幅641px以上・高さ721px以上の
+     iPad（縦・横どちらも）でスクロールが無効になり下のカードが見切れてしまうので、
+     全サイズで常時スクロール可能にする。他の画面は従来どおり一画面表示のまま。 */
+  #questView{overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;
+    overscroll-behavior:contain;touch-action:pan-y pinch-zoom;
+    padding-bottom:calc(18px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
+  #questView > *{flex-shrink:0}
+  /* カードの上から始めた縦スワイプでもスクロールできるよう、タッチ操作を縦パンに明示する。
+     画像のドラッグや長押しのテキスト選択がスクロールを奪わないようにする。 */
+  #questView .home-stage-btn,#questView .coop-entry-btn,#questView .head-btn{
+    touch-action:pan-y pinch-zoom;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  #questView img{-webkit-user-drag:none;pointer-events:none}
   .home-stages.single{grid-template-columns:1fr}
   .home-stages .home-stage-btn.wide{grid-column:1/-1}
   .zone-bonus.void{background:#ef476f;color:#fff}
@@ -1120,7 +1126,7 @@
   <div id="homeView" class="screen sub-screen">
     <div class="view-head">
       <div class="vh-left">
-        <span class="ver">v4.3</span>
+        <span class="ver">v4.3.1</span>
         <span class="stones-chip"><span class="gem">◆</span>音晶石 <b class="stones-val">300</b></span>
       </div>
       <div class="tools">
