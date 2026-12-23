@@ -85,7 +85,7 @@
   .showcase{background:var(--panel);border:3px solid #ffb703;border-radius:22px;box-shadow:var(--shadow),0 0 16px rgba(255,183,3,.45);
     padding:14px 16px;display:flex;gap:16px;align-items:center;flex:1 1 auto;min-height:0}
   @media (prefers-color-scheme: dark){.showcase{border-color:#ffb703}}
-  .showcase .sc-art{flex:0 1 auto;aspect-ratio:22/25;height:clamp(170px,40dvh,340px);max-width:52%}
+  .showcase .sc-art{flex:0 1 auto;aspect-ratio:22/25;height:clamp(150px,34dvh,340px);max-width:52%}
   .showcase .sc-art img{width:100%;height:100%;display:block;object-fit:cover;object-position:50% 10%;border-radius:16px;background:#fff;box-shadow:0 3px 8px rgba(32,48,74,.25)}
   .showcase .sc-main{flex:1 1 auto;min-width:0}
   .showcase .sc-tag{display:inline-block;font-size:12px;font-weight:800;color:#5c3500;letter-spacing:.04em;
@@ -189,6 +189,42 @@
     font-size:12.5px;font-weight:800;line-height:1.55}
   .ranking-mine b{color:#ffd166;font-variant-numeric:tabular-nums}
   .ranking-empty{margin:9px 0 0;font-size:12.5px;line-height:1.6;font-weight:700;color:var(--ink2)}
+  /* デイリーミッション（v5.4）：ホームに3ミッション＋全部達成ボーナスをタイル表示。
+     達成したらタップで受け取り。showcase が残りの高さを受け持つので一画面に収まる */
+  .mission-card{flex:0 0 auto;background:var(--panel);border:3px solid #fff;border-radius:18px;
+    box-shadow:var(--shadow);padding:8px 10px 9px}
+  @media (prefers-color-scheme: dark){.mission-card{border-color:var(--line)}}
+  .mission-card[hidden]{display:none !important}
+  .mission-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .mission-head h2{margin:0;font-size:13.5px;font-weight:800}
+  .mission-head .m-reset{font-size:10.5px;font-weight:800;color:var(--ink2);white-space:nowrap}
+  .mission-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:7px}
+  .mission-btn{appearance:none;font:inherit;cursor:default;text-align:center;color:var(--ink);
+    background:var(--panel2);border:2px solid var(--line);border-radius:13px;padding:6px 4px 5px;min-height:52px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.25}
+  .mission-btn .m-label{font-size:11px;font-weight:800;white-space:nowrap}
+  .mission-btn .m-prog{font-size:11px;font-weight:800;color:var(--ink2);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .mission-btn .m-reward{font-size:10.5px;font-weight:800;color:var(--gold);white-space:nowrap}
+  .mission-btn.claimable{cursor:pointer;border-color:#ffb703;background:var(--gold-bg);
+    box-shadow:0 0 0 2px rgba(255,183,3,.5),0 3px 0 rgba(160,100,0,.35)}
+  .mission-btn.claimable .m-reward{color:#b25e00}
+  .mission-btn.claimable:active{transform:translateY(2px)}
+  .mission-btn.claimed{opacity:.62}
+  .mission-btn.claimed .m-reward{color:var(--good)}
+  @media (max-width:560px){
+    /* スマホでも4列のまま詰めて、ホーム全体が一画面に収まる高さにする（ラベルは折り返し可） */
+    .mission-card{padding:7px 8px 8px}
+    .mission-grid{gap:5px;margin-top:6px}
+    .mission-btn{min-height:56px;padding:5px 2px 4px}
+    .mission-btn .m-label{font-size:10.5px;white-space:normal;overflow-wrap:anywhere;line-height:1.2}
+    .mission-btn .m-prog{font-size:10.5px}
+    .mission-btn .m-reward{font-size:10px}
+  }
+  /* シーズン結果モーダル（v5.4） */
+  .season-result{text-align:center}
+  .season-result h3{margin:2px 0 8px;font-size:19px;font-weight:800}
+  .season-result p{margin:0 0 6px;font-size:14px;font-weight:700;line-height:1.65}
+  .season-result .sr-reward{font-size:17px;font-weight:800;color:var(--gold)}
   /* 炎上バッジ（手札カード・配置済みスロット・ドラッグ表示） */
   .flame-badge{position:absolute;top:-8px;left:50%;transform:translateX(-50%);z-index:4;color:#fff;
     font-size:9.5px;font-weight:800;border:1.5px solid #fff;border-radius:999px;padding:1px 7px;line-height:1.35;
@@ -1307,6 +1343,13 @@
     .piano{height:19px;margin-top:4px}
     .log-btn{min-height:36px;font-size:13px;padding:5px 14px}
     details.rules summary{font-size:12px;padding:5px 0;min-height:29px}
+    /* 低いスマホのホーム：ミッション表示込みで一画面に収め、リーダーイラストの高さを確保する */
+    @media (max-width:480px) and (max-height:700px){
+      .home-sub{display:none}
+      .quest-btn{min-height:64px;padding:10px 14px}
+      .mission-btn{min-height:50px}
+      .showcase .sc-skill{margin-top:4px}
+    }
     /* 協力＋調律球＋低い画面だけは、共有HPと盤面を優先して敵の要約文を畳む */
     #battleView.coop.has-tune .enemy-desc{display:none}
   }
@@ -1319,7 +1362,7 @@
   <div id="homeView" class="screen sub-screen">
     <div class="view-head">
       <div class="vh-left">
-        <span class="ver">v5.3</span>
+        <span class="ver">v5.4</span>
         <span class="stones-chip"><span class="gem">◆</span>音晶石 <b class="stones-val">300</b></span>
       </div>
       <div class="tools">
@@ -1333,6 +1376,10 @@
       <p class="home-sub">12音の精霊たちと和音でたたかう、和音バトル。</p>
     </div>
     <section class="showcase" id="homeShowcase" aria-label="リーダーキャラ"></section>
+    <section class="mission-card" id="missionCard" aria-label="デイリーミッション">
+      <div class="mission-head"><h2>📅 デイリーミッション</h2><span class="m-reset">毎日0時リセット（日本時間）</span></div>
+      <div class="mission-grid" id="missionGrid"></div>
+    </section>
     <div class="tutorial-lock-note" id="tutorialLockNote" role="status" hidden>🎓 まずは<b>チュートリアル</b>をクリアしよう！ クリアするまでクエスト・ガチャ・編成はお休みだよ。クリアボーナスは<b>音晶石1000</b>！</div>
     <button class="quest-btn" id="tutorialBtnHome" type="button">🎓 チュートリアル <span class="q-sub">和音の作り方を覚えよう（クリアで音晶石1000）</span></button>
     <button class="quest-btn" id="questBtn" type="button">▶ クエスト <span class="q-sub">ステージを選んでバトル</span></button>
@@ -1376,22 +1423,23 @@
       <div class="home-stages single" id="bigStages" role="list" aria-label="白色の使者クエスト"></div>
     </div>
     <div class="quest-group" id="questPanelScore" hidden>
-      <div class="home-label">スコアアタック（制限5ターン・総ダメージ勝負）</div>
+      <div class="home-label">スコアアタック（制限5ターン・総ダメージ勝負／週間シーズン）</div>
       <div class="drop-bonus-note" id="scoreBestNote" role="status"></div>
-      <button class="score-entry-btn" id="scoreStartBtn" type="button">🎯 スコアアタックに挑戦 <span class="q-sub">倒れないサンドバッグに5ターンで総ダメージ！反撃なし・報酬なし</span></button>
+      <button class="score-entry-btn" id="scoreStartBtn" type="button">🎯 スコアアタックに挑戦 <span class="q-sub">倒れないサンドバッグに5ターンで総ダメージ！反撃なし・今週ベストで順位報酬</span></button>
       <section class="score-name-card" aria-label="ランキング表示名の設定">
         <h3>ランキング表示名</h3>
         <div class="score-name-row">
           <input class="score-name-input" id="playerNameInput" type="text" maxlength="16" autocomplete="nickname" placeholder="表示名を入力（16文字まで）" aria-label="ランキング表示名">
           <button class="score-name-btn" id="playerNameSaveBtn" type="button">名前を保存</button>
         </div>
-        <p class="score-name-note" id="playerNameNote">初回はここで名前を設定してね。未設定のまま自己ベストを更新すると「名無し」でランキングに登録されるよ。名前は後から変更できるよ。</p>
+        <p class="score-name-note" id="playerNameNote">初回はここで名前を設定してね。未設定のまま今週ベストを出すと「名無し」でランキングに登録されるよ。名前は後から変更できるよ。</p>
       </section>
       <section class="ranking-card" aria-label="スコアアタック ランキング">
         <div class="ranking-head">
-          <h3>🏆 ランキング（上位20）</h3>
+          <h3>🏆 今週のランキング（上位20）</h3>
           <button class="ranking-refresh-btn" id="rankingRefreshBtn" type="button">更新</button>
         </div>
+        <p class="score-name-note" id="seasonNote"></p>
         <div id="rankingBody" aria-live="polite"></div>
         <div class="ranking-mine" id="rankingMine" aria-live="polite"></div>
       </section>
@@ -1636,7 +1684,8 @@
       <p><b>白色EXクエスト</b>：ノアを初クリアした後、<b>ノーマルStage 1〜7をクリアするたび25%</b>で、そのステージの白色版EXクエスト（オトスライム：白／オーグクリスタル：白／シャープファントム：白／カデンツキング：白／レゾルヴ・ナイト：白／ピカルディア：白／モーダリア：白）が白色の使者タブに出現する。出現は<b>1つだけ</b>保持され、新しく出現したら上書きされる。EXは元のクエスト（敵・数値・ギミック・指定音プール）に<b>盲目1体／ターン</b>を足したもので（盲目カードが2枚以上たまると、その位置は毎ターン入れ替わる）、<b>挑んだらクリアの可否に関わらず消える</b>（結果画面からの再挑戦・最初からやり直しもできない。協力バトル対象外）。ドロップは完全別キャラの白色版が<b>確定</b>で、全員白色属性、スキルとステータスは元のキャラから若干強化されている（オトスライム：白 ★1ド ATK95／HP24・非和音35ダメージ、オーグクリスタル：白 ★1ソ# ATK125／HP14・aug×1.35、シャープファントム：白 ★1ラ# ATK120／HP15・シャープ含む×1.25、カデンツキング：白 ★2ソ ATK135／HP26・完全終止×1.35＋盲目耐性、レゾルヴ・ナイト：白 ★2レ ATK133／HP22・和声解決で和音2×1.45、ピカルディア：白 ★2ド# ATK137／HP22・ピカルディ終止和音2参加で×1.55＋HP15回復、モーダリア：白 ★2ソ# ATK139／HP23・借用終止和音1参加で×1.55＋HP10回復）。また、<b>イベント「コウメイ降臨！」をクリアするたび25%</b>で「コウメイ：白」EXが、<b>イベント「コンマ・セイレーン」をクリアするたび25%</b>で「コンマ・セイレーン：白」EXが出現する（元のイベントクエスト＋盲目1体／ターン。保持は既存の白色EXと合わせて1つだけ・新規出現で上書き・挑んだら消える・協力対象外は同じ）。ドロップはコウメイ：白（★2シ ATK130／HP22・期限+2＋炎上耐性＋盲目耐性）とコンマ・セイレーン：白（★2ファ ATK135／HP23・調律ボール召喚＋盲目耐性）が確定で、全員白色属性。この追加の2種は<b>エヴァの解放条件には数えない</b>。<b>白色EX7種を全てクリアすると、白色の使者タブに「白色の使者エヴァ降臨！」が解放される</b>。</p>
       <p><b>白色の使者タブ「白色の使者エヴァ降臨！」</b>（白色EX7種全クリアで解放・常設、敵HP2000・反撃28、白色の使者タブ）は、ノアの対になる2体目の白色の使者。弱点は<b>偽終止</b>で、成立した和音2に弱点 ×1.5 と HP15回復が乗る（指定音はゾーン1がソ／シ／レ、ゾーン2がラ／ド／ミ。本命は G Major → A Minor）。偽終止が成立しなかったターンは<b>「エヴァの壁」</b>で合計ダメージ半減、<b>5ターン以内に偽終止を決めないと即死</b>（決めるたびに期限は5ターンにリセット。コウメイ／コウメイ：白のスキルで期限+2ターン）。妨害<b>「盲目」</b>で毎ターン、まだ盲目でない手札<b>3体</b>が新たに黒く染まる（盲目は手札から出すまで解除されず、置いても音・正体が判明するのは攻撃時。盲目カードの位置は毎ターン入れ替わる）。クリアすると<b>エヴァ</b>（★3・レ#／ラ#の2音持ち・ATK155／HP28・白色属性）が<b>確定</b>でドロップする（重複は運+1）。エヴァのスキルは<b>編成された白色キャラの体数×3だけ自身のHPアップ</b>（自分も数える。編成全体HP・編成画面・バトルのHP表示に反映）＋<b>盲目耐性</b>。協力バトルでも選べる（敵HP×1.2・反撃×1.5、盲目は各自の手札に適用。解放はホスト側で判定）。</p>
       <p><b>特殊効果の整理（v5.0）</b>：偽終止・ピカルディ終止・借用終止・ナポリ終止・転回和音・ブラックアダーは、全ステージで<b>判定と表示・ログ・バナーだけ</b>行われ、倍率・回復は<b>そのクエストの弱点とキャラのスキルでだけ</b>乗る（例：ディセプティア戦の偽終止、聖夜のキャロルのピカルディ終止、インヴェルシアの転回和音、ドラゴンのブラックアダー弱点と竜の鱗）。<b>純正三度</b>は全ステージ共通のまま（他クエスト ×1.3＋HP10回復、セイレーン戦 ×1.5＋HP10回復）。<b>完全終止 ×2.0</b>と<b>和声解決 ×1.6</b>は基本ルールとして残る。</p>
-      <p><b>スコアアタック</b>（v5.2、「スコアアタック」タブ）：制限5ターンで、倒れないサンドバッグに与えた総ダメージがスコアになる。反撃はなく、プレイヤーHPは減らない。指定音は両ゾーンとも全12音からランダムで、弱点・ギミック・敵の調律球はない（コンマ・セイレーン／コンマ・セイレーン：白のスキルによる調律球は出せる）。終止・純正三度・スキルは通常どおり有効。5ターン終了でスコアが確定し、自己ベストをセーブに保存してスコアアタックタブと結果画面に表示する。報酬はなく何度でも挑戦でき、協力バトルには含まれない。ランキングはFirestoreの scores コレクションを使い、自己ベスト更新時に {name, score, uid, updatedAt} を保存して、スコア降順の上位20件と自分の順位・スコアをスコアアタックタブに表示する。表示名はプレイヤーが設定でき（初回に名前入力、後から変更可、セーブに保存）、未設定時は「名無し」で登録される。Firestoreのルールが未設定で読み書きできない場合は、ランキング部分に「ランキングは準備中」と表示され、自己ベストの保存とプレイ自体はそのまま可能。</p>
+      <p><b>デイリーミッション</b>（v5.4）：ホームに表示される、毎日0時（日本時間）にリセットされる3つ固定のミッション。クエストを3回クリアで音晶石50、スコアアタックに1回挑戦で音晶石30、完全終止を合計3回決めるで音晶石50。3つ全部達成で追加ボーナス音晶石100（1日最大230）。達成したらホームでタップして受け取る。未受け取りのまま日付が変わると消えて翌日に繰り越されない。クエストクリアはソロ・協力どちらもカウントし、完全終止はバトル中の判定回数をカウントする（スコアアタック内も含む）。進捗と受け取り状態はセーブに保存される。</p>
+      <p><b>スコアアタック</b>（v5.2、「スコアアタック」タブ）：制限5ターンで、倒れないサンドバッグに与えた総ダメージがスコアになる。反撃はなく、プレイヤーHPは減らない。指定音は両ゾーンとも全12音からランダムで、弱点・ギミック・敵の調律球はない（コンマ・セイレーン／コンマ・セイレーン：白のスキルによる調律球は出せる）。終止・純正三度・スキルは通常どおり有効。5ターン終了でスコアが確定し、通算ベストと今週ベストをセーブに保存してスコアアタックタブと結果画面に併記する。何度でも挑戦でき、協力バトルには含まれない。<b>週間シーズン</b>（v5.4）：月曜0時（日本時間）にリセットされ、ランキングは今週のベストスコアで競う。シーズン終了時の順位報酬は1位 音晶石1000、2〜3位 500、4〜10位 300、11〜20位 100で、次のシーズン開始後にログインしたら自動で配布され、前シーズンの順位と報酬が表示される（二重配布はしない）。ランキングはFirestoreの scores コレクションを使い、今週ベスト更新時に {name, score（通算ベスト）, weekScore, weekKey, prevWeekScore, prevWeekKey, uid, updatedAt} を保存して、今週の上位20件と自分の順位・スコアをスコアアタックタブに表示する。前シーズンの順位判定は scores の前週分（weekKey／prevWeekKey）を読み取って行う。表示名はプレイヤーが設定でき（初回に名前入力、後から変更可、セーブに保存）、未設定時は「名無し」で登録される。Firestoreのルールが未設定で読み書きできない場合は、ランキング部分に「ランキングは準備中」と表示され、ベストの保存とプレイ自体はそのまま可能（シーズン報酬はルール設定後のログインで配布される）。</p>
       <p><b>2人協力バトル（協力クエスト）</b>：クエスト画面の「協力クエスト」から、ホストがステージ（ノーマル／イベント／白色の使者タブのノア降臨・エヴァ降臨。スコアアタックは協力対象外。白色EXは出現管理があるため協力対象外。エヴァ降臨はホストが白色EX7種全クリア済みの場合のみ選べる）を選んでルームを作り、6桁のルームコードを友達に教えて入ってもらう。ロビーでお互いのリーダーとデッキHP合計が見えて、両方が「準備OK」を押すと開始（ホストはロビーでステージを変更できる）。各自の手札・山札は自分の端末だけのもので、相手には配置したカードだけが見える（誰が置いたかバッジで分かる）。配置は<b>自由配置</b>：各自2枚をどちらの和音ゾーンに置いてもよい（各ゾーン最大2枚、合計4枚で攻撃。置いたカードは戻せない）。HPは<b>2人のデッキHP合計を共有</b>し（エヴァのHPアップ込み）、回復も共有HPに入る。敵HPはソロの<b>×1.2</b>、反撃はソロの<b>×1.5</b>（どちらも小数点以下切り捨て）。ギミック・弱点・指定音・期限・盾・壁はソロと同じで、終止・和声解決・偽終止・ピカルディ終止・借用終止・ナポリ終止・ブラックアダー・純正三度は2人の配置を合わせた4枚で判定する（倍率・回復は弱点クエストとスキルでだけ乗る。純正三度・完全終止・和声解決は共通）。敵の妨害「盲目」は各自の手札にそれぞれ適用され、手札から出すまで解除されず、置いても音・正体が判明するのは攻撃時。盲目カードの位置は各自の手札の中で毎ターン入れ替わる。★3の2音持ちキャラは置くときに選んだ音が相手に同期される（盲目の場合は一番左の音が自動選択）。スキルは手札から置いたキャラだけ発動し、相手が置いたキャラのスキルも有効（指定音はキャラ扱いしない）。調律球はどちらが使ってもよく、誰がどのカードを調律したか同期される（二重調律はできない）。敵の妨害「炎上」は各自の手札にそれぞれ適用され、自傷は共有HPから引かれる。リーダーは各自の手札左端から開始。定型スタンプで連携しよう（自由チャットはない）。クリア時は両プレイヤーに音晶石+50、ドロップ抽選は各自のリーダーの運で別々に行い、宝箱も各自の画面で開ける。クリア状況も各自に記録される。配置フェーズで90秒間自分の配置が終わらなければ、自動でランダムに配置される。相手が退出・切断したら、ソロで続行（残った側が4枚すべて配置）するか終了するか選べる。</p>
       <p><b>精霊スキル</b>（その精霊が入った和音が条件を満たすと発動）</p>
       <table>
@@ -1727,6 +1776,15 @@
   </div>
 </div>
 
+<div class="modal" id="seasonModal" role="dialog" aria-modal="true" aria-label="スコアアタック 前シーズンの結果">
+  <div class="modal-card season-result">
+    <h3>🏆 スコアアタック シーズン結果</h3>
+    <p id="seasonResultText"></p>
+    <p class="sr-reward" id="seasonResultReward"></p>
+    <button class="sub-btn mc-close" id="seasonClose" type="button">閉じる</button>
+  </div>
+</div>
+
 <div class="modal" id="charaModal" role="dialog" aria-modal="true" aria-label="精霊の詳細">
   <div class="modal-card" id="charaModalCard"></div>
 </div>
@@ -1763,7 +1821,8 @@
       <li><b>白色EXクエスト</b>：ノアを初クリアした後、<b>ノーマルStage 1〜7をクリアするたび25%</b>で、そのステージの白色版EXクエスト（例：「オトスライム：白」）が白色の使者タブに出現するよ。出現は<b>1つだけ</b>保持され、新しく出現したら上書きされる。EXは元のクエスト（敵・数値・ギミック・指定音プール）に<b>盲目1体／ターン</b>を足したもので（盲目カードが2枚以上たまると、その位置は毎ターン入れ替わる）、<b>挑んだらクリアの可否に関わらず消える</b>。ドロップは完全別キャラの白色版（全員白色属性・スキルとステータスは若干強化）が<b>確定</b>だよ。また、<b>イベント「コウメイ降臨！」クリアで25%</b>「コウメイ：白」EX、<b>イベント「コンマ・セイレーン」クリアで25%</b>「コンマ・セイレーン：白」EXも出現するよ（保持は合わせて1つだけ・上書き・挑んだら消える。ドロップはコウメイ：白＝期限+2＋炎上／盲目耐性、コンマ・セイレーン：白＝調律ボール召喚＋盲目耐性が確定）。この2種は<b>エヴァの解放条件には数えない</b>よ。<b>白色EX7種を全てクリアすると「白色の使者エヴァ降臨！」が解放される</b>よ。</li>
       <li>白色の使者タブ<b>「白色の使者エヴァ降臨！」</b>（白色EX7種全クリアで解放・常設・敵HP2000・反撃28、白色の使者タブ）は、ノアの対になる2体目の白色の使者だよ。弱点は<b>偽終止</b>（和音2に ×1.5＋HP15回復。指定音はゾーン1がソ／シ／レ、ゾーン2がラ／ド／ミ。本命は G Major → A Minor）。偽終止でないターンは<b>「エヴァの壁」で合計ダメージ半減</b>、<b>5ターン以内に偽終止を決めないと即死</b>（決めるたびに期限は5ターンにリセット。コウメイ／コウメイ：白のスキルで期限+2ターン）。妨害<b>「盲目」</b>で毎ターン、まだ盲目でない手札<b>3体</b>が新たに黒く染まるよ（盲目は手札から出すまで解除されず、置いても音・正体が判明するのは攻撃時。盲目カードの位置は毎ターン入れ替わる）。ドロップは<b>エヴァ</b>（★3・レ#／ラ#の2音持ち・ATK155／HP28・白色属性）が<b>確定</b>。エヴァは<b>編成された白色キャラの体数×3だけ自身のHPアップ</b>（自分も数える。編成全体HPにも反映）＋<b>盲目耐性</b>を持つよ。協力バトルでも選べる（敵HP×1.2・反撃×1.5、盲目は各自の手札。解放はホスト側で判定）。</li>
       <li><b>特殊効果の整理</b>：偽終止・ピカルディ終止・借用終止・ナポリ終止・転回和音・ブラックアダーは、全ステージで<b>判定と表示だけ</b>行われ、倍率・回復は<b>そのクエストの弱点とキャラのスキルでだけ</b>乗るよ。<b>純正三度</b>は全ステージ共通のまま（他クエスト ×1.3＋HP10回復、セイレーン戦 ×1.5＋HP10回復）。<b>完全終止 ×2.0</b>と<b>和声解決 ×1.6</b>も基本ルールとして残るよ。</li>
-      <li><b>スコアアタック</b>：「スコアアタック」タブから挑める、制限<b>5ターン</b>の総ダメージ勝負だよ。敵は倒れない<b>サンドバッグ</b>で、反撃はなくプレイヤーHPも減らない。指定音は<b>全12音からランダム</b>で、弱点・ギミックなし。終止・純正三度・スキルは通常どおり有効で、敵の調律球は出ないけど、コンマ・セイレーン／コンマ・セイレーン：白のスキルによる球は出せるよ。5ターン終了でスコアが確定し、<b>自己ベスト</b>がセーブに保存されてスコアアタックタブと結果画面に表示される。報酬はなく何度でも挑戦できて、協力バトルには含まれないよ。<b>ランキング</b>は自己ベスト更新時に表示名と一緒に登録され、上位20件と自分の順位・スコアがスコアアタックタブで見られる。表示名は初回にスコアアタックタブで設定できて、後から変更もできる（未設定だと「名無し」で登録）。</li>
+      <li><b>デイリーミッション</b>：ホームに表示される、<b>毎日0時（日本時間）にリセット</b>される3つのミッションだよ。<b>クエストを3回クリア（音晶石50）</b>・<b>スコアアタックに1回挑戦（音晶石30）</b>・<b>完全終止を合計3回決める（音晶石50）</b>で、3つ全部達成すると<b>追加ボーナス音晶石100</b>（1日最大230）。達成したらホームでタップして受け取ってね。受け取らないまま日付が変わると消えてしまうよ。クエストクリアは協力バトルでも数えて、完全終止はスコアアタックの中でも数えるよ。</li>
+      <li><b>スコアアタック</b>：「スコアアタック」タブから挑める、制限<b>5ターン</b>の総ダメージ勝負だよ。敵は倒れない<b>サンドバッグ</b>で、反撃はなくプレイヤーHPも減らない。指定音は<b>全12音からランダム</b>で、弱点・ギミックなし。終止・純正三度・スキルは通常どおり有効で、敵の調律球は出ないけど、コンマ・セイレーン／コンマ・セイレーン：白のスキルによる球は出せるよ。5ターン終了でスコアが確定し、<b>通算ベスト</b>と<b>今週ベスト</b>がセーブに保存されてスコアアタックタブと結果画面に併記される。<b>週間シーズン</b>：ランキングは<b>月曜0時（日本時間）にリセット</b>され、今週ベストで競うよ。シーズン終了時の順位で<b>音晶石報酬</b>（1位1000／2〜3位500／4〜10位300／11〜20位100）がもらえて、次のシーズン開始後にログインすると自動で配布されて結果が表示されるよ。何度でも挑戦できて、協力バトルには含まれないよ。<b>ランキング</b>は今週ベスト更新時に表示名と一緒に登録され、今週の上位20件と自分の順位・スコアがスコアアタックタブで見られる。表示名は初回にスコアアタックタブで設定できて、後から変更もできる（未設定だと「名無し」で登録）。</li>
       <li><b>2人協力バトル</b>：クエスト画面の「協力クエスト」で、ホストがステージ（タブ分けなしで全クエスト一括、イベントはドロップの★表示付き。白色EXは出現管理があるため協力対象外、ノア降臨・エヴァ降臨は選べる。エヴァ降臨はホストが白色EX7種全クリア済みの場合のみ）を選んでルームを作り、<b>6桁のルームコード</b>を友達に教えて入ってもらおう。ロビーで両方が「準備OK」を押すと開始。各自<b>2枚をどちらの和音ゾーンに置いてもいい自由配置</b>で、合計4枚で攻撃する。HPは<b>2人のデッキ合計を共有</b>（エヴァのHPアップ込み）、敵HPはソロの<b>×1.2</b>、反撃は<b>×1.5</b>。盲目は各自の手札に適用され、手札から出すまで解除されず、置いても音・正体が判明するのは攻撃時だよ。盲目カードの位置は各自の手札で毎ターン入れ替わるよ。終止・ブラックアダー・純正三度などは2人の配置を合わせて判定し、相手が置いたキャラのスキルも発動する。調律球はどちらが使ってもOK。定型スタンプで連携しよう。クリア報酬（音晶石+50・ドロップ抽選・宝箱）は各自にもらえるよ。90秒配置しなければ自動でランダム配置、相手が切断したらソロ続行か終了かを選べる。</li>
     </ol>
     <p class="howto-note" id="howtoNote"></p>
@@ -1997,9 +2056,16 @@
   var EVA_STAGE = 23;   // 白色の使者タブ「白色の使者エヴァ降臨！」（v5.1、末尾追加でセーブ互換維持）
   // スコアアタック（v5.2）：制限5ターンの総ダメージ勝負。自己ベストとランキング表示名はセーブに保存する。
   // 旧セーブには情報がないので、自己ベスト0・表示名未設定（「名無し」）から始まる（セーブ互換）
+  // v5.4：週間シーズン制。通算ベスト（scoreBest）は引き継ぎ、今週ベスト（scoreWeekBest）は
+  // その週の月曜キー（scoreWeekKey、日本時間）と一緒にセーブに保存する。旧セーブは今週ベスト0から。
+  // デイリーミッション進捗（daily）もセーブに保存し、日付（日本時間）が変わったらリセットする
   var SCORE_STAGE = 24;   // スコアアタックのステージ添字（末尾追加でセーブ互換維持）
   var SCORE_TURNS = 5;
-  var scoreBest = 0;
+  var scoreBest = 0;                 // 通算ベスト
+  var scoreWeekBest = 0;             // 今週ベスト（週間シーズン）
+  var scoreWeekKey = "";             // scoreWeekBest が属する週（その週の月曜の日付キー）
+  var seasonRewardClaimedFor = "";   // シーズン報酬を配布済みの週（月曜キー）。二重配布防止
+  var daily = null;                  // デイリーミッション {date,clears,score,cadence,claimed:{...}}
   var playerName = "";   // ランキング表示名（未設定は空文字。登録時は「名無し」）
   // チュートリアル（v4.5）：クリアするまで本編（クエスト・ガチャ・編成・協力・バトル）をロックする。
   // 全アカウント共通で、ステージクリア履歴があっても未クリアならロックされる。
@@ -2285,10 +2351,10 @@
     // 配列では末尾（添字24）に置き、クエスト画面では「スコアアタック」タブに専用パネルで表示する。
     // 敵は倒れないサンドバッグ（hp は表示に使わないダミーで、ダメージで倒れることはない）。
     // 反撃なし・プレイヤーHPは減らない・弱点/ギミック/敵の調律球なし・指定音は全12音ランダム。
-    // 報酬なし・協力バトル対象外（coop の選択肢・検証から scoreAttack で除外する）
+    // 週間シーズン（月曜0時リセット）の今週ベストで順位報酬。協力バトル対象外（coop の選択肢・検証から scoreAttack で除外する）
     {name:"スコアアタック", title:"スコアアタック", enemy:"サンドバッグ", hp:999999, counter:0, weak:null, weakLabel:"弱点なし／反撃なし",
      brief:"制限5ターン！倒れないサンドバッグへの総ダメージがスコア。指定音は全12音ランダム。",
-     desc:"制限5ターンで、倒れないサンドバッグに与えた総ダメージがスコアになる。反撃はなくプレイヤーHPも減らない。指定音は両ゾーンとも全12音からランダムで、弱点・ギミック・敵の調律球はない（コンマ・セイレーン／コンマ・セイレーン：白のスキルによる調律球は出せる）。終止・純正三度・スキルは通常どおり有効。5ターン終了でスコアが確定し、自己ベストがセーブに保存される。報酬はなく何度でも挑戦でき、協力バトルには含まれない。",
+     desc:"制限5ターンで、倒れないサンドバッグに与えた総ダメージがスコアになる。反撃はなくプレイヤーHPも減らない。指定音は両ゾーンとも全12音からランダムで、弱点・ギミック・敵の調律球はない（コンマ・セイレーン／コンマ・セイレーン：白のスキルによる調律球は出せる）。終止・純正三度・スキルは通常どおり有効。5ターン終了でスコアが確定し、通算ベストと今週ベストがセーブに保存される。週間シーズン（月曜0時リセット）の今週ベストでランキングを競い、シーズン終了時の順位で音晶石報酬がもらえる。何度でも挑戦でき、協力バトルには含まれない。",
      img:"data:image/webp;base64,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", scoreAttack:true, noDrop:true},
     // 白色EX追加分（v5.3、添字25・26）：イベントクエストの白色版。元のクエストに盲目1体/ターンを足したもの。
     // ノアクリア後、元のイベントクエストのクリア時に25%で出現し、保持は既存の白色EXと合わせて1つだけ
@@ -2817,6 +2883,8 @@
   function renderHome(){
     maybeRefreshTutorialFromServer();   // ロック中だけ、サーバー側でクリア済みになっていないか確認する（v4.6.1）
     renderStones();
+    renderMissions();          // デイリーミッション（日付が変わっていたらリセット済みの表示になる）
+    maybeCheckSeasonReward();  // 前シーズンの順位報酬が未配布なら配布して結果を表示する
     // ホームには現在のリーダーを表示する（編成で変更したら、ホームに戻ったときに反映される。
     // リーダー未設定の旧セーブは applySave 側でデッキ先頭が leaderId になっている）
     ensureLeader();
@@ -2970,29 +3038,245 @@
     }
     var names = deckIds().map(function(id){ return CHARS[id].name+"（"+charNoteLabel(id)+"）"; });
     $("howtoNote").textContent = "チュートリアル：最初に固定の手札と指定音で Major／Minor／aug／sus4／dim／完全終止を順番に作る。クリアするまでクエスト・ガチャ・編成などの本編は遊べず、初回クリアで音晶石1000がもらえて本編が解放される。クリア後はホームのチュートリアルボタンは消えて、クエスト画面の「ノーマル」タブの中のチュートリアルから再プレイできる（ボーナスは初回だけ）。間違った置き方は置けずにヒントが出て、負け・反撃・即死はない。デッキ12枚：" + names.join(" ") + " ／ 自分HP " + deckHp()
-      + "（デッキのHP合計）・敵の反撃は Stage 1＝20、2＝25、3＝30、4＝35、5＝28、6＝30、7＝30、8＝16、イベント（コウメイ降臨！）＝28、イベント（ブラックアダー・ドラゴン）＝30、イベント（ディセプティア）＝28、イベント（コンマ・セイレーン）＝30、イベント（ナポリターナ）＝32、イベント（インヴェルシア）＝28、イベント（聖夜のキャロル）＝28、白色の使者（ノア降臨！）＝28、白色の使者（エヴァ降臨！）＝28、白色EXは元のStageと同じ反撃。クエスト画面は「ノーマル」「イベ★2」「イベ★3」「白色の使者」「スコアアタック」の5タブで、チュートリアルは「ノーマル」タブの中にあり、イベントはドロップキャラのレアリティで分かれる。手札のカードをタップするとその音が鳴る（★3の2音持ちは両方の音が順に鳴る。盲目中でも鳴る）。Stage 5「レゾルヴ・ナイト」は Stage 4 クリアで解放され、弱点は和声解決、ギミック「未完成の掟」で両和音が成立しないターンの合計ダメージが半減する（即死期限なし）。Stage 6「ピカルディア」は Stage 5 クリアで解放され、弱点はピカルディ終止（和音1が Minor → 和音2が同じルートの Major。例：A Minor → A Major）で和音2 ×1.5＋HP15回復、ギミック「短調の霧」でピカルディ終止が成立しないターンは回復効果がすべて無効になる。ピカルディ終止の判定と表示は全ステージ共通（倍率・回復は弱点クエストとスキルでだけ乗る）。ドロップキャラのピカルディア（★2・ド#）は、ピカルディ終止の和音2に手札から参加すると、その和音 ×1.5＋HP15回復。Stage 7「モーダリア」は Stage 6 クリアで解放され、弱点は借用終止（和音1が Minor → 和音2がルート+7半音の Major。例：F Minor → C Major）で和音2 ×1.5＋HP10回復、ギミック「影の代償」で借用終止が成立しないターンは回復効果がすべて無効になる。借用終止の判定と表示は全ステージ共通（倍率・回復は弱点クエストとスキルでだけ乗る）。ドロップキャラのモーダリア（★2・ソ#）は、借用終止の和音1に手札から参加すると、その和音 ×1.5＋HP10回復。Stage 8「バリア・ガーディアン」は Stage 7 クリアで解放され（敵HP900・反撃16、指定音は両ゾーンとも全12音からランダム）、ギミック「試練のバリア」で Major／Minor／aug／dim のどれか1つが指定され、指定は2ターン持続する（指定と残りターンがバトル画面に表示される）。期限内にどちらかのゾーンで指定された種類の和音を作ればバリア破壊で敵に100ダメージ、次のターンに新しい指定で張り直される。1ターン目に作れなくても即死せず同じ指定で再挑戦できるが、2ターン連続で作れなければ即死。通常攻撃はバリアに関係なく常時無効（0ダメージ）で、ダメージ源はバリア破壊の100のみ。回復・反撃半減は通常どおり効く。ドロップキャラはないが、初回クリアボーナスで全クエストのキャラドロップ率が50%（ナポリターナ35%）になる恒常効果を獲得できる。Stage 2は開始3ターン以内に aug を作らないと即死攻撃が飛んでくる。イベント「コウメイ降臨！」は、2つの和音が両方成立しないとダメージが無効になり、開始5ターン以内に和声解決を組まないと即死攻撃が飛んでくる。イベント「ブラックアダー・ドラゴン」は、ブラックアダーが成立しないターンのダメージが半減する（竜の鱗）。イベント「ディセプティア」は、期待の盾が展開中、偽終止が成立しないターンのダメージが75%カットされる（偽終止で盾が壊れて3ターン無防備。完全終止は読み切りで ×0.5）。ブラックアダーと偽終止の判定と表示は全ステージ共通（偽終止の倍率・回復はディセプティア戦・エヴァ降臨の弱点 ×1.5＋HP15回復とスキルでだけ乗り、ブラックアダー自体に倍率はなく弱点 ×1.5 はドラゴン戦のみ）。イベントクエストは最初から遊べる（エヴァ降臨だけは白色EX7種全クリア後に解放）。クリアすると、そのステージの敵キャラがドロップする（Stage 1のオトスライムは初回クリアで確定、それ以外は" + Math.round(dropRateFor(2)*100) + "%、ナポリターナは" + Math.round(dropRateFor(11)*100) + "%。Stage 8はドロップなし。初回クリアボーナス獲得後は全クエスト50%・ナポリターナ35%。重複したら運+1）。ガチャの排出率は★1精霊12体で90%（均等）／★2ミーナ5%／★2リゼッタ5%（10連も同じ・保証なし。重複は運+1のみ）。ガチャを引くたびに交換ポイントが1ポイント（10連は10ポイント）たまり、★2が出ても減らず上限なしで繰り越せる。30ポイントでミーナかリゼッタの好きな方と交換できる（交換で30ポイント消費。所持済みなら運+1）。イベント「コンマ・セイレーン」は、毎ターン特殊ゾーンに敵の調律球（↑上げる／↓下げる、向きはランダム）が出現し、手札カードにドラッグ（タップで球を選択→カードをタップでも可）して調律する（配置回数は消費しない）。調律したカードが第3音で向きが合う（Major／augの第3音に↓、Minor／dimの第3音に↑）と純正三度成立で、その和音×1.5（弱点）＋HP10回復。純正三度が成立しないターンはコンマの壁で合計ダメージ半減、敵の球を使わない（調律カードを置かない）と爆発してさらに半減（重なると1/4）。向きが逆だとその和音半減＋自傷15、調律したのに和音が完成しないと自傷15（第3音以外やsus4は成立もペナルティもなし）。ドロップキャラのコンマ・セイレーン（★2・ファ）とコンマ・セイレーン：白（★2・ファ・白色属性）は手札にいる間ペナルティなしの調律球を召喚する（補充で手札に来た場合も出現、1ターン1個、置いた後も残る。使わない・向きが逆・和音不完成でもペナルティなし）。セイレーン戦では敵の球と合わせて球2個になり2枚まで調律でき、壁はどちらかで純正三度が成立すれば貫通する。純正三度は全ステージ共通で、他クエストではセイレーンの球で成立させるとその和音×1.3＋HP10回復（敵の球・壁・爆発などのペナルティは他クエストにはない）。イベント「ナポリターナ」は解放条件なしの高難易度クエスト（敵HP2400・反撃32）で、弱点はナポリ終止（和音1が Major → 和音2がルート+6半音の Major。例：ド#・ファ・ソ# → ソ・シ・レ）。このクエストでは和音2 ×1.5＋HP10回復、ギミック「ナポリの壁」でナポリ終止でないターンは合計ダメージ半減、「両和音必須」で両和音が成立しないターンはダメージ全無効、開始5ターン以内にナポリ終止を成立させないと即死（成立で解除、コウメイ／コウメイ：白のスキルで締切+2ターン）。ナポリ終止の判定と表示は全ステージ共通（倍率・回復はナポリターナ戦の弱点 ×1.5＋HP10回復とスキルでだけ乗る）。ドロップは★3「ナポリターナ」（" + Math.round(dropRateFor(11)*100) + "%・ATK152・HP27）で、★3キャラは音を2つ持ち（ナポリターナはド#とソ#、エヴァはレ#とラ#）、手札から置くときにどちらの音として置くか選べる（ドラッグでもタップでも選択画面が出る。協力バトルでも選んだ音が同期される。盲目の場合は一番左の音が自動選択）。ナポリターナのスキルは和音1に手札から参加してナポリ終止が成立すると合計ダメージ ×1.5。エヴァのスキルは編成された白色キャラの体数×3だけ自身のHPアップ（自分も数える。編成全体HP・編成画面・バトルのHP表示に反映）＋盲目耐性。転回和音の判定と表示は全ステージ共通で、指定音が成立した和音の第3音になっている形（例：指定音ミ→ド・ミ・ソ）。倍率・回復はインヴェルシア戦の弱点（成立した和音ごとに ×1.5＋HP10回復、両ゾーン成立なら両方）とスキルでだけ乗る。キャラのインヴェルシア（★2・ミ・ATK133・HP21）は、転回和音に手札から参加するとその和音 ×1.4＋HP10回復（指定音では不発）。イベント「インヴェルシア」は解放条件なし（敵HP2300・反撃28）で、弱点は転回和音（このクエストでは成立した和音ごとに×1.5＋HP10回復、指定音はゾーン1がド／ミ／ソ、ゾーン2がミ／ソ／ド）、ギミック「転回の壁」で転回和音が1つも成立しないターンは合計ダメージ30%カット、妨害「炎上」で毎ターン手札2体が炎上状態になり、手札に炎上中のキャラが残っている間カードを置くたび自傷5を受ける（炎上中のカード自体を置いても発生し、2体を先に置き終えれば自傷は10で止まって以降の配置では自傷なし。後回しだと最大20／ターン。炎上はそのターンだけで補充カードは対象外）。ピカルディア・コウメイ・コウメイ：白・カデンツキングはスキル「炎上耐性」で炎上の対象にならない。ドロップはインヴェルシア（30%、Stage 8ボーナス後50%、重複は運+1）。イベント「聖夜のキャロル」は解放条件なし・常設（敵HP2000・反撃28、イベ★2）で、弱点はピカルディ終止（このクエストでは和音2 ×1.5＋HP15回復、指定音はゾーン1がレ／ファ／ラ、ゾーン2がレ／ファ#／ラ、本命は D Minor → D Major。Stage 6の短調の霧はなく回復は常時有効）、妨害「炎上」で毎ターン手札1体が炎上状態になり、手札に炎上中のキャラが残っている間カードを置くたび自傷5を受ける（先に置き終えれば自傷は5で止まって以降の配置では自傷なし。後回しだと最大20／ターン。炎上はそのターンだけで補充カードは対象外）。ドロップはキャロル（★2・ファ#・ATK133・HP21、30%、Stage 8ボーナス後50%、重複は運+1）で、ピカルディ終止の和音2に手札から参加するとその和音 ×1.5＋HP15回復（指定音のファ#では不発）。属性はスキルやステータスとは別枠でキャラに付与される（白色・黒色の2種。白色はノアのATKアップ＝編成の白色体数×2と、エヴァのHPアップ＝編成の白色体数×3で参照される。白色を持つのはノア・白色EXキャラ・エヴァで、既存キャラは無属性）。白色の使者タブ「白色の使者ノア降臨！」は解放条件なし・常設（敵HP2000・反撃28、白色の使者タブ）で難易度はコウメイ降臨くらい、弱点は和声解決（和音2に ×1.6＋弱点 ×1.5、指定音はゾーン1がレ#／ファ#／ラ、ゾーン2がド／ミ／ソ）、妨害「盲目」で毎ターン、まだ盲目でない手札2体が新たに黒く染まってキャラも音名も見えなくなる（タップすると音が鳴る。ドラッグ・配置は通常どおりで、★3が盲目の場合は一番左の音が自動選択。盲目は手札から出すまで解除されずターンを跨いで残り、置いても音・正体が判明するのは攻撃時。盲目カードの位置は毎ターン入れ替わる（見えているカードの位置は変わらない）。補充カードはそのターン対象外。ノア・カデンツキング：白・コウメイ：白・コンマ・セイレーン：白・エヴァは盲目耐性で対象外）。ドロップはノア（★2・レ#・ATK130／HP22・白色属性）が確定で、スキルは編成された白色キャラの体数×2だけ自身のATKアップ（自分も数える）＋盲目耐性。ノア初クリア後は、ノーマルStage 1〜7をクリアするたび25%で、そのステージの白色EXクエスト（オトスライム：白／オーグクリスタル：白／シャープファントム：白／カデンツキング：白／レゾルヴ・ナイト：白／ピカルディア：白／モーダリア：白）が白色の使者タブに出現する（出現は1つだけ保持し、新規出現で上書き。挑んだらクリアの可否に関わらず消える。協力対象外）。EXは元のクエストに盲目1体／ターンを足したもので、ドロップは完全別キャラの白色版（全員白色属性、スキルとステータスは若干強化）が確定。イベント「コウメイ降臨！」をクリアすると25%で「コウメイ：白」EX（敵HP1800・反撃28、ドロップはコウメイ：白 ★2シ ATK130／HP22・期限+2＋炎上耐性＋盲目耐性が確定）、イベント「コンマ・セイレーン」をクリアすると25%で「コンマ・セイレーン：白」EX（敵HP2100・反撃30、ドロップはコンマ・セイレーン：白 ★2ファ ATK135／HP23・調律ボール召喚＋盲目耐性が確定）も出現する（保持は既存の白色EXと合わせて1つだけ・新規出現で上書き・挑んだら消える・協力対象外。この2種はエヴァの解放条件には数えない）。白色EX7種を全てクリアすると、白色の使者タブに「白色の使者エヴァ降臨！」が解放される（常設・敵HP2000・反撃28、弱点は偽終止で和音2 ×1.5＋HP15回復、指定音はゾーン1がソ／シ／レ、ゾーン2がラ／ド／ミ。偽終止でないターンは「エヴァの壁」で合計ダメージ半減、5ターン以内に偽終止を決めないと即死（決めるたびに期限は5ターンにリセット。コウメイ／コウメイ：白のスキルで期限+2ターン）。妨害「盲目」で毎ターン、まだ盲目でない手札3体が新たに黒く染まる（盲目カードの位置は毎ターン入れ替わる）。ドロップはエヴァ（★3・レ#／ラ#・ATK155／HP28・白色属性）が確定で、スキルは編成された白色キャラの体数×3だけ自身のHPアップ＋盲目耐性）。特殊効果の整理（v5.0）：偽終止・ピカルディ終止・借用終止・ナポリ終止・転回和音・ブラックアダーは全ステージで判定と表示だけ行われ、倍率・回復はそのクエストの弱点とキャラのスキルでだけ乗る。純正三度は全ステージ共通のまま（他クエスト ×1.3＋HP10回復、セイレーン戦 ×1.5＋HP10回復）。完全終止 ×2.0と和声解決 ×1.6は基本ルールとして残る。スコアアタックは制限5ターンの総ダメージ勝負で、敵は倒れないサンドバッグ（反撃なし、プレイヤーHPは減らない。指定音は全12音からランダム、弱点・ギミック・敵の調律球なし。コンマ・セイレーン／コンマ・セイレーン：白のスキルによる球は出せる。終止・純正三度・スキルは通常どおり有効）。5ターン終了でスコアが確定し、自己ベストがセーブに保存されてスコアアタックタブと結果画面に表示される。報酬なし・何度でも挑戦可・協力バトル対象外。ランキングは自己ベスト更新時に表示名と一緒に登録され、上位20件と自分の順位・スコアが見られる（表示名は初回に設定できて後から変更可、未設定は「名無し」。ランキングが読み書きできない間は「ランキングは準備中」と表示され、自己ベスト保存とプレイは可能）。協力クエスト（2人協力バトル）は、ルームコードで友達と同じ敵と戦うモード：各自2枚の自由配置、共有HPは2人のデッキ合計、敵HP×1.2・反撃×1.5、報酬は各自に音晶石+50とドロップ抽選。ノア降臨・エヴァ降臨は協力でも選べる（盲目は各自の手札に適用され、手札から出すまで解除されず置いても攻撃時まで判明しない。盲目カードの位置は各自の手札で毎ターン入れ替わる。ノアのATKは置いた側の編成の白色体数で数え、エヴァのHPアップは共有HPに反映される。エヴァ降臨の解放はホスト側で判定）が、白色EXは出現管理があるため協力対象外。スコアアタックも協力対象外。";
+      + "（デッキのHP合計）・敵の反撃は Stage 1＝20、2＝25、3＝30、4＝35、5＝28、6＝30、7＝30、8＝16、イベント（コウメイ降臨！）＝28、イベント（ブラックアダー・ドラゴン）＝30、イベント（ディセプティア）＝28、イベント（コンマ・セイレーン）＝30、イベント（ナポリターナ）＝32、イベント（インヴェルシア）＝28、イベント（聖夜のキャロル）＝28、白色の使者（ノア降臨！）＝28、白色の使者（エヴァ降臨！）＝28、白色EXは元のStageと同じ反撃。クエスト画面は「ノーマル」「イベ★2」「イベ★3」「白色の使者」「スコアアタック」の5タブで、チュートリアルは「ノーマル」タブの中にあり、イベントはドロップキャラのレアリティで分かれる。手札のカードをタップするとその音が鳴る（★3の2音持ちは両方の音が順に鳴る。盲目中でも鳴る）。Stage 5「レゾルヴ・ナイト」は Stage 4 クリアで解放され、弱点は和声解決、ギミック「未完成の掟」で両和音が成立しないターンの合計ダメージが半減する（即死期限なし）。Stage 6「ピカルディア」は Stage 5 クリアで解放され、弱点はピカルディ終止（和音1が Minor → 和音2が同じルートの Major。例：A Minor → A Major）で和音2 ×1.5＋HP15回復、ギミック「短調の霧」でピカルディ終止が成立しないターンは回復効果がすべて無効になる。ピカルディ終止の判定と表示は全ステージ共通（倍率・回復は弱点クエストとスキルでだけ乗る）。ドロップキャラのピカルディア（★2・ド#）は、ピカルディ終止の和音2に手札から参加すると、その和音 ×1.5＋HP15回復。Stage 7「モーダリア」は Stage 6 クリアで解放され、弱点は借用終止（和音1が Minor → 和音2がルート+7半音の Major。例：F Minor → C Major）で和音2 ×1.5＋HP10回復、ギミック「影の代償」で借用終止が成立しないターンは回復効果がすべて無効になる。借用終止の判定と表示は全ステージ共通（倍率・回復は弱点クエストとスキルでだけ乗る）。ドロップキャラのモーダリア（★2・ソ#）は、借用終止の和音1に手札から参加すると、その和音 ×1.5＋HP10回復。Stage 8「バリア・ガーディアン」は Stage 7 クリアで解放され（敵HP900・反撃16、指定音は両ゾーンとも全12音からランダム）、ギミック「試練のバリア」で Major／Minor／aug／dim のどれか1つが指定され、指定は2ターン持続する（指定と残りターンがバトル画面に表示される）。期限内にどちらかのゾーンで指定された種類の和音を作ればバリア破壊で敵に100ダメージ、次のターンに新しい指定で張り直される。1ターン目に作れなくても即死せず同じ指定で再挑戦できるが、2ターン連続で作れなければ即死。通常攻撃はバリアに関係なく常時無効（0ダメージ）で、ダメージ源はバリア破壊の100のみ。回復・反撃半減は通常どおり効く。ドロップキャラはないが、初回クリアボーナスで全クエストのキャラドロップ率が50%（ナポリターナ35%）になる恒常効果を獲得できる。Stage 2は開始3ターン以内に aug を作らないと即死攻撃が飛んでくる。イベント「コウメイ降臨！」は、2つの和音が両方成立しないとダメージが無効になり、開始5ターン以内に和声解決を組まないと即死攻撃が飛んでくる。イベント「ブラックアダー・ドラゴン」は、ブラックアダーが成立しないターンのダメージが半減する（竜の鱗）。イベント「ディセプティア」は、期待の盾が展開中、偽終止が成立しないターンのダメージが75%カットされる（偽終止で盾が壊れて3ターン無防備。完全終止は読み切りで ×0.5）。ブラックアダーと偽終止の判定と表示は全ステージ共通（偽終止の倍率・回復はディセプティア戦・エヴァ降臨の弱点 ×1.5＋HP15回復とスキルでだけ乗り、ブラックアダー自体に倍率はなく弱点 ×1.5 はドラゴン戦のみ）。イベントクエストは最初から遊べる（エヴァ降臨だけは白色EX7種全クリア後に解放）。クリアすると、そのステージの敵キャラがドロップする（Stage 1のオトスライムは初回クリアで確定、それ以外は" + Math.round(dropRateFor(2)*100) + "%、ナポリターナは" + Math.round(dropRateFor(11)*100) + "%。Stage 8はドロップなし。初回クリアボーナス獲得後は全クエスト50%・ナポリターナ35%。重複したら運+1）。ガチャの排出率は★1精霊12体で90%（均等）／★2ミーナ5%／★2リゼッタ5%（10連も同じ・保証なし。重複は運+1のみ）。ガチャを引くたびに交換ポイントが1ポイント（10連は10ポイント）たまり、★2が出ても減らず上限なしで繰り越せる。30ポイントでミーナかリゼッタの好きな方と交換できる（交換で30ポイント消費。所持済みなら運+1）。イベント「コンマ・セイレーン」は、毎ターン特殊ゾーンに敵の調律球（↑上げる／↓下げる、向きはランダム）が出現し、手札カードにドラッグ（タップで球を選択→カードをタップでも可）して調律する（配置回数は消費しない）。調律したカードが第3音で向きが合う（Major／augの第3音に↓、Minor／dimの第3音に↑）と純正三度成立で、その和音×1.5（弱点）＋HP10回復。純正三度が成立しないターンはコンマの壁で合計ダメージ半減、敵の球を使わない（調律カードを置かない）と爆発してさらに半減（重なると1/4）。向きが逆だとその和音半減＋自傷15、調律したのに和音が完成しないと自傷15（第3音以外やsus4は成立もペナルティもなし）。ドロップキャラのコンマ・セイレーン（★2・ファ）とコンマ・セイレーン：白（★2・ファ・白色属性）は手札にいる間ペナルティなしの調律球を召喚する（補充で手札に来た場合も出現、1ターン1個、置いた後も残る。使わない・向きが逆・和音不完成でもペナルティなし）。セイレーン戦では敵の球と合わせて球2個になり2枚まで調律でき、壁はどちらかで純正三度が成立すれば貫通する。純正三度は全ステージ共通で、他クエストではセイレーンの球で成立させるとその和音×1.3＋HP10回復（敵の球・壁・爆発などのペナルティは他クエストにはない）。イベント「ナポリターナ」は解放条件なしの高難易度クエスト（敵HP2400・反撃32）で、弱点はナポリ終止（和音1が Major → 和音2がルート+6半音の Major。例：ド#・ファ・ソ# → ソ・シ・レ）。このクエストでは和音2 ×1.5＋HP10回復、ギミック「ナポリの壁」でナポリ終止でないターンは合計ダメージ半減、「両和音必須」で両和音が成立しないターンはダメージ全無効、開始5ターン以内にナポリ終止を成立させないと即死（成立で解除、コウメイ／コウメイ：白のスキルで締切+2ターン）。ナポリ終止の判定と表示は全ステージ共通（倍率・回復はナポリターナ戦の弱点 ×1.5＋HP10回復とスキルでだけ乗る）。ドロップは★3「ナポリターナ」（" + Math.round(dropRateFor(11)*100) + "%・ATK152・HP27）で、★3キャラは音を2つ持ち（ナポリターナはド#とソ#、エヴァはレ#とラ#）、手札から置くときにどちらの音として置くか選べる（ドラッグでもタップでも選択画面が出る。協力バトルでも選んだ音が同期される。盲目の場合は一番左の音が自動選択）。ナポリターナのスキルは和音1に手札から参加してナポリ終止が成立すると合計ダメージ ×1.5。エヴァのスキルは編成された白色キャラの体数×3だけ自身のHPアップ（自分も数える。編成全体HP・編成画面・バトルのHP表示に反映）＋盲目耐性。転回和音の判定と表示は全ステージ共通で、指定音が成立した和音の第3音になっている形（例：指定音ミ→ド・ミ・ソ）。倍率・回復はインヴェルシア戦の弱点（成立した和音ごとに ×1.5＋HP10回復、両ゾーン成立なら両方）とスキルでだけ乗る。キャラのインヴェルシア（★2・ミ・ATK133・HP21）は、転回和音に手札から参加するとその和音 ×1.4＋HP10回復（指定音では不発）。イベント「インヴェルシア」は解放条件なし（敵HP2300・反撃28）で、弱点は転回和音（このクエストでは成立した和音ごとに×1.5＋HP10回復、指定音はゾーン1がド／ミ／ソ、ゾーン2がミ／ソ／ド）、ギミック「転回の壁」で転回和音が1つも成立しないターンは合計ダメージ30%カット、妨害「炎上」で毎ターン手札2体が炎上状態になり、手札に炎上中のキャラが残っている間カードを置くたび自傷5を受ける（炎上中のカード自体を置いても発生し、2体を先に置き終えれば自傷は10で止まって以降の配置では自傷なし。後回しだと最大20／ターン。炎上はそのターンだけで補充カードは対象外）。ピカルディア・コウメイ・コウメイ：白・カデンツキングはスキル「炎上耐性」で炎上の対象にならない。ドロップはインヴェルシア（30%、Stage 8ボーナス後50%、重複は運+1）。イベント「聖夜のキャロル」は解放条件なし・常設（敵HP2000・反撃28、イベ★2）で、弱点はピカルディ終止（このクエストでは和音2 ×1.5＋HP15回復、指定音はゾーン1がレ／ファ／ラ、ゾーン2がレ／ファ#／ラ、本命は D Minor → D Major。Stage 6の短調の霧はなく回復は常時有効）、妨害「炎上」で毎ターン手札1体が炎上状態になり、手札に炎上中のキャラが残っている間カードを置くたび自傷5を受ける（先に置き終えれば自傷は5で止まって以降の配置では自傷なし。後回しだと最大20／ターン。炎上はそのターンだけで補充カードは対象外）。ドロップはキャロル（★2・ファ#・ATK133・HP21、30%、Stage 8ボーナス後50%、重複は運+1）で、ピカルディ終止の和音2に手札から参加するとその和音 ×1.5＋HP15回復（指定音のファ#では不発）。属性はスキルやステータスとは別枠でキャラに付与される（白色・黒色の2種。白色はノアのATKアップ＝編成の白色体数×2と、エヴァのHPアップ＝編成の白色体数×3で参照される。白色を持つのはノア・白色EXキャラ・エヴァで、既存キャラは無属性）。白色の使者タブ「白色の使者ノア降臨！」は解放条件なし・常設（敵HP2000・反撃28、白色の使者タブ）で難易度はコウメイ降臨くらい、弱点は和声解決（和音2に ×1.6＋弱点 ×1.5、指定音はゾーン1がレ#／ファ#／ラ、ゾーン2がド／ミ／ソ）、妨害「盲目」で毎ターン、まだ盲目でない手札2体が新たに黒く染まってキャラも音名も見えなくなる（タップすると音が鳴る。ドラッグ・配置は通常どおりで、★3が盲目の場合は一番左の音が自動選択。盲目は手札から出すまで解除されずターンを跨いで残り、置いても音・正体が判明するのは攻撃時。盲目カードの位置は毎ターン入れ替わる（見えているカードの位置は変わらない）。補充カードはそのターン対象外。ノア・カデンツキング：白・コウメイ：白・コンマ・セイレーン：白・エヴァは盲目耐性で対象外）。ドロップはノア（★2・レ#・ATK130／HP22・白色属性）が確定で、スキルは編成された白色キャラの体数×2だけ自身のATKアップ（自分も数える）＋盲目耐性。ノア初クリア後は、ノーマルStage 1〜7をクリアするたび25%で、そのステージの白色EXクエスト（オトスライム：白／オーグクリスタル：白／シャープファントム：白／カデンツキング：白／レゾルヴ・ナイト：白／ピカルディア：白／モーダリア：白）が白色の使者タブに出現する（出現は1つだけ保持し、新規出現で上書き。挑んだらクリアの可否に関わらず消える。協力対象外）。EXは元のクエストに盲目1体／ターンを足したもので、ドロップは完全別キャラの白色版（全員白色属性、スキルとステータスは若干強化）が確定。イベント「コウメイ降臨！」をクリアすると25%で「コウメイ：白」EX（敵HP1800・反撃28、ドロップはコウメイ：白 ★2シ ATK130／HP22・期限+2＋炎上耐性＋盲目耐性が確定）、イベント「コンマ・セイレーン」をクリアすると25%で「コンマ・セイレーン：白」EX（敵HP2100・反撃30、ドロップはコンマ・セイレーン：白 ★2ファ ATK135／HP23・調律ボール召喚＋盲目耐性が確定）も出現する（保持は既存の白色EXと合わせて1つだけ・新規出現で上書き・挑んだら消える・協力対象外。この2種はエヴァの解放条件には数えない）。白色EX7種を全てクリアすると、白色の使者タブに「白色の使者エヴァ降臨！」が解放される（常設・敵HP2000・反撃28、弱点は偽終止で和音2 ×1.5＋HP15回復、指定音はゾーン1がソ／シ／レ、ゾーン2がラ／ド／ミ。偽終止でないターンは「エヴァの壁」で合計ダメージ半減、5ターン以内に偽終止を決めないと即死（決めるたびに期限は5ターンにリセット。コウメイ／コウメイ：白のスキルで期限+2ターン）。妨害「盲目」で毎ターン、まだ盲目でない手札3体が新たに黒く染まる（盲目カードの位置は毎ターン入れ替わる）。ドロップはエヴァ（★3・レ#／ラ#・ATK155／HP28・白色属性）が確定で、スキルは編成された白色キャラの体数×3だけ自身のHPアップ＋盲目耐性）。特殊効果の整理（v5.0）：偽終止・ピカルディ終止・借用終止・ナポリ終止・転回和音・ブラックアダーは全ステージで判定と表示だけ行われ、倍率・回復はそのクエストの弱点とキャラのスキルでだけ乗る。純正三度は全ステージ共通のまま（他クエスト ×1.3＋HP10回復、セイレーン戦 ×1.5＋HP10回復）。完全終止 ×2.0と和声解決 ×1.6は基本ルールとして残る。スコアアタックは制限5ターンの総ダメージ勝負で、敵は倒れないサンドバッグ（反撃なし、プレイヤーHPは減らない。指定音は全12音からランダム、弱点・ギミック・敵の調律球なし。コンマ・セイレーン／コンマ・セイレーン：白のスキルによる球は出せる。終止・純正三度・スキルは通常どおり有効）。5ターン終了でスコアが確定し、通算ベストと今週ベストがセーブに保存されてスコアアタックタブと結果画面に併記される。何度でも挑戦可・協力バトル対象外。週間シーズンは月曜0時（日本時間）にリセットされ、ランキングは今週ベストで競う。シーズン終了時の順位報酬は1位 音晶石1000／2〜3位 500／4〜10位 300／11〜20位 100で、次のシーズン開始後にログインすると自動で配布され結果が表示される（二重配布なし）。ランキングは今週ベスト更新時に表示名と一緒に登録され、今週の上位20件と自分の順位・スコアが見られる（表示名は初回に設定できて後から変更可、未設定は「名無し」。ランキングが読み書きできない間は「ランキングは準備中」と表示され、ベスト保存とプレイは可能）。デイリーミッションはホームに表示され、毎日0時（日本時間）にリセットされる3つ固定（クエスト3回クリアで音晶石50／スコアアタック1回挑戦で30／完全終止合計3回で50、全部達成ボーナス100、1日最大230）。達成したらホームでタップして受け取り、未受け取りのまま日付が変わると消える。クエストクリアはソロ・協力どちらも、完全終止はスコアアタック内もカウントする。協力クエスト（2人協力バトル）は、ルームコードで友達と同じ敵と戦うモード：各自2枚の自由配置、共有HPは2人のデッキ合計、敵HP×1.2・反撃×1.5、報酬は各自に音晶石+50とドロップ抽選。ノア降臨・エヴァ降臨は協力でも選べる（盲目は各自の手札に適用され、手札から出すまで解除されず置いても攻撃時まで判明しない。盲目カードの位置は各自の手札で毎ターン入れ替わる。ノアのATKは置いた側の編成の白色体数で数え、エヴァのHPアップは共有HPに反映される。エヴァ降臨の解放はホスト側で判定）が、白色EXは出現管理があるため協力対象外。スコアアタックも協力対象外。";
   }
 
 
-  /* ============ スコアアタック／ランキング（v5.2） ============
-     自己ベスト（scoreBest）と表示名（playerName）はセーブに保存する。
+  /* ============ 日付（日本時間）／デイリーミッション／スコアアタック・シーズン（v5.4） ============
+     日付・週の境界はすべて日本時間（Asia/Tokyo、UTC+9固定で夏時間なし）で判定する。
+     デイリーミッション：毎日0時リセットの3つ固定＋全部達成ボーナス。進捗と受け取り状態は
+     セーブ（daily）に保存し、日付が変わったら未受け取り分ごとリセットする（繰り越しなし）。
+     スコアアタック週間シーズン：月曜0時リセット、今週ベストでランキングを競う。
      ランキングは Firestore の scores コレクション（ドキュメントID＝uid）に
-     {name, score, uid, updatedAt} を自己ベスト更新時に保存し、スコア降順で上位20件を表示する。
-     Firestoreのルールが未設定で読み書きできない場合は「ランキングは準備中」と表示して、
-     自己ベストの保存とプレイ自体は止めない。名前・スコアの表示は escHtml でエスケープする。 */
+     {name, score（通算ベスト）, weekScore, weekKey, prevWeekScore, prevWeekKey, uid, updatedAt}
+     を今週ベスト更新時に保存する。前シーズンの順位判定は weekKey／prevWeekKey が前週の
+     ドキュメントを読み取って行う（今週プレイして上書きされても prevWeek* に前週分が残る）。
+     既存の scores ルール（認証ユーザーは読み取り可、書き込みは自分のドキュメントのみ）で動き、
+     ルール未設定で読み書きできない場合は「ランキングは準備中」と表示してゲームを止めない。
+     シーズン報酬は次のシーズン開始後のログイン時に自動配布し、配布済みの週をセーブに記録して
+     二重配布を防ぐ。名前・スコアの表示は escHtml でエスケープする。 */
+  function fmtDateKeyUTC(d){
+    function p2(n){ return (n<10 ? "0" : "") + n; }
+    return d.getUTCFullYear() + "-" + p2(d.getUTCMonth()+1) + "-" + p2(d.getUTCDate());
+  }
+  function jstDateKey(ts){
+    var t = (typeof ts==="number" && isFinite(ts)) ? ts : Date.now();
+    return fmtDateKeyUTC(new Date(t + 9*60*60*1000));   // UTCのフィールドが日本時間になる
+  }
+  function jstMondayKey(ts){
+    var t = (typeof ts==="number" && isFinite(ts)) ? ts : Date.now();
+    var d = new Date(t + 9*60*60*1000);
+    d.setUTCDate(d.getUTCDate() - ((d.getUTCDay()+6)%7));   // その週の月曜へ戻す
+    return fmtDateKeyUTC(d);
+  }
+  function shiftDateKey(key, days){
+    var p = String(key).split("-");
+    return fmtDateKeyUTC(new Date(Date.UTC(+p[0], +p[1]-1, +p[2] + days)));
+  }
+  function dateKeyLabel(key){
+    var p = String(key).split("-");
+    return (+p[1]) + "/" + (+p[2]);
+  }
+  function isDateKey(v){ return typeof v==="string" && /^\d{4}-\d{2}-\d{2}$/.test(v); }
+  function currentWeekKey(){ return jstMondayKey(); }
+  function prevWeekKey(){ return shiftDateKey(currentWeekKey(), -7); }
+
+  /* ---------- デイリーミッション ---------- */
+  var DAILY_MISSIONS = [
+    {key:"clears",  icon:"🎵", label:"クエストクリア",     goal:3, reward:50},
+    {key:"score",   icon:"🎯", label:"スコアアタック挑戦", goal:1, reward:30},
+    {key:"cadence", icon:"🎼", label:"完全終止",           goal:3, reward:50}
+  ];
+  var DAILY_BONUS_REWARD = 100;   // 3つ全部達成の追加ボーナス（1日最大 50+30+50+100=230）
+  function freshDaily(date){
+    return {date:date, clears:0, score:0, cadence:0,
+            claimed:{clears:false, score:false, cadence:false, bonus:false}};
+  }
+  function ensureDaily(){
+    var today = jstDateKey();
+    if (!daily || daily.date!==today) daily = freshDaily(today);   // 日付変更で未受け取りごと消える
+    return daily;
+  }
+  function dailyMissionDef(key){
+    var found = null;
+    DAILY_MISSIONS.forEach(function(m){ if (m.key===key) found = m; });
+    return found;
+  }
+  function dailyAllDone(){
+    var d = ensureDaily();
+    return DAILY_MISSIONS.every(function(m){ return d[m.key] >= m.goal; });
+  }
+  // 進捗カウント。達成済み（上限到達）なら何もしない。skipSave のときは呼び出し側の保存に相乗りする
+  function missionProgress(key, skipSave){
+    var m = dailyMissionDef(key);
+    if (!m) return false;
+    var d = ensureDaily();
+    if (d[key] >= m.goal) return false;
+    d[key] = Math.min(m.goal, d[key] + 1);
+    if (!skipSave) saveGame();
+    if (view==="home") renderMissions();
+    return true;
+  }
+  function claimMission(key){
+    var d = ensureDaily();
+    var reward = 0, label = "";
+    if (key==="bonus"){
+      if (!dailyAllDone() || d.claimed.bonus) return false;   // 二重受け取り防止
+      reward = DAILY_BONUS_REWARD; label = "全部達成ボーナス";
+    } else {
+      var m = dailyMissionDef(key);
+      if (!m || d[m.key] < m.goal || d.claimed[m.key]) return false;
+      reward = m.reward; label = m.label;
+    }
+    d.claimed[key] = true;
+    stones += reward;
+    renderStones();
+    renderMissions();
+    saveGame();
+    showToast("デイリーミッション「" + label + "」達成！ 音晶石 +" + reward + " を受け取ったよ（所持 " + stones + "）。");
+    return true;
+  }
+  function missionButton(key, label, prog, reward, done, claimed){
+    var b = document.createElement("button");
+    b.type = "button";
+    var claimable = done && !claimed;
+    b.className = "mission-btn" + (claimable ? " claimable" : claimed ? " claimed" : "");
+    b.disabled = !claimable;
+    b.setAttribute("aria-label", label + "：" + prog + "。報酬 音晶石" + reward
+      + (claimed ? "。受け取り済み" : claimable ? "。タップで受け取る" : "。未達成"));
+    b.innerHTML = '<span class="m-label">' + escHtml(label) + '</span>'
+      + '<span class="m-prog">' + escHtml(prog) + '</span>'
+      + '<span class="m-reward">' + (claimed ? "✓ 受け取り済み" : claimable ? "◆" + reward + " 受け取る！" : "◆" + reward) + '</span>';
+    if (claimable) b.addEventListener("click", function(){ claimMission(key); });
+    return b;
+  }
+  function renderMissions(){
+    var card = $("missionCard"), grid = $("missionGrid");
+    if (!card || !grid) return;
+    card.hidden = tutorialLocked();   // チュートリアル中は本編ミッションを出さない
+    if (card.hidden) return;
+    var d = ensureDaily();
+    grid.innerHTML = "";
+    DAILY_MISSIONS.forEach(function(m){
+      grid.appendChild(missionButton(m.key, m.icon + " " + m.label,
+        Math.min(d[m.key], m.goal) + " / " + m.goal + "回", m.reward, d[m.key] >= m.goal, d.claimed[m.key]));
+    });
+    var doneCount = DAILY_MISSIONS.filter(function(m){ return d[m.key] >= m.goal; }).length;
+    grid.appendChild(missionButton("bonus", "✨ 全部達成ボーナス",
+      doneCount + " / 3達成", DAILY_BONUS_REWARD, doneCount===3, d.claimed.bonus));
+  }
+
+  /* ---------- スコアアタック週間シーズン ---------- */
+  function ensureScoreWeek(){
+    var wk = currentWeekKey();
+    if (scoreWeekKey !== wk){ scoreWeekKey = wk; scoreWeekBest = 0; }   // 月曜0時で今週ベストをリセット
+    return wk;
+  }
+  function seasonRewardForRank(rank){
+    if (rank===1) return 1000;
+    if (rank>=2 && rank<=3) return 500;
+    if (rank>=4 && rank<=10) return 300;
+    if (rank>=11 && rank<=20) return 100;
+    return 0;
+  }
   function sanitizePlayerName(name){
     if (typeof name!=="string") return "";
     return name.replace(/[\u0000-\u001f\u007f]/g, "").replace(/\s+/g, " ").trim().slice(0, 16);
   }
   function displayName(){ return playerName || "名無し"; }
-  var rankingState = {status:"idle", rows:[], myRank:null, myRegisteredScore:null, fetchedAt:0, loading:null};
+  var rankingState = {status:"idle", rows:[], myRank:null, myRegisteredScore:null, fetchedAt:0, loading:null, weekKey:""};
   function rankingReady(){ return !!(typeof fbDb!=="undefined" && fbDb && typeof currentUser!=="undefined" && currentUser && currentUser.uid); }
+  function snapshotDocs(snap){
+    var docs = (snap && snap.docs) ? snap.docs : [];
+    if ((!docs || !docs.length) && snap && typeof snap.forEach==="function"){
+      docs = [];
+      snap.forEach(function(d){ docs.push(d); });
+    }
+    return docs || [];
+  }
+  function docData(d){ return (d && typeof d.data==="function") ? (d.data() || {}) : {}; }
+  function docScore(data, field){
+    return (typeof data[field]==="number" && isFinite(data[field])) ? Math.max(0, Math.floor(data[field])) : 0;
+  }
+  // 前シーズンの順位報酬を配布する。次のシーズン開始後のログイン時（ホーム表示時）に呼ばれる。
+  // 配布済みの週をセーブに記録して二重配布を防ぐ。読み取り失敗時（ルール未設定など）は
+  // 配布済みにせず、次回ログイン時に再判定する（ゲームは止めない）
+  var seasonCheck = {pending:null, attemptedFor:"", lastAttemptAt:0};
+  function maybeCheckSeasonReward(){
+    if (!rankingReady() || !saveReady) return Promise.resolve(false);
+    var prev = prevWeekKey();
+    if (seasonRewardClaimedFor === prev) return Promise.resolve(false);
+    if (seasonCheck.pending) return seasonCheck.pending;
+    if (seasonCheck.attemptedFor===prev && Date.now()-seasonCheck.lastAttemptAt < 60000){
+      return Promise.resolve(false);   // 失敗直後の連続再試行を避ける
+    }
+    seasonCheck.attemptedFor = prev;
+    seasonCheck.lastAttemptAt = Date.now();
+    var uid = currentUser.uid;
+    var col = fbDb.collection("scores");
+    seasonCheck.pending = Promise.all([
+      col.where("weekKey", "==", prev).get(),
+      col.where("prevWeekKey", "==", prev).get()
+    ]).then(function(snaps){
+      seasonCheck.pending = null;
+      if (!currentUser || currentUser.uid!==uid) return false;   // アカウント切替時は配布しない
+      var byUid = {};
+      [[snaps[0], "weekScore"], [snaps[1], "prevWeekScore"]].forEach(function(pair){
+        snapshotDocs(pair[0]).forEach(function(d){
+          var data = docData(d);
+          var id = (typeof data.uid==="string" && data.uid) ? data.uid : (d && d.id ? String(d.id) : "");
+          var sc = docScore(data, pair[1]);
+          if (id && sc>0 && (!byUid[id] || sc>byUid[id])) byUid[id] = sc;
+        });
+      });
+      var myScore = byUid[uid] || 0;
+      seasonRewardClaimedFor = prev;   // 音晶石と一緒に保存して二重配布を防ぐ
+      if (!myScore){ saveGame(); return false; }   // 前シーズン未参加：結果表示なしで判定済みにする
+      var rank = 1;
+      Object.keys(byUid).forEach(function(id){ if (byUid[id] > myScore) rank++; });
+      var reward = seasonRewardForRank(rank);
+      if (reward>0){ stones += reward; renderStones(); }
+      saveGame();
+      showSeasonResult(prev, rank, myScore, reward);
+      return true;
+    }).catch(function(){
+      seasonCheck.pending = null;
+      return false;   // ルール未設定など。配布済みにしないので、ルール設定後のログインで配布される
+    });
+    return seasonCheck.pending;
+  }
+  function showSeasonResult(prevKey, rank, score, reward){
+    var t = $("seasonResultText"), r = $("seasonResultReward"), modal = $("seasonModal");
+    if (!t || !r || !modal) return;
+    t.textContent = "前シーズン（" + dateKeyLabel(prevKey) + "〜" + dateKeyLabel(shiftDateKey(prevKey, 6))
+      + "）の順位は " + rank + "位（ベストスコア " + score + "）だったよ。";
+    r.textContent = reward>0
+      ? "順位報酬 音晶石 +" + reward + " を配布したよ！（所持 " + stones + "）"
+      : "報酬対象は20位までだよ。今週も挑戦しよう！";
+    modal.className = "modal show";
+    try { $("seasonClose").focus({preventScroll:true}); } catch(e){ $("seasonClose").focus(); }
+  }
+  function closeSeasonResult(){ $("seasonModal").className = "modal"; }
+  $("seasonClose").addEventListener("click", closeSeasonResult);
+  $("seasonModal").addEventListener("click", function(e){ if (e.target===$("seasonModal")) closeSeasonResult(); });
+  document.addEventListener("keydown", function(e){
+    if (e.key==="Escape" && $("seasonModal").className==="modal show") closeSeasonResult();
+  });
   function renderScorePanel(){
+    ensureScoreWeek();
     var note = $("scoreBestNote");
     if (note){
-      note.className = "drop-bonus-note" + (scoreBest>0 ? " earned" : "");
-      note.textContent = "🎯 制限" + SCORE_TURNS + "ターンで倒れないサンドバッグへの総ダメージがスコア。反撃なし・プレイヤーHPは減らない・指定音は全12音ランダム・弱点/ギミック/敵の調律球なし（セイレーンの球は出せる）。報酬なし、何度でも挑戦できるよ。"
-        + (scoreBest>0 ? " 自己ベスト：" + scoreBest : " 自己ベスト：まだ記録なし");
+      note.className = "drop-bonus-note" + (scoreWeekBest>0 ? " earned" : "");
+      note.textContent = "🎯 制限" + SCORE_TURNS + "ターンで倒れないサンドバッグへの総ダメージがスコア。反撃なし・プレイヤーHPは減らない・指定音は全12音ランダム・弱点/ギミック/敵の調律球なし（セイレーンの球は出せる）。何度でも挑戦できるよ。"
+        + " 通算ベスト：" + (scoreBest>0 ? scoreBest : "まだ記録なし")
+        + " ／ 今週ベスト：" + (scoreWeekBest>0 ? scoreWeekBest : "まだ記録なし");
+    }
+    var sn = $("seasonNote");
+    if (sn){
+      var wk = currentWeekKey();
+      sn.textContent = "週間シーズン：" + dateKeyLabel(wk) + "（月）〜" + dateKeyLabel(shiftDateKey(wk, 6))
+        + "（日）。月曜0時（日本時間）にリセットされ、今週ベストで競うよ。シーズン終了時の順位報酬は"
+        + "1位 音晶石1000／2〜3位 500／4〜10位 300／11〜20位 100で、次のシーズン開始後にログインすると自動で配布されるよ。";
     }
     var input = $("playerNameInput");
     if (input && document.activeElement!==input) input.value = playerName;
@@ -3000,10 +3284,12 @@
     if (nameNote){
       nameNote.textContent = playerName
         ? "現在の表示名：「" + playerName + "」。変更して「名前を保存」を押すと、ランキングの名前も更新されるよ。"
-        : "初回はここで名前を設定してね。未設定のまま自己ベストを更新すると「名無し」でランキングに登録されるよ。名前は後から変更できるよ。";
+        : "初回はここで名前を設定してね。未設定のまま今週ベストを出すと「名無し」でランキングに登録されるよ。名前は後から変更できるよ。";
     }
     renderRanking();
-    if (rankingState.status==="idle" || (Date.now()-rankingState.fetchedAt > 60000 && rankingState.status!=="loading")){
+    maybeCheckSeasonReward();
+    if (rankingState.status==="idle" || rankingState.weekKey!==currentWeekKey()
+        || (Date.now()-rankingState.fetchedAt > 60000 && rankingState.status!=="loading")){
       fetchRanking(false);
     }
   }
@@ -3014,9 +3300,9 @@
     if (rankingState.status==="loading" && !rankingState.rows.length){
       body.innerHTML = '<p class="ranking-empty">ランキングを読み込み中…</p>';
     } else if (rankingState.status==="error"){
-      body.innerHTML = '<p class="ranking-empty">ランキングは準備中だよ。Firestoreのルールが未設定だと読み書きできないけど、自己ベストの保存とスコアアタックのプレイはそのままできるよ。</p>';
+      body.innerHTML = '<p class="ranking-empty">ランキングは準備中だよ。Firestoreのルールが未設定だと読み書きできないけど、通算・今週ベストの保存とスコアアタックのプレイはそのままできるよ。</p>';
     } else if (!rankingState.rows.length){
-      body.innerHTML = '<p class="ranking-empty">まだランキングに記録がないよ。自己ベストを更新すると、ここに登録されるよ。</p>';
+      body.innerHTML = '<p class="ranking-empty">まだ今週のランキングに記録がないよ。今週ベストを出すと、ここに登録されるよ。</p>';
     } else {
       var html = '<ol class="ranking-list">';
       rankingState.rows.forEach(function(r, i){
@@ -3028,32 +3314,50 @@
       });
       body.innerHTML = html + '</ol>';
     }
-    var myScoreTxt = scoreBest>0 ? String(scoreBest) : "まだ記録なし";
+    var weekTxt = scoreWeekBest>0 ? String(scoreWeekBest) : "まだ記録なし";
+    var totalTxt = scoreBest>0 ? String(scoreBest) : "まだ記録なし";
     var rankTxt;
     if (rankingState.status==="error") rankTxt = "ランキングは準備中";
     else if (rankingState.myRank!=null) rankTxt = rankingState.myRank + "位";
-    else if (scoreBest>0) rankTxt = rankingState.status==="ready" ? "21位以下（または未登録）" : "集計中…";
+    else if (scoreWeekBest>0) rankTxt = rankingState.status==="ready" ? "21位以下（または未登録）" : "集計中…";
     else rankTxt = "未登録";
-    mine.innerHTML = "自分（" + escHtml(displayName()) + "）：自己ベスト <b>" + escHtml(myScoreTxt) + "</b> ／ 順位 <b>" + escHtml(rankTxt) + "</b>"
-      + (rankingState.myRegisteredScore!=null && rankingState.myRegisteredScore!==scoreBest
+    mine.innerHTML = "自分（" + escHtml(displayName()) + "）：今週ベスト <b>" + escHtml(weekTxt)
+      + "</b> ／ 通算ベスト <b>" + escHtml(totalTxt) + "</b> ／ 今週の順位 <b>" + escHtml(rankTxt) + "</b>"
+      + (rankingState.myRegisteredScore!=null && rankingState.myRegisteredScore!==scoreWeekBest
           ? " ／ ランキング登録スコア <b>" + escHtml(String(rankingState.myRegisteredScore)) + "</b>" : "");
   }
-  function submitScoreToRanking(score){
-    score = Math.floor(Number(score) || 0);
-    if (!rankingReady() || score<=0){
-      if (score>0){ rankingState.status = "error"; renderRanking(); }
+  // 今週ベストを通算ベストと一緒に scores へ登録する。前週分の記録は prevWeek* に退避して、
+  // 前シーズンの順位判定（maybeCheckSeasonReward）が上書き後も読めるようにする
+  function submitScoreToRanking(){
+    ensureScoreWeek();
+    if (!rankingReady() || scoreWeekBest<=0){
+      if (scoreWeekBest>0){ rankingState.status = "error"; renderRanking(); }
       return Promise.resolve(false);
     }
     var uid = currentUser.uid;
-    var updatedAt;
-    try {
-      updatedAt = (typeof firebase!=="undefined" && firebase.firestore && firebase.firestore.FieldValue)
-        ? firebase.firestore.FieldValue.serverTimestamp() : Date.now();
-    } catch(e){ updatedAt = Date.now(); }
-    return fbDb.collection("scores").doc(uid).set({
-      name: displayName(), score: score, uid: uid, updatedAt: updatedAt
-    }, {merge:true}).then(function(){
-      rankingState.myRegisteredScore = score;
+    var wk = scoreWeekKey, prev = shiftDateKey(wk, -7);
+    var ref = fbDb.collection("scores").doc(uid);
+    return ref.get().then(function(snap){
+      var old = (snap && snap.exists) ? docData(snap) : null;
+      var prevScore = 0, prevKey = "";
+      if (old){
+        if (old.weekKey===prev && docScore(old, "weekScore")>0){
+          prevScore = docScore(old, "weekScore"); prevKey = prev;
+        } else if (old.prevWeekKey===prev && docScore(old, "prevWeekScore")>0){
+          prevScore = docScore(old, "prevWeekScore"); prevKey = prev;
+        }
+      }
+      var updatedAt;
+      try {
+        updatedAt = (typeof firebase!=="undefined" && firebase.firestore && firebase.firestore.FieldValue)
+          ? firebase.firestore.FieldValue.serverTimestamp() : Date.now();
+      } catch(e){ updatedAt = Date.now(); }
+      return ref.set({
+        name: displayName(), score: scoreBest, weekScore: scoreWeekBest, weekKey: wk,
+        prevWeekScore: prevScore, prevWeekKey: prevKey, uid: uid, updatedAt: updatedAt
+      }, {merge:true});
+    }).then(function(){
+      rankingState.myRegisteredScore = scoreWeekBest;
       if (rankingState.status==="error") rankingState.status = "idle";
       return true;
     }).catch(function(){
@@ -3065,13 +3369,16 @@
   }
   function fetchRanking(force){
     if (rankingState.loading) return rankingState.loading;
-    if (!force && rankingState.status==="ready" && Date.now()-rankingState.fetchedAt <= 60000){
+    var wk = ensureScoreWeek();
+    if (!force && rankingState.status==="ready" && rankingState.weekKey===wk
+        && Date.now()-rankingState.fetchedAt <= 60000){
       renderRanking();
       return Promise.resolve(true);
     }
     if (!rankingReady()){
       rankingState.status = "error";
       rankingState.fetchedAt = Date.now();
+      rankingState.weekKey = wk;
       renderRanking();
       return Promise.resolve(false);
     }
@@ -3079,19 +3386,17 @@
     renderRanking();
     var uid = currentUser.uid;
     var col = fbDb.collection("scores");
-    var topPromise = col.orderBy("score", "desc").limit(20).get();
+    // where＋orderBy の複合インデックスを避けるため、今週分を全部読んでクライアントで並べる
+    // （プレイヤー数が少ない前提。既存の scores ルールだけで動く）
+    var topPromise = col.where("weekKey", "==", wk).get();
     var minePromise = col.doc(uid).get();
     rankingState.loading = Promise.all([topPromise, minePromise]).then(function(results){
       var snap = results[0], mySnap = results[1];
       var rows = [];
-      var docs = (snap && snap.docs) ? snap.docs : [];
-      if ((!docs || !docs.length) && snap && typeof snap.forEach==="function"){
-        docs = [];
-        snap.forEach(function(d){ docs.push(d); });
-      }
-      (docs || []).forEach(function(d){
-        var data = (d && typeof d.data==="function") ? (d.data() || {}) : {};
-        var sc = (typeof data.score==="number" && isFinite(data.score)) ? Math.max(0, Math.floor(data.score)) : 0;
+      snapshotDocs(snap).forEach(function(d){
+        var data = docData(d);
+        var sc = docScore(data, "weekScore");
+        if (sc<=0) return;
         rows.push({
           name: (typeof data.name==="string" && data.name.trim()) ? data.name.slice(0, 32) : "名無し",
           score: sc,
@@ -3099,51 +3404,39 @@
         });
       });
       rows.sort(function(a, b){ return b.score - a.score; });
+      var myData = (mySnap && mySnap.exists) ? docData(mySnap) : null;
+      rankingState.myRegisteredScore = (myData && myData.weekKey===wk && typeof myData.weekScore==="number" && isFinite(myData.weekScore))
+        ? Math.max(0, Math.floor(myData.weekScore)) : null;
+      var myEffective = rankingState.myRegisteredScore!=null ? rankingState.myRegisteredScore : scoreWeekBest;
+      if (myEffective>0){
+        var rank = 1;
+        rows.forEach(function(r){ if (r.score > myEffective) rank++; });
+        rankingState.myRank = rank;
+      } else {
+        rankingState.myRank = null;
+      }
       rankingState.rows = rows.slice(0, 20);
-      var myData = (mySnap && mySnap.exists && typeof mySnap.data==="function") ? (mySnap.data() || {}) : null;
-      rankingState.myRegisteredScore = (myData && typeof myData.score==="number" && isFinite(myData.score))
-        ? Math.max(0, Math.floor(myData.score)) : null;
       rankingState.status = "ready";
       rankingState.fetchedAt = Date.now();
-      // 自己ベストがあるのに未登録／登録スコアが古い／名前が変わっている場合は、ここで登録し直す
+      rankingState.weekKey = wk;
+      // 今週ベストがあるのに未登録／登録スコアが古い／名前が変わっている場合は、ここで登録し直す
       // （ルールを後から設定した場合や、名前変更をランキングへ反映するため）
-      var needsSync = scoreBest>0 && (rankingState.myRegisteredScore==null
-        || rankingState.myRegisteredScore < scoreBest
+      var needsSync = scoreWeekBest>0 && (rankingState.myRegisteredScore==null
+        || rankingState.myRegisteredScore < scoreWeekBest
         || (playerName && myData && myData.name!==playerName));
-      var myIdx = -1;
-      rankingState.rows.forEach(function(r, i){ if (r.uid===uid) myIdx = i; });
-      var effective = rankingState.myRegisteredScore!=null ? rankingState.myRegisteredScore : scoreBest;
-      function finish(ok){
-        rankingState.loading = null;
-        renderRanking();
-        if (needsSync){
-          submitScoreToRanking(scoreBest).then(function(submitted){
-            if (submitted) fetchRanking(true);
-          });
-        }
-        return ok;
-      }
-      if (myIdx>=0){
-        rankingState.myRank = myIdx + 1;
-        return finish(true);
-      }
-      if (effective>0){
-        return col.where("score", ">", effective).get().then(function(countSnap){
-          var n = (countSnap && typeof countSnap.size==="number") ? countSnap.size
-            : (countSnap && countSnap.docs ? countSnap.docs.length : 0);
-          rankingState.myRank = n + 1;
-          return finish(true);
-        }).catch(function(){
-          rankingState.myRank = null;   // 上位20は出せているので、順位だけ不明にする
-          return finish(true);
+      rankingState.loading = null;
+      renderRanking();
+      if (needsSync){
+        submitScoreToRanking().then(function(submitted){
+          if (submitted) fetchRanking(true);
         });
       }
-      rankingState.myRank = null;
-      return finish(true);
+      return true;
     }).catch(function(){
       rankingState.loading = null;
-      rankingState.status = "error";   // ルール未設定など。自己ベスト表示とプレイはそのまま
+      rankingState.status = "error";   // ルール未設定など。ベスト表示とプレイはそのまま
       rankingState.fetchedAt = Date.now();
+      rankingState.weekKey = wk;
       renderRanking();
       return false;
     });
@@ -3156,8 +3449,8 @@
     saveGame();   // 表示名をセーブに保存
     renderScorePanel();
     showToast(playerName ? "表示名を「" + playerName + "」に保存しました。" : "表示名を未設定に戻しました（ランキングでは「名無し」になります）。");
-    if (scoreBest>0){
-      submitScoreToRanking(scoreBest).then(function(ok){
+    if (scoreWeekBest>0){
+      submitScoreToRanking().then(function(ok){
         if (ok) fetchRanking(true); else renderRanking();
       });
     }
@@ -4588,7 +4881,9 @@
       scoreTotal: 0,        // スコアアタック：与えた総ダメージ
       scoreFinal: null,     // スコアアタック：5ターン終了で確定したスコア
       scorePrevBest: scoreBest,
+      scorePrevWeekBest: scoreWeekBest,
       scoreIsBest: false,
+      scoreIsWeekBest: false,
       scoreFinished: false,
       scoreRankNote: ""
     };
@@ -4599,8 +4894,10 @@
     rollBlind();   // 妨害「盲目」：ターン開始時に手札からランダムで指定体数（盲目耐性は除外）＋盲目カード同士の位置シャッフル
     renderAll(true);
     if (STAGES[stageIdx].scoreAttack){
+      ensureScoreWeek();
       log("— スコアアタック 開始（制限" + SCORE_TURNS + "ターン ／ 反撃なし ／ 自分HP " + state.playerMax
-        + (scoreBest>0 ? " ／ 自己ベスト " + scoreBest : " ／ 自己ベストはまだ記録なし") + "） —");
+        + " ／ 通算ベスト " + (scoreBest>0 ? scoreBest : "まだ記録なし")
+        + " ／ 今週ベスト " + (scoreWeekBest>0 ? scoreWeekBest : "まだ記録なし") + "） —");
       log('<span class="bonus">🎯 倒れないサンドバッグへの総ダメージがスコア。指定音は全12音からランダム、弱点・ギミック・敵の調律球なし。終止・純正三度・スキルは通常どおり有効（セイレーンの球は出せる）</span>');
     } else {
       log("— " + (STAGES[stageIdx].title || STAGES[stageIdx].name) + " 開始（敵HP " + STAGES[stageIdx].hp + " ／ 自分HP " + state.playerMax + "） —");
@@ -4757,14 +5054,15 @@
     $("weakTag").textContent = "⚑ " + s.weakLabel;
     $("enemyArt").innerHTML = '<img src="'+s.img+'" alt="'+s.enemy+'のイラスト">';
     if (s.scoreAttack){
-      // スコアアタック：敵HPの代わりに総ダメージ（スコア）と自己ベストへの到達度を表示する。
+      // スコアアタック：敵HPの代わりに総ダメージ（スコア）と今週ベストへの到達度を表示する。
       // プレイヤーHP表示は既存ルールのまま（デッキHP合計）で、反撃がないので減らない
       var total = state.scoreTotal || 0;
-      var sp = scoreBest>0 ? Math.min(100, total / scoreBest * 100) : (total>0 ? 100 : 0);
+      var barBest = scoreWeekBest>0 ? scoreWeekBest : scoreBest;
+      var sp = barBest>0 ? Math.min(100, total / barBest * 100) : (total>0 ? 100 : 0);
       $("enemyHpLabel").textContent = "スコア";
       $("enemyBar").querySelector("i").style.width = sp + "%";
       $("enemyBar").classList.toggle("low", false);
-      $("enemyHpNum").textContent = total + (scoreBest>0 ? " / ベスト " + scoreBest : "");
+      $("enemyHpNum").textContent = total + (scoreWeekBest>0 ? " / 今週ベスト " + scoreWeekBest : "");
     } else {
       $("enemyHpLabel").textContent = "敵 HP";
       var ep = Math.max(0, state.enemyHp) / state.enemyMax * 100;
@@ -4782,10 +5080,11 @@
     var chip = $("augChip");
     if (STAGES[state.stage].scoreAttack){
       chip.hidden = false;
-      chip.classList.toggle("done", !!state.scoreIsBest);
+      chip.classList.toggle("done", !!(state.scoreIsBest || state.scoreIsWeekBest));
       var remain = state.over ? 0 : Math.max(0, SCORE_TURNS - state.turn + 1);
       chip.innerHTML = "🎯 総ダメージ <b>" + (state.scoreTotal || 0) + "</b> ／ 残り <b>" + remain + "</b> ターン"
-        + (scoreBest>0 ? " ／ 自己ベスト <b>" + scoreBest + "</b>" : "");
+        + (scoreWeekBest>0 ? " ／ 今週 <b>" + scoreWeekBest + "</b>" : "")
+        + (scoreBest>0 ? "・通算 <b>" + scoreBest + "</b>" : "");
     } else if (STAGES[state.stage].augDeadline){
       chip.hidden = false;
       chip.classList.toggle("done", state.augDone);
@@ -5314,7 +5613,7 @@
     bn.className = "banner show";
     $("bannerCard").className = "banner-card " + (win ? "win" : "lose");
     $("bannerTitle").textContent = isScore
-      ? (state.scoreIsBest ? "🎉 自己ベスト更新！" : "🎯 スコアアタック終了")
+      ? (state.scoreIsBest ? "🎉 通算ベスト更新！" : state.scoreIsWeekBest ? "🎉 今週ベスト更新！" : "🎯 スコアアタック終了")
       : (win ? "🎉 ステージクリア！" : "💥 敗北…");
     var dropTxt = "";
     if (win && state.dropResults && state.dropResults.length){
@@ -5328,10 +5627,13 @@
     $("bannerText").textContent = isScore
       ? SCORE_TURNS + "ターン終了！ スコア（総ダメージ）は " + (state.scoreFinal!=null ? state.scoreFinal : (state.scoreTotal || 0)) + "。"
         + (state.scoreIsBest
-            ? " 自己ベストを " + (state.scorePrevBest || 0) + " から更新したよ！"
-            : " 自己ベストは " + scoreBest + "。")
+            ? " 通算ベストを " + (state.scorePrevBest || 0) + " から更新したよ！"
+            : state.scoreIsWeekBest
+            ? " 今週ベストを " + (state.scorePrevWeekBest || 0) + " から更新したよ！"
+            : "")
+        + "（通算ベスト " + scoreBest + " ／ 今週ベスト " + scoreWeekBest + "）"
         + (state.scoreRankNote ? " " + state.scoreRankNote : "")
-        + " 報酬はないけど、何度でも挑戦できるよ。"
+        + " 週間シーズンの今週ベストで順位報酬がもらえるよ。何度でも挑戦できるよ。"
       : win
       ? (STAGES[state.stage].title || STAGES[state.stage].name) + " を " + state.turn + " ターンでクリア！ 音晶石 +" + CLEAR_REWARD + " ゲット（所持 " + stones + "）。" + dropTxt
         + (state.bonusJustEarned ? " 🎁 初回クリアボーナス獲得！ 全クエストのキャラドロップ率が50%（ナポリターナ35%）になった！" : "")
@@ -5828,7 +6130,10 @@
       coopSession.attackComputing = true;
       logCapture = [];                  // ログを集めて相手へ送る
       state.coopAttackTotal = ev.total;
+      state.coopCadence = !!(ev.d2 && ev.d2.cadence);   // ゲストのデイリーミッション用に同期する
     }
+    // デイリーミッション：完全終止の判定回数（スコアアタック内も含む。協力ゲストは結果受信時に数える）
+    if (ev.d2 && ev.d2.cadence) missionProgress("cadence");
     var ch1 = ev.z1.ch, ch2 = ev.z2.ch;   // 和音にならなかったゾーンは ch=null → 0ダメージ
     playChord(ev.z1.pcs, 0);
     playChord(ev.z2.pcs, 0.28);
@@ -6151,8 +6456,8 @@
       endTurn(deadlineFailed);
     }, 750);
   }
-  // スコアアタック終了（5ターン経過）：スコア確定・自己ベスト保存・ランキング登録。
-  // 報酬なし。ランキング登録に失敗しても（ルール未設定など）自己ベスト保存と結果表示は止めない
+  // スコアアタック終了（5ターン経過）：スコア確定・通算／今週ベスト保存・ランキング登録。
+  // ランキング登録に失敗しても（ルール未設定など）ベスト保存と結果表示は止めない
   function finishScoreAttack(){
     if (!state || state.scoreFinished) return;
     state.scoreFinished = true;
@@ -6161,25 +6466,32 @@
     state.counterHalf = false;
     var score = state.scoreTotal || 0;
     state.scoreFinal = score;
+    ensureScoreWeek();   // 週を跨いでいたら今週ベストはリセットしてから判定する
     state.scorePrevBest = scoreBest;
+    state.scorePrevWeekBest = scoreWeekBest;
     state.scoreIsBest = score > scoreBest;
+    state.scoreIsWeekBest = score > scoreWeekBest;
+    if (state.scoreIsBest) scoreBest = score;
+    if (state.scoreIsWeekBest) scoreWeekBest = score;
+    missionProgress("score", true);   // デイリーミッション：スコアアタック挑戦（保存は下でまとめて）
+    saveGame();   // 通算／今週ベストとミッション進捗をセーブに保存
     if (state.scoreIsBest){
-      scoreBest = score;
-      saveGame();   // 自己ベストをセーブに保存
-      log('<span class="bonus">🎉 スコアアタック終了！ スコア ' + score + ' で自己ベストを更新した！</span>');
+      log('<span class="bonus">🎉 スコアアタック終了！ スコア ' + score + ' で通算ベストを更新した！（今週ベスト ' + scoreWeekBest + '）</span>');
+    } else if (state.scoreIsWeekBest){
+      log('<span class="bonus">🎉 スコアアタック終了！ スコア ' + score + ' で今週ベストを更新した！（通算ベスト ' + scoreBest + '）</span>');
     } else {
-      log('<span class="bonus">🎯 スコアアタック終了！ スコア ' + score + '（自己ベスト ' + scoreBest + '）</span>');
+      log('<span class="bonus">🎯 スコアアタック終了！ スコア ' + score + '（今週ベスト ' + scoreWeekBest + ' ／ 通算ベスト ' + scoreBest + '）</span>');
     }
     setTimeout(function(){ playHit(true); }, 250);
     renderAll(false);
-    if (state.scoreIsBest){
-      state.scoreRankNote = "ランキングに登録中…";
+    if (state.scoreIsWeekBest){
+      state.scoreRankNote = "今週のランキングに登録中…";
       renderBanner();
       var battleState = state;
-      submitScoreToRanking(score).then(function(ok){
+      submitScoreToRanking().then(function(ok){
         battleState.scoreRankNote = ok
-          ? "ランキングに登録したよ（表示名「" + displayName() + "」）。"
-          : "ランキングは準備中だよ（自己ベストは保存済み）。";
+          ? "今週のランキングに登録したよ（表示名「" + displayName() + "」）。"
+          : "ランキングは準備中だよ（今週ベストは保存済み）。";
         if (state===battleState && view==="battle") renderBanner();
         if (ok) fetchRanking(true);
       });
@@ -6189,6 +6501,7 @@
   function grantWinRewards(){
       if (state.rewardGranted) return;
       state.rewardGranted = true;
+      missionProgress("clears", true);   // デイリーミッション：クエストクリア（ソロ・協力とも。保存はこの関数の saveGame に相乗り）
       var firstClear = !firstClearDone[state.stage];   // このステージを初めてクリアしたかどうか（フラグを立てる前に判定）
       var evaWasUnlocked = evaUnlocked();
       cleared[state.stage] = true; firstClearDone[state.stage] = true;
@@ -7076,6 +7389,8 @@
     var result = room.result;
     if (!result || sess.appliedResultTurn === result.turn) return;
     sess.appliedResultTurn = result.turn;
+    // デイリーミッション：完全終止は判定側で数え済み。ゲストは結果受信時に1回だけ数える
+    if (result.cadence && !coopIsAuthority()) missionProgress("cadence");
     revealBlindPlaced();   // 攻撃開始で配置済み盲目カードの音・正体が判明する
     if (typeof result.evaLeft === "number") state.evaLeft = result.evaLeft;
     state.enemyHp = result.enemyHp;
@@ -7123,6 +7438,7 @@
     stopCoopTimers();
     var result = {
       turn: state.turn, total: state.coopAttackTotal || 0, floatText: state.coopFloatText || "",
+      cadence: !!state.coopCadence,
       logs: logs, enemyHp: state.enemyHp, playerHp: state.playerHp,
       combo: state.combo, pendingFio: state.pendingFio,
       augLeft: state.augLeft, augDone: state.augDone,
@@ -7605,6 +7921,27 @@
     serializeSave: serializeSave,
     getScoreBest: function(){ return scoreBest; },
     setScoreBest: function(v){ scoreBest = Math.max(0, Math.floor(Number(v) || 0)); },
+    getScoreWeekBest: function(){ return scoreWeekBest; },
+    setScoreWeekBest: function(v){ scoreWeekBest = Math.max(0, Math.floor(Number(v) || 0)); },
+    getScoreWeekKey: function(){ return scoreWeekKey; },
+    setScoreWeekKey: function(v){ scoreWeekKey = v; },
+    ensureScoreWeek: ensureScoreWeek,
+    getSeasonRewardClaimedFor: function(){ return seasonRewardClaimedFor; },
+    setSeasonRewardClaimedFor: function(v){ seasonRewardClaimedFor = v; },
+    seasonRewardForRank: seasonRewardForRank,
+    maybeCheckSeasonReward: maybeCheckSeasonReward,
+    jstDateKey: jstDateKey,
+    jstMondayKey: jstMondayKey,
+    shiftDateKey: shiftDateKey,
+    currentWeekKey: currentWeekKey,
+    prevWeekKey: prevWeekKey,
+    DAILY_MISSIONS: DAILY_MISSIONS,
+    getDaily: function(){ return daily; },
+    setDaily: function(v){ daily = v; },
+    ensureDaily: ensureDaily,
+    missionProgress: missionProgress,
+    claimMission: claimMission,
+    renderMissions: renderMissions,
     getPlayerName: function(){ return playerName; },
     setPlayerName: function(v){ playerName = sanitizePlayerName(v); },
     sanitizePlayerName: sanitizePlayerName,
@@ -7657,8 +7994,11 @@
     gachaPoints = 0;
     cleared = {}; firstClearDone = {}; dropBonus = false; tutorialCleared = false;
     noahCleared = false; whiteExStage = null;
-    scoreBest = 0; playerName = "";
-    rankingState = {status:"idle", rows:[], myRank:null, myRegisteredScore:null, fetchedAt:0, loading:null};
+    scoreBest = 0; scoreWeekBest = 0; scoreWeekKey = ""; seasonRewardClaimedFor = "";
+    daily = freshDaily(jstDateKey());
+    playerName = "";
+    rankingState = {status:"idle", rows:[], myRank:null, myRegisteredScore:null, fetchedAt:0, loading:null, weekKey:""};
+    seasonCheck = {pending:null, attemptedFor:"", lastAttemptAt:0};
     soundOn = true; noteMode = "jp";
     state = null;
   }
@@ -7682,6 +8022,10 @@
       whiteExStage: whiteExStage,
       tutorialCleared: tutorialCleared,
       scoreBest: scoreBest,
+      scoreWeekBest: scoreWeekBest,
+      scoreWeekKey: scoreWeekKey,
+      seasonRewardClaimedFor: seasonRewardClaimedFor,
+      daily: ensureDaily(),
       playerName: playerName,
       soundOn: soundOn,
       noteMode: noteMode,
@@ -7740,8 +8084,25 @@
     // リーダー：保存値がデッキ内ならそれを、無ければ（旧セーブ含む）デッキの先頭をリーダーにする
     leaderId = deckIds()[0];
     if (typeof d.leader==="number" && CHARS[d.leader] && deckSet[d.leader]) leaderId = d.leader;
-    // スコアアタック：情報がない旧セーブは自己ベスト0・表示名未設定のまま（セーブ互換）
+    // スコアアタック：情報がない旧セーブは通算ベスト0・表示名未設定のまま（セーブ互換）。
+    // v5.4の週間シーズン／デイリーミッション情報がない旧セーブは、今週ベスト0・
+    // シーズン報酬未配布・今日のミッション未進捗から始まる（通算ベストは引き継ぐ）
     if (typeof d.scoreBest==="number" && isFinite(d.scoreBest) && d.scoreBest>=0) scoreBest = Math.floor(d.scoreBest);
+    if (typeof d.scoreWeekBest==="number" && isFinite(d.scoreWeekBest) && d.scoreWeekBest>=0) scoreWeekBest = Math.floor(d.scoreWeekBest);
+    if (isDateKey(d.scoreWeekKey)) scoreWeekKey = d.scoreWeekKey;
+    if (isDateKey(d.seasonRewardClaimedFor)) seasonRewardClaimedFor = d.seasonRewardClaimedFor;
+    if (d.daily && typeof d.daily==="object" && isDateKey(d.daily.date)){
+      var dd = freshDaily(d.daily.date);
+      DAILY_MISSIONS.forEach(function(m){
+        var v = d.daily[m.key];
+        if (typeof v==="number" && isFinite(v) && v>=0) dd[m.key] = Math.min(m.goal, Math.floor(v));
+      });
+      if (d.daily.claimed && typeof d.daily.claimed==="object"){
+        ["clears","score","cadence","bonus"].forEach(function(k){ dd.claimed[k] = d.daily.claimed[k]===true; });
+      }
+      daily = dd;
+    }
+    ensureDaily();   // 日付（日本時間）が変わっていたら未受け取りごとリセットする
     if (typeof d.playerName==="string") playerName = sanitizePlayerName(d.playerName);
     if (typeof d.soundOn==="boolean") soundOn = d.soundOn;
     if (d.noteMode==="en" || d.noteMode==="jp") noteMode = d.noteMode;
@@ -7981,6 +8342,19 @@
       }
     });
   }
+
+  // 開いたまま日付・週が変わった場合の追従：デイリーミッションのリセット表示と
+  // シーズン報酬の配布判定を定期的に確認する（日本時間0時／月曜0時）
+  setInterval(function(){
+    if (!currentUser || !saveReady) return;
+    if (daily && daily.date!==jstDateKey()){
+      ensureDaily();
+      if (view==="home") renderMissions();
+    }
+    if (seasonRewardClaimedFor!==prevWeekKey()) maybeCheckSeasonReward();
+    if (view==="quest" && questTab==="score" && rankingState.weekKey
+        && rankingState.weekKey!==currentWeekKey()) renderScorePanel();
+  }, 30000);
 
   renderDeckList();
   syncNoteBtns();
