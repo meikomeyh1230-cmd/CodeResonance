@@ -1,4 +1,4 @@
-const CACHE = 'code-resonance-v5.5.1';
+const CACHE = 'code-resonance-v5.6';
 self.addEventListener('install', (e) => { self.skipWaiting(); });
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys().then((keys) =>
